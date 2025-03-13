@@ -1,0 +1,57 @@
+@startuml
+entity Asiakas
+{
+* asiakas_id (INT)
+--
+etunimi (VARCHAR)
+sukunimi (VARCHAR)
+}
+
+entity Pankkitili
+{
+* pankkitili_id (INT)
+--
+saldo (DECIMAL)
+kortti_id (INT)
+asiakas_id (INT)
+}
+
+entity Luottotili
+{
+* luottotili_id (INT)
+--
+saldo (DECIMAL)
+luottoraja (DECIMAL)
+kortti_id (INT)
+asiakas_id (INT)
+}
+
+entity Kortti
+{
+* kortti_id (INT)
+--
+sarjanumero (VARCHAR)
+PIN (INT)
+asiakas_id (INT)
+}
+
+entity Tilitapahtumat
+{
+* tilitapahtuma_id (INT)
+--
+tilitapahtuma (VARCHAR)
+maara (DECIMAL)
+luottotili_id (INT)
+pankkitili_id (INT)
+aikaleima (TIMESTAMP)
+}
+
+Asiakas ||..|{ Kortti
+Asiakas ||..|{ Pankkitili
+Asiakas ||..|{ Luottotili
+Kortti ||--|{ Pankkitili
+Kortti ||--|{ Luottotili
+Luottotili ||..|{ Tilitapahtumat
+Pankkitili ||..|{ Tilitapahtumat
+ 
+@enduml
