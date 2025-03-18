@@ -5,6 +5,12 @@ var logger = require('morgan');
 
 var indexRouter = require('./routes/index');
 var usersRouter = require('./routes/users');
+var asiakasRouter = require('./routes/asiakas');
+var pankkitiliRouter = require('./routes/pankkitili');
+var luottotiliRouter = require('./routes/luottotili');
+var tilitapahtumaRouter = require('./routes/tilitapahtumat');
+var korttiRouter = require('./routes/kortti');
+
 
 var app = express();
 
@@ -16,5 +22,11 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
+app.use('/asiakas', asiakasRouter);
+app.use('/pankkitili', pankkitiliRouter);
+app.use('/luottotili', luottotiliRouter);
+app.use('/tilitapahtumat', tilitapahtumaRouter);
+app.use('/kortti', korttiRouter);
+
 
 module.exports = app;
