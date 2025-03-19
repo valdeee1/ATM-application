@@ -20,6 +20,7 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    Numpad * pNumpad;
 
 private slots:
     void spawnWindow();
