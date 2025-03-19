@@ -2,6 +2,7 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include "numpad.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -20,7 +21,8 @@ public:
 private:
     Ui::MainWindow *ui;
 
-public slots:
+private slots:
+    void spawnWindow();
 
 };
 #endif // MAINWINDOW_H
