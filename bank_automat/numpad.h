@@ -1,13 +1,13 @@
 #ifndef NUMPAD_H
 #define NUMPAD_H
 
-#include <QWidget>
+#include <QDialog>
 
 namespace Ui {
 class Numpad;
 }
 
-class Numpad : public QWidget
+class Numpad : public QDialog
 {
     Q_OBJECT
 

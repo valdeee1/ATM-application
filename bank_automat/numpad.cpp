@@ -2,7 +2,7 @@
 #include "ui_numpad.h"
 
 Numpad::Numpad(QWidget *parent) :
-    QWidget(parent),
+    QDialog(parent),
     ui(new Ui::Numpad)
 {
     ui->setupUi(this);
