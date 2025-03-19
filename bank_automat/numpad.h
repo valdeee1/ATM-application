@@ -17,6 +17,8 @@ public:
 
 private:
     Ui::Numpad *ui;
+    QString pin;
+
 
 private slots:
     void numberClickHandler();

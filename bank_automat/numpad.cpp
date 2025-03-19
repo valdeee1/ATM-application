@@ -21,6 +21,8 @@ Numpad::Numpad(QWidget *parent) :
 
     /* Yhteydet CLR- ja OK-napeille */
          connect(ui->CLR,&QPushButton::clicked,this,&Numpad::clrClickHandler);
+        connect(ui->OK,&QPushButton::clicked,this,&Numpad::okClickHandler);
+
 }
 
 Numpad::~Numpad()
@@ -46,5 +48,7 @@ void Numpad::clrClickHandler()
 
 void Numpad::okClickHandler()
 {
+    pin = ui->lineEdit->text();
+    qDebug()<<pin;
 
 }
