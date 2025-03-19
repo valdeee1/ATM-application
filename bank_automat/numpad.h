@@ -17,6 +17,11 @@ public:
 
 private:
     Ui::Numpad *ui;
+
+private slots:
+    void numberClickHandler();
+    void clrClickHandler();
+    void okClickHandler();
 };
 
 #endif // NUMPAD_H

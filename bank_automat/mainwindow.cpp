@@ -21,7 +21,7 @@ void MainWindow::spawnWindow()
     qDebug() << "toimii";
     pNumpad = new Numpad(this);
 
-    pNumpad->show();
+    pNumpad->open();
 }
 
 
