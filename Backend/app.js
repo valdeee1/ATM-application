@@ -10,6 +10,7 @@ var pankkitiliRouter = require('./routes/pankkitili');
 var luottotiliRouter = require('./routes/luottotili');
 var tilitapahtumaRouter = require('./routes/tilitapahtumat');
 var korttiRouter = require('./routes/kortti');
+var loginRouter = require('./routes/login');
 
 
 var app = express();
@@ -27,6 +28,7 @@ app.use('/pankkitili', pankkitiliRouter);
 app.use('/luottotili', luottotiliRouter);
 app.use('/tilitapahtumat', tilitapahtumaRouter);
 app.use('/kortti', korttiRouter);
+app.use('/login', loginRouter);
 
 
 module.exports = app;
