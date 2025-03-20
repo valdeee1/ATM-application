@@ -13,7 +13,11 @@ class Numpad : public QDialog
 
 public:
     explicit Numpad(QWidget *parent = nullptr);
+    QString card_id;
     ~Numpad();
+
+signals:
+    void setToken(QString);
 
 private:
     Ui::Numpad *ui;

@@ -20,7 +20,7 @@ Numpad::Numpad(QWidget *parent) :
         connect(ui->N9,&QPushButton::clicked,this,&Numpad::numberClickHandler);
 
     /* Yhteydet CLR- ja OK-napeille */
-         connect(ui->CLR,&QPushButton::clicked,this,&Numpad::clrClickHandler);
+        connect(ui->CLR,&QPushButton::clicked,this,&Numpad::clrClickHandler);
         connect(ui->OK,&QPushButton::clicked,this,&Numpad::okClickHandler);
 
 }
@@ -49,6 +49,10 @@ void Numpad::clrClickHandler()
 void Numpad::okClickHandler()
 {
     pin = ui->lineEdit->text();
-    qDebug()<<pin;
-
+    qDebug()<< "palautettu PIN: " + pin;
+    qDebug()<< "Korttinumero: " + card_id;
+    emit setToken("testi");
+    this->accept();
 }
+
+
