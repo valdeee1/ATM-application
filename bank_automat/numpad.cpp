@@ -1,5 +1,6 @@
 #include "numpad.h"
 #include "ui_numpad.h"
+#include "mainwindow.h"
 
 Numpad::Numpad(QWidget *parent) :
     QDialog(parent),
@@ -22,6 +23,7 @@ Numpad::Numpad(QWidget *parent) :
     /* Yhteydet CLR- ja OK-napeille */
         connect(ui->CLR,&QPushButton::clicked,this,&Numpad::clrClickHandler);
         connect(ui->OK,&QPushButton::clicked,this,&Numpad::okClickHandler);
+
 
 }
 
@@ -51,7 +53,8 @@ void Numpad::okClickHandler()
     pin = ui->lineEdit->text();
     qDebug()<< "palautettu PIN: " + pin;
     qDebug()<< "Korttinumero: " + card_id;
-    emit setToken("testi");
+    QString token = "testi";
+    emit setToken(token);
     this->accept();
 }
 
