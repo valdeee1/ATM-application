@@ -20,6 +20,9 @@ const tilitapahtumat={
         return db.query('DELETE FROM tilitapahtumat WHERE tilitapahtumaid=?',
             [id],callback
         );
+    },
+    getLatest(callback){
+        return db.query('SELECT * FROM tilitapahtumat ORDER BY tilitapahtumaid DESC LIMIT 10',callback);
     }
 }
 
