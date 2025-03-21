@@ -21,10 +21,11 @@ public:
 private:
     Ui::MainWindow *ui;
     Numpad * pNumpad;
-    QString webtoken;
+    QString pin;
 
 public slots:
-    void handleToken(QString);
+    void handlePIN(QString);
+    void acceptNumpad();
 
 private slots:
     void spawnWindow();

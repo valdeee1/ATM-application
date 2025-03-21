@@ -52,9 +52,7 @@ void Numpad::okClickHandler()
 {
     pin = ui->lineEdit->text();
     qDebug()<< "palautettu PIN: " + pin;
-    qDebug()<< "Korttinumero: " + card_id;
-    QString token = "testi";
-    emit setToken(token);
+    emit setPIN(pin);
     this->accept();
 }
 
