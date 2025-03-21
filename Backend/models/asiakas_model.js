@@ -1,4 +1,6 @@
 const db=require('../database.js');
+const bcrypt = require('bcryptjs');
+const saltRounds = 10;
 
 const asiakas={
     getAll(callback){
@@ -19,7 +21,12 @@ const asiakas={
         return db.query('DELETE FROM asiakas WHERE idasiakas=?',
             [id],callback
         );
+    },
+    addNewAsiakasWithKortti(newData,callback){
+        bcrypt.hash(newData.pinkoodi, saltRounds, function(err ,hash){
+            return db.query('CALL addAsiakasWithKortti(?,?,?,?)',
+            [newData.etunimi, newData.sukunimi, hash, newData.sarjanumero],callback);
+    })
     }
 }
-
 module.exports=asiakas;
