@@ -27,6 +27,12 @@ const asiakas={
             return db.query('CALL addAsiakasWithKortti(?,?,?,?)',
             [newData.etunimi, newData.sukunimi, hash, newData.sarjanumero],callback);
     })
+    },
+    addFullClient(newData,callback){
+        bcrypt.hash(newData.pinkoodi, saltRounds, function(err ,hash){
+            return db.query('CALL addFullClient(?,?,?,?,?,?,?)',
+            [newData.etunimi, newData.sukunimi, hash, newData.sarjanumero, newData.ptilisaldo, newData.ltilisaldo, newData.luottoraja],callback);
+    })
     }
 }
 module.exports=asiakas;
