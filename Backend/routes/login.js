@@ -21,14 +21,14 @@ router.post('/',
                 }
 
                 else {
-                    console.log("wrong password");
+                    console.log("wrong pin");
                     response.send(false);
                 }			
               }
               );
             }
             else{
-              console.log("user does not exists");
+              console.log("no pincode found with that serial number");
               response.send(false);
             }
           }
@@ -36,7 +36,7 @@ router.post('/',
         );
       }
     else{
-      console.log("username or password missing");
+      console.log("data missing");
       response.send(false);
     }
   }
