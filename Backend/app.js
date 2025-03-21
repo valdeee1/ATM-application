@@ -11,6 +11,7 @@ var luottotiliRouter = require('./routes/luottotili');
 var tilitapahtumaRouter = require('./routes/tilitapahtumat');
 var korttiRouter = require('./routes/kortti');
 var loginRouter = require('./routes/login');
+var addNewAsiakasWithKorttiRouter = require('./routes/asiakas');
 
 
 var app = express();
@@ -29,6 +30,7 @@ app.use('/luottotili', luottotiliRouter);
 app.use('/tilitapahtumat', tilitapahtumaRouter);
 app.use('/kortti', korttiRouter);
 app.use('/login', loginRouter);
+app.use('/addNewAsiakasWithKortti', addNewAsiakasWithKorttiRouter);
 
 
 module.exports = app;
