@@ -22,7 +22,7 @@ void MainWindow::handlePIN(QString passedPIN)
     qDebug() << "Passed PIN is: " + pin;
 }
 
-void MainWindow::acceptNumpad()
+void MainWindow::onCloseNumpad()
 {
     ui->PIN->setText(pin);
 }
@@ -32,10 +32,10 @@ void MainWindow::spawnWindow()
     qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
     connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::acceptNumpad);
-    pNumpad->card_id = "12345";
+    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
+    pNumpad->card_id = "12345"; // poista saadessasi korttikirjaston toimimaan
     ui->status->setText("Anna PIN");
-    pNumpad->open();
+    pNumpad->exec();
 }
 
 

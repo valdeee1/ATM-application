@@ -25,7 +25,7 @@ private:
 
 public slots:
     void handlePIN(QString);
-    void acceptNumpad();
+    void onCloseNumpad();
 
 private slots:
     void spawnWindow();
