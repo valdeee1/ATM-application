@@ -21,6 +21,10 @@ public:
 private:
     Ui::MainWindow *ui;
     Numpad * pNumpad;
+    QString webtoken;
+
+public slots:
+    void handleToken(QString);
 
 private slots:
     void spawnWindow();
