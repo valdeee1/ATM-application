@@ -67,7 +67,6 @@ router.post('/addNewAsiakasWithKortti',
                 pinkoodi: request.body.pinkoodi
             };
             asiakas.addNewAsiakasWithKortti(newData, function(err, result){
-
                 if(err){
                     response.json(err);
                 }
@@ -84,6 +83,36 @@ router.post('/addNewAsiakasWithKortti',
         }
 
     });
+    router.post('/addFullClient',
+        function(request, response) {
+            if(request.body.etunimi && request.body.sukunimi && request.body.sarjanumero && request.body.pinkoodi && 
+                request.body.ptilisaldo && request.body.ltilisaldo && request.body.luottoraja){
+                const newData ={
+                    etunimi: request.body.etunimi,
+                    sukunimi: request.body.sukunimi,
+                    sarjanumero: request.body.sarjanumero,
+                    pinkoodi: request.body.pinkoodi,
+                    ptilisaldo: request.body.ptilisaldo,
+                    ltilisaldo: request.body.ltilisaldo,
+                    luottoraja: request.body.luottoraja
+                };
+                asiakas.addFullClient(newData, function(err, result){
+                    if(err){
+                        response.json(err);
+                    }
+                    else{
+                        response.json(result.affectedRows);
+                        console.log("New data added successfully");
+                    }
+                    }
+                );   
+            }   
+            else{
+                response.json("data missing");
+                console.log("data missing");
+            }
+    
+        });
 
 
 module.exports=router;
