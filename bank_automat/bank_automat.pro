@@ -9,11 +9,13 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    environment.cpp \
     main.cpp \
     mainwindow.cpp \
     numpad.cpp
 
 HEADERS += \
+    environment.h \
     mainwindow.h \
     numpad.h
 
