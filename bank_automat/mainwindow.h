@@ -2,6 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include "numpad.h"
 
 QT_BEGIN_NAMESPACE
@@ -25,7 +27,7 @@ private:
 
 public slots:
     void handlePIN(QString);
-    void acceptNumpad();
+    void onCloseNumpad();
 
 private slots:
     void spawnWindow();
