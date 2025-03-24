@@ -25,6 +25,9 @@ void MainWindow::handlePIN(QString passedPIN)
 void MainWindow::onCloseNumpad()
 {
     ui->PIN->setText(pin);
+    QJsonObject login;
+    login.insert("sarjanumero", 3333);
+    login.insert("pinkoodi", pin);
 }
 
 void MainWindow::spawnWindow()
@@ -32,7 +35,7 @@ void MainWindow::spawnWindow()
     qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
     connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
+    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
     pNumpad->card_id = "12345"; // poista saadessasi korttikirjaston toimimaan
     ui->status->setText("Anna PIN");
     pNumpad->exec();

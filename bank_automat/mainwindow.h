@@ -2,6 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QJsonDocument>
+#include <QJsonObject>
 #include "numpad.h"
 
 QT_BEGIN_NAMESPACE
