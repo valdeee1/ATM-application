@@ -17,7 +17,7 @@ public:
     ~Numpad();
 
 signals:
-    void setToken(QString);
+    void setPIN(QString);
 
 private:
     Ui::Numpad *ui;

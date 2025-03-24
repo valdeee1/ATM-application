@@ -8,7 +8,7 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    connect(ui->pushButton,&QPushButton::clicked,this,&MainWindow::spawnWindow);
+    connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
 }
 
 MainWindow::~MainWindow()
@@ -16,18 +16,25 @@ MainWindow::~MainWindow()
     delete ui;
 }
 
-void MainWindow::handleToken(QString token)
+void MainWindow::handlePIN(QString passedPIN)
 {
-    webtoken = token;
-    qDebug() << "Token is:" + webtoken;
+    pin = passedPIN;
+    qDebug() << "Passed PIN is: " + pin;
+}
+
+void MainWindow::acceptNumpad()
+{
+    ui->PIN->setText(pin);
 }
 
 void MainWindow::spawnWindow()
 {
-    qDebug() << "toimii";
+    qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
-    connect(pNumpad,SIGNAL(setToken(QString)),this,SLOT(handleToken(QString)));
+    connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
+    connect(pNumpad,&Numpad::accepted,this,&MainWindow::acceptNumpad);
     pNumpad->card_id = "12345";
+    ui->status->setText("Anna PIN");
     pNumpad->open();
 }
 
