@@ -4,5 +4,5 @@ environment::environment() {}
 
 QString environment::url()
 {
-    return "localhost:3000";
+    return "http://localhost:3000";
 }

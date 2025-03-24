@@ -4,6 +4,8 @@
 #include <QMainWindow>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QtNetwork/QNetworkAccessManager>
+#include <QtNetwork/QtNetwork>
 #include "numpad.h"
 
 QT_BEGIN_NAMESPACE
@@ -22,12 +24,16 @@ public:
 
 private:
     Ui::MainWindow *ui;
+    QNetworkAccessManager *networkManager;
     Numpad * pNumpad;
     QString pin;
+    QNetworkReply *reply;
+    QByteArray response_data;
 
 public slots:
     void handlePIN(QString);
     void onCloseNumpad();
+    void loginSlot(QNetworkReply *reply);
 
 private slots:
     void spawnWindow();
