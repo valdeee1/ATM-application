@@ -53,7 +53,7 @@ void Numpad::okClickHandler()
     pin = ui->lineEdit->text();
     qDebug()<< "palautettu PIN: " + pin;
     emit setPIN(pin);
-    this->accept();
+    this->reject();
 }
 
 

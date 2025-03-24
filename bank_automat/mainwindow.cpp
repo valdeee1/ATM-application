@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
+#include "environment.h"
 
 #include <QDebug>
 
@@ -22,9 +23,41 @@ void MainWindow::handlePIN(QString passedPIN)
     qDebug() << "Passed PIN is: " + pin;
 }
 
-void MainWindow::acceptNumpad()
+void MainWindow::onCloseNumpad()
 {
     ui->PIN->setText(pin);
+    QJsonObject login;
+    login.insert("sarjanumero", 3333);
+    login.insert("pinkoodi", pin);
+
+    QString login_endpoint = environment::url() + "/login";
+    QNetworkRequest request(login_endpoint);
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    networkManager = new QNetworkAccessManager(this);
+
+    connect(networkManager, &QNetworkAccessManager::finished, this, &MainWindow::loginSlot);
+
+    reply = networkManager->post(request, QJsonDocument(login).toJson());
+}
+
+void MainWindow::loginSlot(QNetworkReply *reply)
+{
+    response_data=reply->readAll();
+      if(response_data.length()<2 || response_data=="db_error"){
+          qDebug()<<"Virhe yhteydessä";
+
+          ui->status->setText("Verkko rikki");
+      } else {
+          if (response_data == "false") {
+              qDebug() << "ei";
+              ui->status->setText("ei");
+          } else {
+              qDebug() << response_data;
+          }
+      }
+
+      reply->deleteLater();
+      networkManager->deleteLater();
 }
 
 void MainWindow::spawnWindow()
@@ -32,10 +65,10 @@ void MainWindow::spawnWindow()
     qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
     connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::acceptNumpad);
-    pNumpad->card_id = "12345";
+    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
+    pNumpad->card_id = "12345"; // poista saadessasi korttikirjaston toimimaan
     ui->status->setText("Anna PIN");
-    pNumpad->open();
+    pNumpad->exec();
 }
 
 
