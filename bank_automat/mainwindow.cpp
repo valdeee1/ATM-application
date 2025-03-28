@@ -1,6 +1,7 @@
 #include "mainwindow.h"
 #include "ui_mainwindow.h"
 #include "environment.h"
+#include "dashboard.h"
 
 #include <QDebug>
 
@@ -58,6 +59,16 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
       reply->deleteLater();
       networkManager->deleteLater();
+}
+
+void MainWindow::logoutHandler()
+{
+
+}
+
+void MainWindow::openDashboard()
+{
+    dashboard = new Dashboard(this);
 }
 
 void MainWindow::spawnWindow()

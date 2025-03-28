@@ -8,6 +8,8 @@
 #include <QtNetwork/QtNetwork>
 #include "numpad.h"
 
+class Dashboard;
+
 QT_BEGIN_NAMESPACE
 namespace Ui {
 class MainWindow;
@@ -29,11 +31,14 @@ private:
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
+    Dashboard *dashboard;
 
 public slots:
     void handlePIN(QString);
     void onCloseNumpad();
     void loginSlot(QNetworkReply *reply);
+    void logoutHandler();
+    void openDashboard();
 
 private slots:
     void spawnWindow();
