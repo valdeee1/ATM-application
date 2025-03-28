@@ -12,11 +12,13 @@ CONFIG += c++17
 SOURCES += \
     main.cpp \
     mainwindow.cpp \
-    numpad.cpp
+    numpad.cpp \
+    environment.cpp
 
 HEADERS += \
     mainwindow.h \
-    numpad.h
+    numpad.h \
+    environment.h
 
 FORMS += \
     mainwindow.ui \
@@ -26,3 +28,10 @@ FORMS += \
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin
 !isEmpty(target.path): INSTALLS += target
+
+win32:CONFIG(release, debug|release): LIBS += -L$$PWD/rfid/build/release/ -lrfid
+else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/rfid/build/debug/ -lrfid
+else:unix:!macx: LIBS += -L$$PWD/rfid/build/ -lrfid
+
+INCLUDEPATH += $$PWD/rfid
+DEPENDPATH += $$PWD/rfid/build
