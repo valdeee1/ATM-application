@@ -9,6 +9,4 @@
 #define RFID_EXPORT Q_DECL_IMPORT
 #endif
 
-extern "C" RFID_EXPORT void readRfid();
-
 #endif // RFID_GLOBAL_H

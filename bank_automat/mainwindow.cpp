@@ -10,11 +10,14 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
+    ptrRfid = new Rfid(this);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+    delete ptrRfid;
+    delete pNumpad;
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -44,15 +47,16 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 {
     response_data=reply->readAll();
       if(response_data.length()<2 || response_data=="db_error"){
-          qDebug()<<"Virhe yhteydessä";
+          qDebug()<<"Virhe verkkoyhteydessä";
 
           ui->status->setText("Verkko rikki");
       } else {
           if (response_data == "false") {
-              qDebug() << "ei";
-              ui->status->setText("ei");
+              qDebug() << "Salasana ja sarjanumero eivät täsmää";
+              ui->status->setText("Seis");
           } else {
               qDebug() << response_data;
+              ui->status->setText("Tervetulloo :3");
           }
       }
 
