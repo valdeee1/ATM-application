@@ -31,12 +31,14 @@ private:
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
+    QString serialnum;
 
 public slots:
     void handlePIN(QString);
     void onCloseNumpad();
     void loginSlot(QNetworkReply *reply);
     void spawnWindow(QString);
+
 
 private slots:
 

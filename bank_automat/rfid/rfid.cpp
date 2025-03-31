@@ -34,7 +34,9 @@ void Rfid::initiateConnection(QString passedPort)
 
 void Rfid::startRead()
 {
-    const QString data = pConn->readAll();
+    QString data = pConn->readAll();
+    data.chop(4);
+    data = data.right(9);
     qDebug() << data;
     emit tagFound(data);
 }
