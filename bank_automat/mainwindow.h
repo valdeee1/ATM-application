@@ -36,9 +36,10 @@ public slots:
     void handlePIN(QString);
     void onCloseNumpad();
     void loginSlot(QNetworkReply *reply);
+    void spawnWindow(QString);
 
 private slots:
-    void spawnWindow();
+
 
 };
 #endif // MAINWINDOW_H

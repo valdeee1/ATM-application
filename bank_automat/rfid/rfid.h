@@ -20,6 +20,7 @@ private:
 
 signals:
     void signalFound(QString);
+    void tagFound(QString);
 
 private slots:
     void initiateConnection(QString);
