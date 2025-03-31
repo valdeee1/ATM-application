@@ -7,6 +7,7 @@
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
 #include "numpad.h"
+#include "rfid.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -26,6 +27,7 @@ private:
     Ui::MainWindow *ui;
     QNetworkAccessManager *networkManager;
     Numpad * pNumpad;
+    Rfid * ptrRfid;
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;

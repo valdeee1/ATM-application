@@ -1,4 +1,5 @@
 QT -= gui
+QT  += serialport
 
 TEMPLATE = lib
 DEFINES += RFID_LIBRARY
