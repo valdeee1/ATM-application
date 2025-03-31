@@ -2,12 +2,13 @@
 
 Rfid::Rfid(QObject * parent) : QObject(parent)
 {
+    quint16 device = 0x0016;
     qDebug() << "Kirjasto toimii";
     connect(this,SIGNAL(signalFound(QString)),this,SLOT(initiateConnection(QString)));
     const auto serialPortInfos = QSerialPortInfo::availablePorts();
     for (const QSerialPortInfo &portInfo : serialPortInfos)
     {
-        if(portInfo.manufacturer() == "Olimex Ltd.")
+        if(portInfo.productIdentifier() == device)
         {
             qDebug() << "Laite löytyi";
             port = portInfo.portName();
@@ -33,8 +34,9 @@ void Rfid::initiateConnection(QString passedPort)
 
 void Rfid::startRead()
 {
-    const QByteArray data = pConn->readAll();
+    const QString data = pConn->readAll();
     qDebug() << data;
+    emit tagFound(data);
 }
 
 Rfid::~Rfid()

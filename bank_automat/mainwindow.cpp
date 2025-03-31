@@ -9,8 +9,9 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
+    //connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
     ptrRfid = new Rfid(this);
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 MainWindow::~MainWindow()
@@ -28,6 +29,7 @@ void MainWindow::handlePIN(QString passedPIN)
 
 void MainWindow::onCloseNumpad()
 {
+
     ui->PIN->setText(pin);
     QJsonObject login;
     login.insert("sarjanumero", 3333);
@@ -41,6 +43,7 @@ void MainWindow::onCloseNumpad()
     connect(networkManager, &QNetworkAccessManager::finished, this, &MainWindow::loginSlot);
 
     reply = networkManager->post(request, QJsonDocument(login).toJson());
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 void MainWindow::loginSlot(QNetworkReply *reply)
@@ -64,8 +67,10 @@ void MainWindow::loginSlot(QNetworkReply *reply)
       networkManager->deleteLater();
 }
 
-void MainWindow::spawnWindow()
+void MainWindow::spawnWindow(QString sarjanumero)
 {
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    qDebug()<<"Sarjanumero: "<<sarjanumero;
     qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
     connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
