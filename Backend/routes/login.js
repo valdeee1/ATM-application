@@ -5,6 +5,8 @@ const login = require('../models/login_model');
 
 router.post('/', 
   function(request, response) {
+    console.log(request.body.pinkoodi);
+    console.log(request.body.sarjanumero);
     if(request.body.pinkoodi && request.body.sarjanumero){
       const sarjanumero = request.body.sarjanumero;
       const pin = request.body.pinkoodi;

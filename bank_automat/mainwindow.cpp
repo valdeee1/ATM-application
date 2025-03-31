@@ -29,19 +29,15 @@ void MainWindow::handlePIN(QString passedPIN)
 
 void MainWindow::onCloseNumpad()
 {
-
     ui->PIN->setText(pin);
     QJsonObject login;
-    login.insert("sarjanumero", 3333);
+    login.insert("sarjanumero", serialnum);
     login.insert("pinkoodi", pin);
-
     QString login_endpoint = environment::url() + "/login";
     QNetworkRequest request(login_endpoint);
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     networkManager = new QNetworkAccessManager(this);
-
     connect(networkManager, &QNetworkAccessManager::finished, this, &MainWindow::loginSlot);
-
     reply = networkManager->post(request, QJsonDocument(login).toJson());
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
@@ -69,13 +65,13 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
 void MainWindow::spawnWindow(QString sarjanumero)
 {
+    serialnum = sarjanumero;
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    qDebug()<<"Sarjanumero: "<<sarjanumero;
+    qDebug()<<"Sarjanumero: "<<serialnum;
     qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
     connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
     connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
-    pNumpad->card_id = "12345"; // poista saadessasi korttikirjaston toimimaan
     ui->status->setText("Anna PIN");
     pNumpad->exec();
 }
