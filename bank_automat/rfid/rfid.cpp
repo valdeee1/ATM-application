@@ -22,8 +22,13 @@ void Rfid::initiateConnection(QString passedPort)
     qDebug() << "Yhdistetään porttiin " << passedPort << "\n";
     pConn = new QSerialPort(this);
     pConn->setPortName(passedPort);
-    pConn->
+    pConn->setBaudRate(QSerialPort::Baud9600);
+    pConn->setDataBits(QSerialPort::Data8);
+    pConn->setParity(QSerialPort::NoParity);
+    pConn->setStopBits(QSerialPort::OneStop);
+    pConn->setFlowControl(QSerialPort::NoFlowControl);
     connect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
+    pConn->open(QIODevice::ReadOnly);
 }
 
 void Rfid::startRead()
