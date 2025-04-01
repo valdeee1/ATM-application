@@ -2,6 +2,14 @@ const express = require('express');
 const router = express.Router();
 const bcrypt = require('bcryptjs');
 const login = require('../models/login_model');
+const jwt = require('jsonwebtoken');
+const dotenv = require('dotenv');
+dotenv.config({ path: './environment.env' });
+
+if(!process.env.MY_TOKEN) {
+  console.log("MY_TOKEN not set in .env file");
+  process.exit(1);
+}
 
 router.post('/', 
   function(request, response) {
@@ -19,7 +27,9 @@ router.post('/',
               bcrypt.compare(pin,dbResult[0].pinkoodi, function(err,compareResult) {
                 if(compareResult) {
                   console.log("success");
-                  response.send(true);
+                  const token = generateAccessToken({ sarjanumero: sarjanumero });
+                  response.setHeader('Content-Type', 'application/json'); 
+                  response.send(token);
                 }
 
                 else {
@@ -43,5 +53,8 @@ router.post('/',
     }
   }
 );
+function generateAccessToken(payload) {
+  return jwt.sign(payload, process.env.MY_TOKEN, { expiresIn: '1800s' });
+}
 
 module.exports=router;
