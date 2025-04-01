@@ -32,8 +32,12 @@ private:
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
-    Dashboard *dashboard;
+    Dashboard * dashboard;
     QString serialnum;
+    QByteArray webToken;
+
+signals:
+    void sendWebToken(QByteArray);
 
 public slots:
     void handlePIN(QString);

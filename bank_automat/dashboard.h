@@ -2,6 +2,11 @@
 #define DASHBOARD_H
 
 #include <QMainWindow>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QtNetwork/QNetworkAccessManager>
+#include <QtNetwork/QtNetwork>
+#include "environment.h"
 
 namespace Ui {
 class Dashboard;
@@ -17,12 +22,21 @@ public:
 
 private:
     Ui::Dashboard *ui;
+    QNetworkAccessManager *networkManager;
+    QNetworkReply *reply;
+    QByteArray response_data;
+    QByteArray webToken;
+
+public slots:
+    void handleWebToken(QByteArray);
+
 private slots:
     void balanceClickHandler();
     void withdrawClickHandler();
     void transferClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
+    void handleResponse();
 signals:
     void logout();
 };
