@@ -8,6 +8,7 @@
 #include <QtNetwork/QtNetwork>
 #include "dashboard.h"
 #include "numpad.h"
+#include "rfid.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -27,10 +28,12 @@ private:
     Ui::MainWindow *ui;
     QNetworkAccessManager *networkManager;
     Numpad * pNumpad;
+    Rfid * ptrRfid;
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
     Dashboard *dashboard;
+    QString serialnum;
 
 public slots:
     void handlePIN(QString);
@@ -38,9 +41,11 @@ public slots:
     void loginSlot(QNetworkReply *reply);
     void logoutHandler();
     void openDashboard();
+    void spawnWindow(QString);
+
 
 private slots:
-    void spawnWindow();
+
 
 };
 #endif // MAINWINDOW_H

@@ -9,12 +9,16 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
+    //connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
+    ptrRfid = new Rfid(this);
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 MainWindow::~MainWindow()
 {
     delete ui;
+    delete ptrRfid;
+    delete pNumpad;
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -27,32 +31,31 @@ void MainWindow::onCloseNumpad()
 {
     ui->PIN->setText(pin);
     QJsonObject login;
-    login.insert("sarjanumero", 3333);
+    login.insert("sarjanumero", serialnum);
     login.insert("pinkoodi", pin);
-
     QString login_endpoint = environment::url() + "/login";
     QNetworkRequest request(login_endpoint);
     request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
     networkManager = new QNetworkAccessManager(this);
-
     connect(networkManager, &QNetworkAccessManager::finished, this, &MainWindow::loginSlot);
-
     reply = networkManager->post(request, QJsonDocument(login).toJson());
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
     response_data=reply->readAll();
       if(response_data.length()<2 || response_data=="db_error"){
-          qDebug()<<"Virhe yhteydessä";
+          qDebug()<<"Virhe verkkoyhteydessä";
 
           ui->status->setText("Verkko rikki");
       } else {
           if (response_data == "false") {
-              qDebug() << "ei";
-              ui->status->setText("ei");
+              qDebug() << "Salasana ja sarjanumero eivät täsmää";
+              ui->status->setText("Seis");
           } else {
               qDebug() << response_data;
+              ui->status->setText("Tervetulloo :3");
           }
       }
 
@@ -72,13 +75,15 @@ void MainWindow::openDashboard()
     dashboard->show();
 }
 
-void MainWindow::spawnWindow()
+void MainWindow::spawnWindow(QString sarjanumero)
 {
+    serialnum = sarjanumero;
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    qDebug()<<"Sarjanumero: "<<serialnum;
     qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
     connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
     connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
-    pNumpad->card_id = "12345"; // poista saadessasi korttikirjaston toimimaan
     ui->status->setText("Anna PIN");
     pNumpad->exec();
 }
