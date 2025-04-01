@@ -2,9 +2,8 @@ var express = require('express');
 var path = require('path');
 var cookieParser = require('cookie-parser');
 var logger = require('morgan');
+var jwt = require('jsonwebtoken');
 
-var indexRouter = require('./routes/index');
-var usersRouter = require('./routes/users');
 var asiakasRouter = require('./routes/asiakas');
 var pankkitiliRouter = require('./routes/pankkitili');
 var luottotiliRouter = require('./routes/luottotili');
@@ -23,16 +22,39 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/', indexRouter);
-app.use('/users', usersRouter);
-app.use('/asiakas', asiakasRouter);
-app.use('/pankkitili', pankkitiliRouter);
-app.use('/luottotili', luottotiliRouter);
-app.use('/tilitapahtumat', tilitapahtumaRouter);
-app.use('/kortti', korttiRouter);
 app.use('/login', loginRouter);
+app.use(authenticateToken);
+app.use('/asiakas', asiakasRouter);
+app.use(authenticateToken);
+app.use('/pankkitili', pankkitiliRouter);
+app.use(authenticateToken);
+app.use('/luottotili', luottotiliRouter);
+app.use(authenticateToken);
+app.use('/tilitapahtumat', tilitapahtumaRouter);
+app.use(authenticateToken);
+app.use('/kortti', korttiRouter);
+app.use(authenticateToken);
 app.use('/addNewAsiakasWithKortti', addNewAsiakasWithKorttiRouter);
+app.use(authenticateToken);
 app.use('/addFullClient', addFullClientRouter);
+
+
+function authenticateToken(req, res, next) {
+    const authHeader = req.headers['authorization']
+    const token = authHeader && authHeader.split(' ')[1]
+  
+    console.log("token = "+token);
+    if (token == null) return res.sendStatus(401)
+  
+    jwt.verify(token, process.env.MY_TOKEN, function(err, user) {
+  
+      if (err) return res.sendStatus(403)
+
+      req.user = user
+  
+      next()
+    })
+  }
 
 
 module.exports = app;
