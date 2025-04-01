@@ -6,6 +6,7 @@
 #include <QJsonObject>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include "dashboard.h"
 #include "numpad.h"
 
 QT_BEGIN_NAMESPACE
@@ -29,11 +30,14 @@ private:
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
+    Dashboard *dashboard;
 
 public slots:
     void handlePIN(QString);
     void onCloseNumpad();
     void loginSlot(QNetworkReply *reply);
+    void logoutHandler();
+    void openDashboard();
 
 private slots:
     void spawnWindow();
