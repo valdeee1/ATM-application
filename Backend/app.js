@@ -23,20 +23,13 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/login', loginRouter);
-app.use(authenticateToken);
-app.use('/asiakas', asiakasRouter);
-app.use(authenticateToken);
-app.use('/pankkitili', pankkitiliRouter);
-app.use(authenticateToken);
-app.use('/luottotili', luottotiliRouter);
-app.use(authenticateToken);
-app.use('/tilitapahtumat', tilitapahtumaRouter);
-app.use(authenticateToken);
-app.use('/kortti', korttiRouter);
-app.use(authenticateToken);
-app.use('/addNewAsiakasWithKortti', addNewAsiakasWithKorttiRouter);
-app.use(authenticateToken);
-app.use('/addFullClient', addFullClientRouter);
+app.use('/asiakas', authenticateToken, asiakasRouter);
+app.use('/pankkitili', authenticateToken, pankkitiliRouter);
+app.use('/luottotili', authenticateToken, luottotiliRouter);
+app.use('/tilitapahtumat', authenticateToken, tilitapahtumaRouter);
+app.use('/kortti', authenticateToken, korttiRouter);
+app.use('/addNewAsiakasWithKortti', authenticateToken, addNewAsiakasWithKorttiRouter);
+app.use('/addFullClient', authenticateToken, addFullClientRouter);
 
 
 function authenticateToken(req, res, next) {
@@ -55,6 +48,6 @@ function authenticateToken(req, res, next) {
       next()
     })
   }
-
+	
 
 module.exports = app;
