@@ -6,6 +6,7 @@
 #include <QJsonObject>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include "dashboard.h"
 #include "numpad.h"
 #include "rfid.h"
 
@@ -31,12 +32,15 @@ private:
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
+    Dashboard *dashboard;
     QString serialnum;
 
 public slots:
     void handlePIN(QString);
     void onCloseNumpad();
     void loginSlot(QNetworkReply *reply);
+    void logoutHandler();
+    void openDashboard();
     void spawnWindow(QString);
 
 

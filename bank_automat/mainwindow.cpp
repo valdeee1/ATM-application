@@ -63,6 +63,18 @@ void MainWindow::loginSlot(QNetworkReply *reply)
       networkManager->deleteLater();
 }
 
+void MainWindow::logoutHandler()
+{
+
+}
+
+void MainWindow::openDashboard()
+{
+    dashboard = new Dashboard(this);
+    connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
+    dashboard->show();
+}
+
 void MainWindow::spawnWindow(QString sarjanumero)
 {
     serialnum = sarjanumero;
