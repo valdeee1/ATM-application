@@ -57,9 +57,9 @@
    <widget class="QPushButton" name="logoutButton">
     <property name="geometry">
      <rect>
-      <x>295</x>
+      <x>290</x>
       <y>200</y>
-      <width>61</width>
+      <width>101</width>
       <height>20</height>
      </rect>
     </property>
@@ -74,7 +74,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>18</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
