@@ -20,7 +20,7 @@ MainWindow::~MainWindow()
     delete ptrRfid;
     delete pNumpad;
 }
-
+g
 void MainWindow::handlePIN(QString passedPIN)
 {
     pin = passedPIN;
