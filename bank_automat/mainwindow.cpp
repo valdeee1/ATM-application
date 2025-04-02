@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     dashboard = new Dashboard(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::sendWebToken,dashboard,&Dashboard::handleWebToken);
+    connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
 }
 
 MainWindow::~MainWindow()
@@ -25,12 +26,10 @@ MainWindow::~MainWindow()
 void MainWindow::handlePIN(QString passedPIN)
 {
     pin = passedPIN;
-    qDebug() << "Passed PIN is: " + pin;
 }
 
 void MainWindow::onCloseNumpad()
 {
-    ui->PIN->setText(pin);
     QJsonObject login;
     login.insert("sarjanumero", serialnum);
     login.insert("pinkoodi", pin);
@@ -45,38 +44,53 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-    response_data=reply->readAll();
-    qDebug()<<response_data;
-      if(response_data.length()<2 || response_data=="db_error"){
-          qDebug()<<"Virhe verkkoyhteydessä";
+        response_data = reply->readAll();
+        if (response_data.length() < 2 || response_data == "db_error") {
+            qDebug() << "Virhe verkkoyhteydessä";
+            ui->status->setText("Verkko rikki");
+        } else {
+            if (response_data == "false") {
+                qDebug() << "Salasana ja sarjanumero eivät täsmää";
+                ui->status->setText("Seis");
+            } else {
+                QJsonDocument data = QJsonDocument::fromJson(response_data);
+                QJsonObject responseJson = data.object();
+                QString token = responseJson["token"].toString();
+                QString etunimi = responseJson["etunimi"].toString();
+                QString sukunimi = responseJson["sukunimi"].toString();
+                QString idasiakas = QString::number(responseJson["idasiakas"].toInt());
+                qDebug()<<etunimi<<sukunimi<<idasiakas;
 
-          ui->status->setText("Verkko rikki");
-      } else {
-          if (response_data == "false") {
-              qDebug() << "Salasana ja sarjanumero eivät täsmää";
-              ui->status->setText("Seis");
-          } else {
-              QJsonDocument data = QJsonDocument::fromJson(response_data);
-              QJsonObject responseJson = data.object();
-              QString token = responseJson["token"].toString();
-              webToken = token.toUtf8();
-              emit sendWebToken(webToken);
-              ui->status->setText("Tervetulloo :3");
-              openDashboard();
-          }
-      }
+                if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty()) {
+                    qDebug() << "Tietoa puuttuu";
+                } else {
+                    webToken = token.toUtf8();
+                    emit sendWebToken(webToken);
+                    emit sendData(etunimi, sukunimi, idasiakas);
+                    ui->status->setText("Tervetulloo :3");
+                    openDashboard();
+                }
+            }
+        }
 
-      reply->deleteLater();
-      networkManager->deleteLater();
-}
+        reply->deleteLater();
+        networkManager->deleteLater();
+    }
+
 
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
+    dashboard->close();
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    ui->status->setText("Lue kortti");
+
+
 }
 
 void MainWindow::openDashboard()
 {
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     dashboard->show();
 }
@@ -85,13 +99,12 @@ void MainWindow::spawnWindow(QString sarjanumero)
 {
     serialnum = sarjanumero;
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    qDebug()<<"Sarjanumero: "<<serialnum;
-    qDebug() << "Numpad avattu";
     pNumpad = new Numpad(this);
-    connect(pNumpad,SIGNAL(setPIN(QString)),this,SLOT(handlePIN(QString)));
+    connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
     connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
-    ui->status->setText("Anna PIN");
+    qDebug()<<"Sarjanumero: "<<serialnum;
     pNumpad->exec();
+    pNumpad->deleteLater();
 }
 
 
