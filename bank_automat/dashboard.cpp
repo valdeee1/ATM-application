@@ -6,6 +6,7 @@ Dashboard::Dashboard(QWidget *parent)
     , ui(new Ui::Dashboard)
 {
     ui->setupUi(this);
+    networkManager = new QNetworkAccessManager(this);
     //connectit napeille
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
@@ -27,11 +28,11 @@ void Dashboard::handleWebToken(QByteArray w)
 //saldo napin handler
 void Dashboard::balanceClickHandler()
 {
-    QString get_endpoint = environment::url() + "/pankkitili" + "/2";
-    QNetworkRequest request(get_endpoint);
+    QString get_endpoint = environment::url() + "/pankkitili" + "/" + asiakasid;
+    QNetworkRequest request((QUrl(get_endpoint)));
     qDebug()<<get_endpoint;
+    qDebug()<<webToken;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
-    networkManager = new QNetworkAccessManager(this);
     reply = networkManager->get(request);
     reply->setProperty("slotName", "balanceClickHandler");
     connect(networkManager,&QNetworkAccessManager::finished,this,&Dashboard::handleResponse);
@@ -40,6 +41,8 @@ void Dashboard::balanceClickHandler()
 //siirto napin handler
 void Dashboard::withdrawClickHandler()
 {
+
+
 }
 
 //siirto napin handler
@@ -50,6 +53,7 @@ void Dashboard::transferClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
+
 }
 
 //uloskirjautumis napin handler
@@ -74,7 +78,7 @@ void Dashboard::handleResponse()
         }
     }
     else if(reply->property("slotName").toString() == "withDrawClickHandler"){
-        qDebug()<<"toimii";
+        qDebug()<<"Withdraw toimii";
 
     }
     else if(reply->property("slotName").toString() == "transferClickHandler"){
@@ -89,4 +93,11 @@ void Dashboard::handleResponse()
         qDebug()<<"Virhe slottia valitessa";
     }
 
+}
+
+void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas){
+    asiakasid = idasiakas;
+    qDebug()<<"Saatu asiakasid: "<<asiakasid;
+    QString teksti = "Tervetuloa "+etunimi + " " + sukunimi;
+    ui->tervetuloaLineEdit->setText(teksti);
 }

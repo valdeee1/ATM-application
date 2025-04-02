@@ -38,6 +38,8 @@ private:
 
 signals:
     void sendWebToken(QByteArray);
+    void sendData(QString, QString, QString);
+
 
 public slots:
     void handlePIN(QString);
