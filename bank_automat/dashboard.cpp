@@ -72,9 +72,9 @@ void Dashboard::handleResponse()
             QJsonObject responseJson = data.object();
             QString saldo = responseJson["saldo"].toString();
             qDebug()<<saldo;
-            //Balance *dialog = new Balance(this);
-            //dialog->showBalance(saldo);
-            //dialog->exec();
+            Balance *dialog = new Balance(this);
+            dialog->showBalance(saldo);
+            dialog->exec();
 
         }
     }
