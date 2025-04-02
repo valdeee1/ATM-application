@@ -9,9 +9,10 @@ MainWindow::MainWindow(QWidget *parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
-    //connect(ui->PIN,&QLineEdit::returnPressed,this,&MainWindow::spawnWindow);
     ptrRfid = new Rfid(this);
+    dashboard = new Dashboard(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    connect(this,&MainWindow::sendWebToken,dashboard,&Dashboard::handleWebToken);
 }
 
 MainWindow::~MainWindow()
@@ -45,6 +46,7 @@ void MainWindow::onCloseNumpad()
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
     response_data=reply->readAll();
+    qDebug()<<response_data;
       if(response_data.length()<2 || response_data=="db_error"){
           qDebug()<<"Virhe verkkoyhteydessä";
 
@@ -54,8 +56,13 @@ void MainWindow::loginSlot(QNetworkReply *reply)
               qDebug() << "Salasana ja sarjanumero eivät täsmää";
               ui->status->setText("Seis");
           } else {
-              qDebug() << response_data;
+              QJsonDocument data = QJsonDocument::fromJson(response_data);
+              QJsonObject responseJson = data.object();
+              QString token = responseJson["token"].toString();
+              webToken = token.toUtf8();
+              emit sendWebToken(webToken);
               ui->status->setText("Tervetulloo :3");
+              openDashboard();
           }
       }
 
@@ -65,12 +72,12 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
 void MainWindow::logoutHandler()
 {
+    qDebug()<<"Kirjaudutaan ulos";
     dashboard->close();
 }
 
 void MainWindow::openDashboard()
 {
-    dashboard = new Dashboard(this);
     connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     dashboard->show();
 }

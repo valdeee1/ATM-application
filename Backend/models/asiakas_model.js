@@ -7,7 +7,7 @@ const asiakas={
         return db.query('SELECT * FROM asiakas',callback);
     },
     getById(id, callback){
-        return db.query('SELECT * FROM asiakas WHERE idasiakas=?',[id],callback);
+        return db.query('SELECT etunimi, sukunimi FROM asiakas WHERE idasiakas=?',[id],callback);
     },
     add(newAsiakas,callback){
         return db.query('INSERT INTO asiakas(etunimi, sukunimi) VALUES(?,?)',[newAsiakas.etunimi, newAsiakas.sukunimi],callback);

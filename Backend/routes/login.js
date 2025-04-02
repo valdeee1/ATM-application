@@ -27,9 +27,21 @@ router.post('/',
               bcrypt.compare(pin,dbResult[0].pinkoodi, function(err,compareResult) {
                 if(compareResult) {
                   console.log("success");
-                  const token = generateAccessToken({ sarjanumero: sarjanumero });
-                  response.setHeader('Content-Type', 'application/json'); 
-                  response.send(token);
+                  login.getName(sarjanumero, function(dbError, dbResult) {
+                    if(dbError){
+                      response.json(dbError);
+                    }
+                    else{
+                      console.log("name: " + dbResult[0].etunimi + " " + dbResult[0].sukunimi);
+                      const token = generateAccessToken({ sarjanumero: sarjanumero });
+                      response.setHeader('Content-Type', 'application/json'); 
+                      response.json({
+                        etunimi: dbResult[0].etunimi,
+                        sukunimi: dbResult[0].sukunimi,
+                        sarjanumero: sarjanumero,
+                        token: token});
+                    }
+                  })
                 }
 
                 else {

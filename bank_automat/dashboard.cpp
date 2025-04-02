@@ -19,28 +19,37 @@ Dashboard::~Dashboard()
     delete ui;
 }
 
+void Dashboard::handleWebToken(QByteArray w)
+{
+    webToken = w;
+}
+
 //saldo napin handler
 void Dashboard::balanceClickHandler()
 {
-    qDebug() << "Balance button clicked!";
+    QString get_endpoint = environment::url() + "/pankkitili" + "/2";
+    QNetworkRequest request(get_endpoint);
+    qDebug()<<get_endpoint;
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
+    networkManager = new QNetworkAccessManager(this);
+    reply = networkManager->get(request);
+    reply->setProperty("slotName", "balanceClickHandler");
+    connect(networkManager,&QNetworkAccessManager::finished,this,&Dashboard::handleResponse);
 }
 
 //siirto napin handler
 void Dashboard::withdrawClickHandler()
 {
-    qDebug() << "Withdraw button clicked!";
 }
 
 //siirto napin handler
 void Dashboard::transferClickHandler()
 {
-    qDebug() << "Transfer button clicked!";
 }
 
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
-    qDebug() << "Transactions button clicked!";
 }
 
 //uloskirjautumis napin handler
@@ -48,4 +57,36 @@ void Dashboard::logoutClickHandler()
 {
     emit logout();
     this->close();
+}
+
+void Dashboard::handleResponse()
+{
+    response_data = reply->readAll();
+    if(reply->property("slotName").toString() == "balanceClickHandler"){
+        if(response_data.length()<2 || response_data=="db_error"){
+            qDebug()<<"Virhe tietoliikenteessä";
+        }
+        else{
+            QJsonDocument data = QJsonDocument::fromJson(response_data);
+            QJsonObject responseJson = data.object();
+            QString saldo = responseJson["saldo"].toString();
+            qDebug()<<saldo;
+        }
+    }
+    else if(reply->property("slotName").toString() == "withDrawClickHandler"){
+        qDebug()<<"toimii";
+
+    }
+    else if(reply->property("slotName").toString() == "transferClickHandler"){
+        qDebug()<<"toimii";
+
+    }
+    else if(reply->property("slotName").toString() == "transactionsClickHandler"){
+        qDebug()<<"toimii";
+
+    }
+    else{
+        qDebug()<<"Virhe slottia valitessa";
+    }
+
 }
