@@ -33,6 +33,7 @@ void Dashboard::balanceClickHandler()
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
     networkManager = new QNetworkAccessManager(this);
     reply = networkManager->get(request);
+    reply->setProperty("slotName", "balanceClickHandler");
     connect(networkManager,&QNetworkAccessManager::finished,this,&Dashboard::handleResponse);
 }
 
@@ -61,14 +62,31 @@ void Dashboard::logoutClickHandler()
 void Dashboard::handleResponse()
 {
     response_data = reply->readAll();
-    qDebug()<<response_data;
-    if(response_data.length()<2 || response_data=="db_error"){
-        qDebug()<<"Virhe tietoliikenteessä";
+    if(reply->property("slotName").toString() == "balanceClickHandler"){
+        if(response_data.length()<2 || response_data=="db_error"){
+            qDebug()<<"Virhe tietoliikenteessä";
+        }
+        else{
+            QJsonDocument data = QJsonDocument::fromJson(response_data);
+            QJsonObject responseJson = data.object();
+            QString saldo = responseJson["saldo"].toString();
+            qDebug()<<saldo;
+        }
+    }
+    else if(reply->property("slotName").toString() == "withDrawClickHandler"){
+        qDebug()<<"toimii";
+
+    }
+    else if(reply->property("slotName").toString() == "transferClickHandler"){
+        qDebug()<<"toimii";
+
+    }
+    else if(reply->property("slotName").toString() == "transactionsClickHandler"){
+        qDebug()<<"toimii";
+
     }
     else{
-        QJsonDocument data = QJsonDocument::fromJson(response_data);
-        QJsonObject responseJson = data.object();
-        QString saldo = responseJson["saldo"].toString();
-        qDebug()<<saldo;
+        qDebug()<<"Virhe slottia valitessa";
     }
+
 }
