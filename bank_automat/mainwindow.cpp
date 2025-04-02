@@ -56,8 +56,10 @@ void MainWindow::loginSlot(QNetworkReply *reply)
               qDebug() << "Salasana ja sarjanumero eivät täsmää";
               ui->status->setText("Seis");
           } else {
-              qDebug() << response_data;
-              webToken = response_data;
+              QJsonDocument data = QJsonDocument::fromJson(response_data);
+              QJsonObject responseJson = data.object();
+              QString token = responseJson["token"].toString();
+              webToken = token.toUtf8();
               emit sendWebToken(webToken);
               ui->status->setText("Tervetulloo :3");
               openDashboard();
