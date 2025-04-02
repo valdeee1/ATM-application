@@ -21,6 +21,7 @@ MainWindow::~MainWindow()
     delete ui;
     delete ptrRfid;
     delete pNumpad;
+    delete dashboard;
 }
 
 void MainWindow::handlePIN(QString passedPIN)

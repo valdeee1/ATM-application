@@ -15,13 +15,15 @@ public:
     explicit Numpad(QWidget *parent = nullptr);
     QString card_id;
     ~Numpad();
+    void setLabel(QString);
 
 signals:
     void setPIN(QString);
 
 private:
-    Ui::Numpad *ui;
     QString pin;
+    Ui::Numpad *ui;
+
 
 
 private slots:

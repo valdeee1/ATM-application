@@ -24,6 +24,17 @@ router.get('/:id',function(request, response){
     })
 });
 
+router.get('/saldo/:id',function(request, response){
+    pankkitili.getSaldo(request.params.id,function(err, result){
+        if(err){
+            response.json(err);
+        }
+        else{
+            response.json(result[0]);
+        }
+    })
+});
+
 router.post('/',function(request, response){
     pankkitili.add(request.body, function(err, result){
         if(err){
