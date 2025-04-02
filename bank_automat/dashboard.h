@@ -7,7 +7,7 @@
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
 #include "environment.h"
-
+#include "balance.h"
 namespace Ui {
 class Dashboard;
 }

@@ -12,3 +12,11 @@ Balance::~Balance()
 {
     delete ui;
 }
+
+void Balance::showBalance(QString balance)
+{
+   // ui->BalanceLine->setText("Saldo:" + balance + "e");
+}
+
+
+

@@ -21,7 +21,7 @@ MainWindow::~MainWindow()
     delete ptrRfid;
     delete pNumpad;
 }
-g
+
 void MainWindow::handlePIN(QString passedPIN)
 {
     pin = passedPIN;
@@ -73,7 +73,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
-    dashboard->close();
 }
 
 void MainWindow::openDashboard()

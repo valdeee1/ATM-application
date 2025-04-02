@@ -14,9 +14,12 @@ class Balance : public QDialog
 public:
     explicit Balance(QWidget *parent = nullptr);
     ~Balance();
+    void showBalance(QString);
 
 private:
     Ui::Balance *ui;
+
+
 };
 
 #endif // BALANCE_H
