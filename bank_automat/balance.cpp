@@ -6,6 +6,7 @@ Balance::Balance(QWidget *parent)
     , ui(new Ui::Balance)
 {
     ui->setupUi(this);
+    connect(ui->returnButton,&QPushButton::clicked,this, &Balance::returnHandler);
 }
 
 Balance::~Balance()
@@ -15,7 +16,13 @@ Balance::~Balance()
 
 void Balance::showBalance(QString balance)
 {
-   ui->BalanceLine->setText("Saldo:" + balance + "e");
+   ui->BalanceLine->setText("Saldo: " + balance + "€");
+}
+
+void Balance::returnHandler()
+{
+    this->reject();
+    this->deleteLater();
 }
 
 

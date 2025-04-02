@@ -18,6 +18,8 @@ public:
 
 private:
     Ui::Balance *ui;
+private slots:
+    void returnHandler();
 
 
 };
