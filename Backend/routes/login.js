@@ -30,17 +30,24 @@ router.post('/',
                   login.getName(sarjanumero, function(dbError, dbResult) {
                     if(dbError){
                       response.json(dbError);
+                      console.log("Error getting name from database");
                     }
                     else{
+                      if(dbResult.length == 0){
+                        console.log("Error getting name from database");
+                        response.send(false);
+                      }
+                      else{
                       console.log("name: " + dbResult[0].etunimi + " " + dbResult[0].sukunimi);
                       const token = generateAccessToken({ sarjanumero: sarjanumero });
                       response.setHeader('Content-Type', 'application/json'); 
                       response.json({
                         etunimi: dbResult[0].etunimi,
                         sukunimi: dbResult[0].sukunimi,
+                        idasiakas: dbResult[0].idasiakas,
                         sarjanumero: sarjanumero,
                         token: token});
-                    }
+                      }}
                   })
                 }
 

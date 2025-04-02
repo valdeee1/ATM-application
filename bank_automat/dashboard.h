@@ -26,10 +26,11 @@ private:
     QNetworkReply *reply;
     QByteArray response_data;
     QByteArray webToken;
+    QString asiakasid;
 
 public slots:
     void handleWebToken(QByteArray);
-    void handleNimi(QString, QString);
+    void handleData(QString, QString, QString);
 
 private slots:
     void balanceClickHandler();

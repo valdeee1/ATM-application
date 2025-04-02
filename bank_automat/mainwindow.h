@@ -38,7 +38,7 @@ private:
 
 signals:
     void sendWebToken(QByteArray);
-    void sendNimi(QString, QString);
+    void sendData(QString, QString, QString);
 
 
 public slots:

@@ -13,7 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     dashboard = new Dashboard(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::sendWebToken,dashboard,&Dashboard::handleWebToken);
-    connect(this,&MainWindow::sendNimi,dashboard,&Dashboard::handleNimi);
+    connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
 }
 
 MainWindow::~MainWindow()
@@ -44,32 +44,40 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-    response_data=reply->readAll();
-      if(response_data.length()<2 || response_data=="db_error"){
-          qDebug()<<"Virhe verkkoyhteydessä";
+        response_data = reply->readAll();
+        if (response_data.length() < 2 || response_data == "db_error") {
+            qDebug() << "Virhe verkkoyhteydessä";
+            ui->status->setText("Verkko rikki");
+        } else {
+            if (response_data == "false") {
+                qDebug() << "Salasana ja sarjanumero eivät täsmää";
+                ui->status->setText("Seis");
+            } else {
+                QJsonDocument data = QJsonDocument::fromJson(response_data);
+                QJsonObject responseJson = data.object();
+                QString token = responseJson["token"].toString();
+                QString etunimi = responseJson["etunimi"].toString();
+                QString sukunimi = responseJson["sukunimi"].toString();
+                QString idasiakas = QString::number(responseJson["idasiakas"].toInt());
+                qDebug()<<etunimi<<sukunimi<<idasiakas;
 
-          ui->status->setText("Verkko rikki");
-      } else {
-          if (response_data == "false") {
-              qDebug() << "Salasana ja sarjanumero eivät täsmää";
-              ui->status->setText("Seis");
-          } else {
-              QJsonDocument data = QJsonDocument::fromJson(response_data);
-              QJsonObject responseJson = data.object();
-              QString token = responseJson["token"].toString();
-              QString etunimi = responseJson["etunimi"].toString();
-              QString sukunimi = responseJson["sukunimi"].toString();
-              webToken = token.toUtf8();
-              emit sendWebToken(webToken);
-              emit sendNimi(etunimi, sukunimi);
-              ui->status->setText("Tervetulloo :3");
-              openDashboard();
-          }
-      }
+                if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty()) {
+                    qDebug() << "Tietoa puuttuu";
+                } else {
+                    qDebug() << token;
+                    webToken = token.toUtf8();
+                    emit sendWebToken(webToken);
+                    emit sendData(etunimi, sukunimi, idasiakas);
+                    ui->status->setText("Tervetulloo :3");
+                    openDashboard();
+                }
+            }
+        }
 
-      reply->deleteLater();
-      networkManager->deleteLater();
-}
+        reply->deleteLater();
+        networkManager->deleteLater();
+    }
+
 
 void MainWindow::logoutHandler()
 {
