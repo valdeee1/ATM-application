@@ -64,7 +64,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty()) {
                     qDebug() << "Tietoa puuttuu";
                 } else {
-                    qDebug() << token;
                     webToken = token.toUtf8();
                     emit sendWebToken(webToken);
                     emit sendData(etunimi, sukunimi, idasiakas);
