@@ -46,6 +46,7 @@ void MainWindow::onCloseNumpad()
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
     response_data=reply->readAll();
+    qDebug()<<response_data;
       if(response_data.length()<2 || response_data=="db_error"){
           qDebug()<<"Virhe verkkoyhteydessä";
 
