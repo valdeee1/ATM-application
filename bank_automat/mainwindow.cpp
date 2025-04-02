@@ -65,7 +65,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
 void MainWindow::logoutHandler()
 {
-
+    dashboard->close();
 }
 
 void MainWindow::openDashboard()
