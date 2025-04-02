@@ -29,6 +29,7 @@ private:
 
 public slots:
     void handleWebToken(QByteArray);
+    void handleNimi(QString, QString);
 
 private slots:
     void balanceClickHandler();

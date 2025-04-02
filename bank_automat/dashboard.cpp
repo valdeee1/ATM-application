@@ -50,6 +50,7 @@ void Dashboard::transferClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
+
 }
 
 //uloskirjautumis napin handler
@@ -89,4 +90,9 @@ void Dashboard::handleResponse()
         qDebug()<<"Virhe slottia valitessa";
     }
 
+}
+
+void Dashboard::handleNimi(QString etunimi, QString sukunimi){
+    QString teksti = "Tervetuloa "+etunimi + " " + sukunimi;
+    ui->tervetuloaLineEdit->setText(teksti);
 }
