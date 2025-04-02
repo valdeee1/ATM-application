@@ -13,14 +13,17 @@
   <property name="windowTitle">
    <string>Dialog</string>
   </property>
-  <widget class="QLineEdit" name="BalanceLine">
+  <widget class="QLabel" name="BalanceLine">
    <property name="geometry">
     <rect>
-     <x>60</x>
-     <y>70</y>
-     <width>111</width>
-     <height>31</height>
+     <x>90</x>
+     <y>90</y>
+     <width>37</width>
+     <height>12</height>
     </rect>
+   </property>
+   <property name="text">
+    <string>TextLabel</string>
    </property>
   </widget>
  </widget>

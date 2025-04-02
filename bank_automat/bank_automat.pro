@@ -15,7 +15,7 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     numpad.cpp \
-    environment.cpp \
+    environment.cpp
 
 HEADERS += \
     balance.h \

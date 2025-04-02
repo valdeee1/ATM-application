@@ -15,7 +15,7 @@ Balance::~Balance()
 
 void Balance::showBalance(QString balance)
 {
-   // ui->BalanceLine->setText("Saldo:" + balance + "e");
+    ui->BalanceLine->setText("Saldo:" + balance + "e");
 }
 
 
