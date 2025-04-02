@@ -10,6 +10,7 @@ CONFIG += c++17
 #DEFINES += QT_DISABLE_DEPRECATED_BEFORE=0x060000    # disables all the APIs deprecated before Qt 6.0.0
 
 SOURCES += \
+    balance.cpp \
     dashboard.cpp \
     main.cpp \
     mainwindow.cpp \
@@ -17,12 +18,14 @@ SOURCES += \
     environment.cpp
 
 HEADERS += \
+    balance.h \
     dashboard.h \
     mainwindow.h \
     numpad.h \
     environment.h
 
 FORMS += \
+    balance.ui \
     dashboard.ui \
     mainwindow.ui \
     numpad.ui
