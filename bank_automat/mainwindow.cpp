@@ -85,6 +85,7 @@ void MainWindow::logoutHandler()
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
 
+
 }
 
 void MainWindow::openDashboard()
