@@ -8,6 +8,7 @@
 #include <QtNetwork/QtNetwork>
 #include "environment.h"
 #include "balance.h"
+#include <QMessageBox>
 #include "numpad.h"
 namespace Ui {
 class Dashboard;
@@ -25,11 +26,10 @@ private:
     Ui::Dashboard *ui;
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
-    QNetworkReply *reply;
     QByteArray response_data;
     QByteArray webToken;
     QString asiakasid;
-    double saldoChange;
+    QString saldo;
     int pankkitiliid, korttiid;
 
 public slots:
@@ -42,9 +42,9 @@ private slots:
     void transferClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
-    void handleResponse();
+    void handleResponse(QNetworkReply *reply);
     void withdrawTransfer(QString);
-    void showResult();
+    void showResult(QNetworkReply *reply);
 signals:
     void logout();
 };
