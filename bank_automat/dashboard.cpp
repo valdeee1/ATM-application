@@ -18,6 +18,7 @@ Dashboard::Dashboard(QWidget *parent)
 Dashboard::~Dashboard()
 {
     delete ui;
+    delete networkManager;
 }
 
 void Dashboard::handleWebToken(QByteArray w)
@@ -41,8 +42,12 @@ void Dashboard::balanceClickHandler()
 //siirto napin handler
 void Dashboard::withdrawClickHandler()
 {
-
-
+    QString getSaldo = environment::url() + "/pankkitili/"+ asiakasid;
+    QNetworkRequest request((QUrl(getSaldo)));
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
+    reply = networkManager->get(request);
+    reply->setProperty("slotName", "withdrawClickHandler");
+    connect(networkManager,&QNetworkAccessManager::finished,this,&Dashboard::handleResponse);
 }
 
 //siirto napin handler
@@ -66,10 +71,12 @@ void Dashboard::logoutClickHandler()
 
 void Dashboard::handleResponse()
 {
+    disconnect(networkManager,&QNetworkAccessManager::finished,this,&Dashboard::handleResponse);
     response_data = reply->readAll();
     if(reply->property("slotName").toString() == "balanceClickHandler"){
         if(response_data.length()<2 || response_data=="db_error"){
             qDebug()<<"Virhe tietoliikenteessä";
+            qDebug()<<response_data;
         }
         else{
             QJsonDocument data = QJsonDocument::fromJson(response_data);
@@ -82,8 +89,18 @@ void Dashboard::handleResponse()
 
         }
     }
-    else if(reply->property("slotName").toString() == "withDrawClickHandler"){
+    else if(reply->property("slotName").toString() == "withdrawClickHandler"){
         qDebug()<<"Withdraw toimii";
+        QJsonDocument data = QJsonDocument::fromJson(response_data);
+        QJsonObject responseJson = data.object();
+        saldoChange = responseJson["saldo"].toDouble();
+        pankkitiliid = responseJson["idpankkitili"].toInt();
+        korttiid = responseJson["idkortti"].toInt();
+        pNumpad = new Numpad(this);
+        connect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
+        pNumpad->setLabel("Anna nostettava summa");
+        pNumpad->exec();
+        pNumpad->deleteLater();
 
     }
     else if(reply->property("slotName").toString() == "transferClickHandler"){
@@ -98,6 +115,36 @@ void Dashboard::handleResponse()
         qDebug()<<"Virhe slottia valitessa";
     }
 
+}
+
+void Dashboard::withdrawTransfer(QString s)
+{
+    disconnect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
+    double sum = s.toDouble();
+    sum -= saldoChange;
+    QJsonObject newData;
+    newData.insert("idpankkitili", pankkitiliid);
+    newData.insert("saldo", sum);
+    newData.insert("idkortti", korttiid);
+    newData.insert("idasiakas",asiakasid);
+    QString put_endpoint = environment::url() + "/pankkitili/" + asiakasid;
+    QNetworkRequest request((QUrl(put_endpoint)));
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    reply = networkManager->put(request,QJsonDocument(newData).toJson());
+    connect(networkManager, &QNetworkAccessManager::finished, this,&Dashboard::showResult);
+}
+
+void Dashboard::showResult()
+{
+    response_data = reply->readAll();
+    qDebug()<<response_data;
+    if(response_data == "1"){
+        qDebug()<<"Nosto onnistui";
+    }
+    else{
+        qDebug()<<"Nosto epäonnistui";
+    }
 }
 
 void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas){
