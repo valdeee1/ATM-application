@@ -3,3 +3,4 @@ bank_automat/build/
 bank_automat/*.user
 bank_automat/rfid/build/
 bank_automat/rfid/*.pro.user
+bank_automat/rfid/*.pro.user.*
