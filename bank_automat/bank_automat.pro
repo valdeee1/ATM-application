@@ -44,3 +44,10 @@ else:unix:!macx: LIBS += -L$$PWD/rfid/build/ -lrfid
 
 INCLUDEPATH += $$PWD/rfid
 DEPENDPATH += $$PWD/rfid/build
+
+win32:CONFIG(release, debug|release): LIBS += -L$$PWD/rfid/build/Desktop_Qt_6_7_2_MinGW_64_bit-Debug/release/ -lrfid
+else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/rfid/build/Desktop_Qt_6_7_2_MinGW_64_bit-Debug/debug/ -lrfid
+else:unix:!macx: LIBS += -L$$PWD/rfid/build/Desktop_Qt_6_7_2_MinGW_64_bit-Debug/ -lrfid
+
+INCLUDEPATH += $$PWD/rfid/build
+DEPENDPATH += $$PWD/rfid/build

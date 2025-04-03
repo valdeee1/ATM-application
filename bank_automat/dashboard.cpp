@@ -66,7 +66,6 @@ void Dashboard::logoutClickHandler()
 {
     emit logout();
     this->close();
-    this->deleteLater();
 }
 
 void Dashboard::handleResponse()
