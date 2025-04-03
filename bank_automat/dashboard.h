@@ -42,6 +42,7 @@ private slots:
     void transferClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
+    void depositClickHandler();
     void handleResponse(QNetworkReply *reply);
     void withdrawTransfer(QString);
     void showResult(QNetworkReply *reply);

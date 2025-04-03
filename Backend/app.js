@@ -33,6 +33,11 @@ app.use('/addFullClient', authenticateToken, addFullClientRouter);
 
 
 function authenticateToken(req, res, next) {
+  const publicRoutes = ['/addFullClient', '/login'];
+      if (publicRoutes.includes(req.path)) {
+          console.log(`Autentikointi ohitettu reitille: ${req.path}`);
+          return next(); // Jatka ilman autentikointia
+      }
     const authHeader = req.headers['authorization']
     const token = authHeader && authHeader.split(' ')[1]
   

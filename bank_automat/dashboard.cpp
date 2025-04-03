@@ -13,6 +13,7 @@ Dashboard::Dashboard(QWidget *parent)
     connect(ui->transferButton,&QPushButton::clicked,this, &Dashboard::transferClickHandler);
     connect(ui->transactionsButton,&QPushButton::clicked,this, &Dashboard::transactionsClickHandler);
     connect(ui->logoutButton,&QPushButton::clicked,this, &Dashboard::logoutClickHandler);
+    connect(ui->talletusButton,&QPushButton::clicked,this, &Dashboard::depositClickHandler);
 }
 
 Dashboard::~Dashboard()
@@ -66,6 +67,11 @@ void Dashboard::logoutClickHandler()
 {
     emit logout();
     this->close();
+}
+
+void Dashboard::depositClickHandler()
+{
+    qDebug()<<"talletus nappi";
 }
 
 void Dashboard::handleResponse(QNetworkReply *reply)
