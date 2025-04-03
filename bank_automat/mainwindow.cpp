@@ -49,6 +49,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         if (response_data.length() < 2 || response_data == "db_error") {
             qDebug() << "Virhe verkkoyhteydessä";
             ui->status->setText("Verkko rikki");
+            pNumpad->close();
         } else {
             if (response_data == "false") {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";

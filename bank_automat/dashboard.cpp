@@ -76,6 +76,7 @@ void Dashboard::handleResponse()
     if(reply->property("slotName").toString() == "balanceClickHandler"){
         if(response_data.length()<2 || response_data=="db_error"){
             qDebug()<<"Virhe tietoliikenteessä";
+            qDebug()<<response_data;
         }
         else{
             QJsonDocument data = QJsonDocument::fromJson(response_data);
@@ -93,8 +94,8 @@ void Dashboard::handleResponse()
         QJsonDocument data = QJsonDocument::fromJson(response_data);
         QJsonObject responseJson = data.object();
         saldoChange = responseJson["saldo"].toDouble();
-        pankkitiliid = responseJson["idpankkitili"].toString();
-        korttiid = responseJson["idkortti"].toString();
+        pankkitiliid = responseJson["idpankkitili"].toInt();
+        korttiid = responseJson["idkortti"].toInt();
         pNumpad = new Numpad(this);
         connect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
         pNumpad->setLabel("Anna nostettava summa");
@@ -120,7 +121,7 @@ void Dashboard::withdrawTransfer(QString s)
 {
     disconnect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
     double sum = s.toDouble();
-    sum = sum - saldoChange;
+    sum -= saldoChange;
     QJsonObject newData;
     newData.insert("idpankkitili", pankkitiliid);
     newData.insert("saldo", sum);
@@ -138,7 +139,7 @@ void Dashboard::showResult()
 {
     response_data = reply->readAll();
     qDebug()<<response_data;
-    if(response_data == 1){
+    if(response_data == "1"){
         qDebug()<<"Nosto onnistui";
     }
     else{

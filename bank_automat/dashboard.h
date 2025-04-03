@@ -30,7 +30,7 @@ private:
     QByteArray webToken;
     QString asiakasid;
     double saldoChange;
-    QString pankkitiliid, korttiid;
+    int pankkitiliid, korttiid;
 
 public slots:
     void handleWebToken(QByteArray);
