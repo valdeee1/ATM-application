@@ -15,20 +15,23 @@ SOURCES += \
     main.cpp \
     mainwindow.cpp \
     numpad.cpp \
-    environment.cpp
+    environment.cpp \
+    withdraw.cpp
 
 HEADERS += \
     balance.h \
     dashboard.h \
     mainwindow.h \
     numpad.h \
-    environment.h
+    environment.h \
+    withdraw.h
 
 FORMS += \
     balance.ui \
     dashboard.ui \
     mainwindow.ui \
-    numpad.ui
+    numpad.ui \
+    withdraw.ui
 
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
