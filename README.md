@@ -1,1 +1,33 @@
-# L03
+# TVT24SPL L03-ryhmän pankkiautomaattisovellus
+
+Tästä reposta löytyy L03-ryhmän versio Ohjelmistokehityksen sovellusprojekti-kurssin pankkiautomaattisovelluksesta.
+
+## Sovelluksen komponentit
+
+- Käyttöliittymä tehty Qt - C++ (bank_automat)
+- Node.js Express API (Backend)
+- MySQL - tietokanta
+
+## Ominaisuudet / Tavoitteet
+
+Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
+
+ - [x] Tietokanta, josta löytyy asiakkaan tiedot ja pin-koodi hashattuna
+ - [x] CRUD-operaatiot kaikille tietokannan tauluille 
+ - [ ] Käyttöliittymä:
+    - [x] Käyttäjä pääsee kirjautumaan omalla pin-koodilla
+    - [x] Käyttäjä pääsee katsomaan saldoaan
+    - [ ] Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
+    - [ ] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
+    - [ ] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
+    - [ ] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
+    - [ ] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
+    - [ ] Tilitapahtumien selaus
+ - [ ] Tilakaavio
+## Tietokannan rakenne UML-malli
+
+![](UML/tietokanta_uml.png)
+
+
+
+
