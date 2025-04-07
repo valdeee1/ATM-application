@@ -33,8 +33,6 @@ app.use('/addNewAsiakasWithKortti', authenticateToken, addNewAsiakasWithKorttiRo
 
 
 function authenticateToken(req, res, next) {
-      // Ohita autentikointi tietyille reiteille
-      const publicRoutes = ['/addFullClient', '/login'];
       if (publicRoutes.includes(req.path)) {
           console.log(`Autentikointi ohitettu reitille: ${req.path}`);
           return next(); // Jatka ilman autentikointia
