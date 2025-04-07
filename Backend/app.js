@@ -22,18 +22,19 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/login', loginRouter);
+app.use('/addFullClient', authenticateToken,addFullClientRouter);
+app.use('/login', authenticateToken, loginRouter);
 app.use('/asiakas', authenticateToken, asiakasRouter);
 app.use('/pankkitili', authenticateToken, pankkitiliRouter);
 app.use('/luottotili', authenticateToken, luottotiliRouter);
 app.use('/tilitapahtumat', authenticateToken, tilitapahtumaRouter);
 app.use('/kortti', authenticateToken, korttiRouter);
 app.use('/addNewAsiakasWithKortti', authenticateToken, addNewAsiakasWithKorttiRouter);
-app.use('/addFullClient', authenticateToken, addFullClientRouter);
 
 
 function authenticateToken(req, res, next) {
-  const publicRoutes = ['/addFullClient', '/login'];
+      // Ohita autentikointi tietyille reiteille
+      const publicRoutes = ['/addFullClient', '/login'];
       if (publicRoutes.includes(req.path)) {
           console.log(`Autentikointi ohitettu reitille: ${req.path}`);
           return next(); // Jatka ilman autentikointia
