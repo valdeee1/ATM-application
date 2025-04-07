@@ -32,10 +32,6 @@ int rfidDetect::exec()
                     qDebug() << "portista " << detectedPort << "\n";
                     emit signalFound(detectedPort);
                 }
-                if(portInfo.productIdentifier() != device)
-                {
-                    qDebug() << "Laitetta ei löydy";
-                }
 
             }
         sleep(10);
