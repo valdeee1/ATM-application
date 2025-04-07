@@ -154,6 +154,7 @@ void Dashboard::showResult(QNetworkReply *reply)
     }
     else{
         qDebug()<<"Nosto epäonnistui";
+        QMessageBox::warning(this, "Nosto", "Nosto epäonnistui!");
     }
     reply->deleteLater();
 }
