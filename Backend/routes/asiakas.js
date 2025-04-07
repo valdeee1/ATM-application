@@ -85,11 +85,13 @@ router.post('/addNewAsiakasWithKortti',
     });
     router.post('/addFullClient',
         function(request, response) {
-            if(request.body.etunimi && request.body.sukunimi && request.body.sarjanumero && request.body.pinkoodi && 
+            if(request.body.etunimi && request.body.sukunimi && request.body.osoite && request.body.puhelinnumero && request.body.sarjanumero && request.body.pinkoodi && 
                 request.body.ptilisaldo && request.body.ltilisaldo && request.body.luottoraja){
                 const newData ={
                     etunimi: request.body.etunimi,
                     sukunimi: request.body.sukunimi,
+                    osoite: request.body.osoite,
+                    puhelinnumero: request.body.puhelinnumero,
                     sarjanumero: request.body.sarjanumero,
                     pinkoodi: request.body.pinkoodi,
                     ptilisaldo: request.body.ptilisaldo,

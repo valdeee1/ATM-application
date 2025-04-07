@@ -5,7 +5,7 @@ const pankkitili={
         return db.query('SELECT * FROM pankkitili',callback);
     },
     getById(id, callback){
-        return db.query('SELECT * FROM pankkitili WHERE idpankkitili=?',[id],callback);
+        return db.query('SELECT * FROM pankkitili WHERE idasiakas=?',[id],callback);
     },
     add(newPankkitili,callback){
         return db.query('INSERT INTO pankkitili(saldo, idkortti, idasiakas) VALUES(?,?,?)',[newPankkitili.saldo, newPankkitili.idkortti, newPankkitili.idasiakas],callback);

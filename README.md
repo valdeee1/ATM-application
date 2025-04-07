@@ -26,7 +26,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
  - [ ] Tilakaavio
 ## Tietokannan rakenne UML-malli
 
-![](UML/tietokanta_uml.png)
+![](UML/er_kaavio.png)
 
 
 

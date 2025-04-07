@@ -88,18 +88,23 @@ void Dashboard::handleResponse(QNetworkReply *reply)
         }
     }
     else if(reply->property("slotName").toString() == "withdrawClickHandler"){
-        qDebug()<<"Withdraw toimii";
-        QJsonDocument data = QJsonDocument::fromJson(response_data);
-        QJsonObject responseJson = data.object();
-        saldo = responseJson["saldo"].toString();
-        pankkitiliid = responseJson["idpankkitili"].toInt();
-        korttiid = responseJson["idkortti"].toInt();
-        pNumpad = new Numpad(this);
-        connect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
-        pNumpad->setLabel("Anna nostettava summa");
-        pNumpad->exec();
-        pNumpad->deleteLater();
-
+        if(response_data.length()<2 ||response_data=="db_error"){
+            qDebug()<<"Virhe tietoliikenteessä";
+            qDebug()<<response_data;
+        }
+        else{
+            qDebug()<<"Withdraw toimii";
+            QJsonDocument data = QJsonDocument::fromJson(response_data);
+            QJsonObject responseJson = data.object();
+            saldo = responseJson["saldo"].toString();
+            pankkitiliid = responseJson["idpankkitili"].toInt();
+            korttiid = responseJson["idkortti"].toInt();
+            pNumpad = new Numpad(this);
+            connect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
+            pNumpad->setLabel("Anna nostettava summa");
+            pNumpad->exec();
+            pNumpad->deleteLater();
+        }
     }
     else if(reply->property("slotName").toString() == "transferClickHandler"){
         qDebug()<<"toimii";
