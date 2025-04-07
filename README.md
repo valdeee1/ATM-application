@@ -17,8 +17,8 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
  - [ ] Käyttöliittymä:
     - [x] Käyttäjä pääsee kirjautumaan omalla pin-koodilla
     - [x] Käyttäjä pääsee katsomaan saldoaan
-    - [ ] Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
-    - [ ] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
+    - [x] Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
+    - [x] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
     - [ ] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
     - [ ] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
     - [ ] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan

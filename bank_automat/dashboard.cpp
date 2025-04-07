@@ -104,7 +104,7 @@ void Dashboard::handleResponse(QNetworkReply *reply)
         withdraw *pWithdraw = new withdraw(this);
         connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer);
         pWithdraw->exec();
-        //pWithdraw->deleteLater();
+        pWithdraw->deleteLater();
     }
     else if(reply->property("slotName").toString() == "transferClickHandler"){
         qDebug()<<"toimii";
