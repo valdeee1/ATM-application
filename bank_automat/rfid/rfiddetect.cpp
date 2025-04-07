@@ -35,8 +35,8 @@ int rfidDetect::exec()
                 if(portInfo.productIdentifier() != device)
                 {
                     qDebug() << "Laitetta ei löydy";
-                    break;
                 }
+
             }
         sleep(10);
     }

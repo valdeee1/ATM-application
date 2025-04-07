@@ -2,6 +2,8 @@
 #define NUMPAD_H
 
 #include <QDialog>
+#include <QTimer>
+#include <QMessageBox>
 
 namespace Ui {
 class Numpad;
@@ -23,6 +25,7 @@ signals:
 private:
     QString pin;
     Ui::Numpad *ui;
+    QTimer *timer;
 
 
 
@@ -30,6 +33,7 @@ private slots:
     void numberClickHandler();
     void clrClickHandler();
     void okClickHandler();
+    void handleTimeout();
 };
 
 #endif // NUMPAD_H

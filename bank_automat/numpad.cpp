@@ -7,6 +7,10 @@ Numpad::Numpad(QWidget *parent) :
     ui(new Ui::Numpad)
 {
     ui->setupUi(this);
+    timer = new QTimer(this);
+    timer->setSingleShot(true);
+    connect(timer, &QTimer::timeout, this, &Numpad::handleTimeout);
+    timer->start(10000);
 
     /* Yhteydet numeronäppäimille */
         connect(ui->N0,&QPushButton::clicked,this,&Numpad::numberClickHandler);
@@ -58,6 +62,15 @@ void Numpad::okClickHandler()
     pin = ui->lineEdit->text();
     emit setPIN(pin);
     this->reject();
+}
+
+void Numpad::handleTimeout()
+{
+   int reply = QMessageBox::information(this, "Virhe", "Sinun täytyy syöttää pin-koodi 10 sekunnin aikana"
+                          ,QMessageBox::Ok);
+    if(reply == QMessageBox::Ok){
+       this->close();
+    }
 }
 
 
