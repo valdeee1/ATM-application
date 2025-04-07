@@ -22,6 +22,7 @@ MainWindow::~MainWindow()
     delete ptrRfid;
     delete pNumpad;
     delete dashboard;
+    qDebug()<<"Mainwindow tuhottu";
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -69,7 +70,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                     webToken = token.toUtf8();
                     emit sendWebToken(webToken);
                     emit sendData(etunimi, sukunimi, idasiakas);
-                    ui->status->setText("Tervetulloo :3");
                     openDashboard();
                 }
             }
@@ -83,16 +83,16 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
-    dashboard->close();
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
-
-
+    dashboard->deleteLater();
+    this->show();
 }
 
 void MainWindow::openDashboard()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    this->hide();
     connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     dashboard->show();
 }
