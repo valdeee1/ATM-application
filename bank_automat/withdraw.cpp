@@ -12,12 +12,12 @@ withdraw::withdraw(QWidget *parent)
     connect(ui->sixtyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->eightyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->hundredButton, &QPushButton::clicked,this,&withdraw::sumHandler);
-    connect(ui->tenButton, &QPushButton::clicked,this,&withdraw::sumHandler);
 }
 
 withdraw::~withdraw()
 {
     delete ui;
+    qDebug()<<"withdraw tuhottu";
 }
 
 void withdraw::sumHandler()
@@ -37,3 +37,10 @@ void withdraw::otherHandler()
 {
 
 }
+
+void withdraw::withdrawValue(QString s)
+{
+    emit setSum(s);
+}
+
+
