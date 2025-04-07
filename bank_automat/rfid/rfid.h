@@ -2,8 +2,8 @@
 #define RFID_H
 
 #include "rfid_global.h"
+#include "rfiddetect.h"
 #include <QtSerialPort/QSerialPort>
-#include <QtSerialPort/QSerialPortInfo>
 #include <QObject>
 #include <QDebug>
 
@@ -15,11 +15,13 @@ public:
     ~Rfid();
 
 private:
-    QString port;
+    //QString port;
     QSerialPort * pConn;
+    rfidDetect * pRfidDetect;
+
 
 signals:
-    void signalFound(QString);
+    //void signalFound(QString);
     void tagFound(QString);
 
 private slots:
