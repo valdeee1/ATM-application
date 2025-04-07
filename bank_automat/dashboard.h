@@ -10,6 +10,7 @@
 #include "balance.h"
 #include <QMessageBox>
 #include "numpad.h"
+#include "withdraw.h"
 namespace Ui {
 class Dashboard;
 }
@@ -42,6 +43,7 @@ private slots:
     void transferClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
+    void depositClickHandler();
     void handleResponse(QNetworkReply *reply);
     void withdrawTransfer(QString);
     void showResult(QNetworkReply *reply);

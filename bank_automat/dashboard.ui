@@ -39,6 +39,13 @@
       </widget>
      </item>
      <item>
+      <widget class="QPushButton" name="talletusButton">
+       <property name="text">
+        <string>Talletus</string>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QPushButton" name="transferButton">
        <property name="text">
         <string>Siirto</string>
@@ -67,17 +74,17 @@
      <string>Kirjaudu ulos</string>
     </property>
    </widget>
-   <widget class="QLineEdit" name="tervetuloaLineEdit">
+   <widget class="QLabel" name="tervetuliaistoivotustekstinpatkalabelillatoteutettu">
     <property name="geometry">
      <rect>
-      <x>150</x>
-      <y>380</y>
-      <width>471</width>
-      <height>81</height>
+      <x>166</x>
+      <y>390</y>
+      <width>341</width>
+      <height>71</height>
      </rect>
     </property>
     <property name="text">
-     <string/>
+     <string>TextLabel</string>
     </property>
     <property name="alignment">
      <set>Qt::AlignmentFlag::AlignCenter</set>
@@ -90,7 +97,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>25</height>
+     <height>18</height>
     </rect>
    </property>
   </widget>

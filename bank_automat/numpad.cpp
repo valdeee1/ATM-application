@@ -34,6 +34,7 @@ Numpad::Numpad(QWidget *parent) :
 Numpad::~Numpad()
 {
     delete ui;
+    qDebug()<<"Numpad tuhottu";
 }
 
 void Numpad::setLabel(QString teksti)

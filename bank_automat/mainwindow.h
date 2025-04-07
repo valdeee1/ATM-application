@@ -9,6 +9,7 @@
 #include "dashboard.h"
 #include "numpad.h"
 #include "rfid.h"
+#include "balance.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
