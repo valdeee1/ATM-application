@@ -23,7 +23,7 @@ Rfid::Rfid(QObject * parent) : QObject(parent)
 void Rfid::initiateConnection(QString passedPort)
 {
     qDebug() << "Yhdistetään porttiin " << passedPort << "\n";
-    pRfidDetect->quit();
+    pRfidDetect->terminate();
     pConn = new QSerialPort(this);
     pConn->setPortName(passedPort);
     pConn->setBaudRate(QSerialPort::Baud9600);
@@ -47,6 +47,7 @@ void Rfid::startRead()
 Rfid::~Rfid()
 {
     qDebug() << "Kirjasto tuhottu";
+    pRfidDetect->terminate();
     delete pConn;
     delete pRfidDetect;
 }
