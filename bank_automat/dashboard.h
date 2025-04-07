@@ -10,6 +10,7 @@
 #include "balance.h"
 #include <QMessageBox>
 #include "numpad.h"
+#include "withdraw.h"
 namespace Ui {
 class Dashboard;
 }

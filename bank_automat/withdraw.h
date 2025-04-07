@@ -19,6 +19,11 @@ public:
 private:
     Ui::withdraw *ui;
     Numpad * pNumpad;
+private slots:
+    void sumHandler();
+    void otherHandler();
+signals:
+    void setSum(QString);
 };
 
 #endif // WITHDRAW_H

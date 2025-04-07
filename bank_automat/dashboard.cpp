@@ -20,6 +20,7 @@ Dashboard::~Dashboard()
 {
     delete ui;
     delete networkManager;
+    qDebug()<<"Dashboard tuhottu";
 }
 
 void Dashboard::handleWebToken(QByteArray w)
@@ -100,11 +101,10 @@ void Dashboard::handleResponse(QNetworkReply *reply)
         saldo = responseJson["saldo"].toString();
         pankkitiliid = responseJson["idpankkitili"].toInt();
         korttiid = responseJson["idkortti"].toInt();
-        pNumpad = new Numpad(this);
-        connect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
-        pNumpad->setLabel("Anna nostettava summa");
-        pNumpad->exec();
-        pNumpad->deleteLater();
+        withdraw *pWithdraw = new withdraw(this);
+        connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer);
+        pWithdraw->exec();
+        //pWithdraw->deleteLater();
 
     }
     else if(reply->property("slotName").toString() == "transferClickHandler"){
@@ -123,7 +123,6 @@ void Dashboard::handleResponse(QNetworkReply *reply)
 
 void Dashboard::withdrawTransfer(QString s)
 {
-    disconnect(pNumpad,&Numpad::setPIN,this,&Dashboard::withdrawTransfer);
     double sum = s.toDouble();
     double saldoo = saldo.toDouble();
     if(saldoo - sum < 0){
@@ -164,5 +163,5 @@ void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas)
     asiakasid = idasiakas;
     qDebug()<<"Saatu asiakasid: "<<asiakasid;
     QString teksti = "Tervetuloa "+etunimi + " " + sukunimi;
-    ui->tervetuloaLineEdit->setText(teksti);
+    ui->tervetuliaistoivotustekstinpatkalabelillatoteutettu->setText(teksti);
 }
