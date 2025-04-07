@@ -25,7 +25,7 @@ void withdraw::sumHandler()
     QPushButton *button = qobject_cast<QPushButton *>(sender());
     if (!button) return;
 
-    QString value = button->text();  // esim. "10", "50", "100"
+    QString value = button->text();
     qDebug() << "Painettu nappi, arvo:" << value;
     emit setSum(value);
     this->reject();
