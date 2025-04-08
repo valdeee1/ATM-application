@@ -23,7 +23,14 @@ const tilitapahtumat={
     },
     getLatest(callback){
         return db.query('SELECT * FROM tilitapahtumat ORDER BY tilitapahtumaid DESC LIMIT 10',callback);
-    }
+    },
+    getByAsiakas(id, callback){
+        return db.query(`SELECT t.*
+                        FROM tilitapahtumat t
+                        LEFT JOIN pankkitili p ON t.idpankkitili = p.idpankkitili
+                        LEFT JOIN luottotili l ON t.idluottotili = l.idluottotili
+                        WHERE p.idasiakas = ? OR l.idasiakas = ?;` ,[id,id],callback);
+    },
 }
 
 module.exports=tilitapahtumat;

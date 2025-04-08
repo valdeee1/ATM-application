@@ -16,6 +16,7 @@ SOURCES += \
     mainwindow.cpp \
     numpad.cpp \
     environment.cpp \
+    transactions.cpp \
     withdraw.cpp
 
 HEADERS += \
@@ -24,6 +25,7 @@ HEADERS += \
     mainwindow.h \
     numpad.h \
     environment.h \
+    transactions.h \
     withdraw.h
 
 FORMS += \
@@ -31,6 +33,7 @@ FORMS += \
     dashboard.ui \
     mainwindow.ui \
     numpad.ui \
+    transactions.ui \
     withdraw.ui
 
 # Default rules for deployment.
