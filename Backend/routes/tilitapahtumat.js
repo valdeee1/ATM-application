@@ -36,14 +36,21 @@ router.get('/:id',function(request, response){
 });
 
 router.post('/',function(request, response){
-    tilitapahtumat.add(request.body, function(err, result){
+    console.log(request.body);
+    const newData = {
+        tilitapahtuma: request.body.tilitapahtuma,
+        maara: request.body.maara,
+        idluottotili: request.body.idluottotili,
+        idpankkitili: request.body.idpankkitili
+    };
+    tilitapahtumat.add(newData, function(err, result){
         if(err){
-            response.json(err);
+            response.send(err);
         }
         else{
             response.json(result.affectedRows);
         }
-    })
+    });
 });
 
 router.put('/:id',function(request, response){

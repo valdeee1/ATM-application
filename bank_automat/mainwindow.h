@@ -38,8 +38,7 @@ private:
     QByteArray webToken;
 
 signals:
-    void sendWebToken(QByteArray);
-    void sendData(QString, QString, QString);
+    void sendData(QString, QString, QString, QByteArray);
     void rfidHandleLogout();
 
 public slots:

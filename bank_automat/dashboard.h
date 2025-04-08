@@ -31,16 +31,16 @@ private:
     QByteArray webToken;
     QString asiakasid;
     QString saldo;
-    int pankkitiliid, korttiid;
+    double sum;
+    int pankkitiliid, korttiid, luottotiliid;
+    void updateTilitapahtuma(QString, double);
 
 public slots:
-    void handleWebToken(QByteArray);
-    void handleData(QString, QString, QString);
+    void handleData(QString, QString, QString, QByteArray);
 
 private slots:
     void balanceClickHandler();
     void withdrawClickHandler();
-    void transferClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
     void depositClickHandler();

@@ -12,7 +12,6 @@ MainWindow::MainWindow(QWidget *parent)
     ptrRfid = new Rfid(this);
     dashboard = new Dashboard(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    connect(this,&MainWindow::sendWebToken,dashboard,&Dashboard::handleWebToken);
     connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
     connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
@@ -49,6 +48,7 @@ void MainWindow::onCloseNumpad()
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
         response_data = reply->readAll();
+
         if (response_data.length() < 2 || response_data == "db_error") {
             qDebug() << "Virhe verkkoyhteydessä";
             ui->status->setText("Verkko rikki");
@@ -58,6 +58,9 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
                 ui->status->setText("Seis");
             } else {
+
+                // Jos ei virheitä puretaan data muuttujiin
+
                 QJsonDocument data = QJsonDocument::fromJson(response_data);
                 QJsonObject responseJson = data.object();
                 QString token = responseJson["token"].toString();
@@ -68,10 +71,13 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
                 if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty()) {
                     qDebug() << "Tietoa puuttuu";
-                } else {
+
+                }
+                else {
+                    // Jos kaikki on niinkuin pitää
+                    // lähetetään tiedot dashboardiin
                     webToken = token.toUtf8();
-                    emit sendWebToken(webToken);
-                    emit sendData(etunimi, sukunimi, idasiakas);
+                    emit sendData(etunimi, sukunimi, idasiakas, webToken);
                     openDashboard();
                 }
             }
