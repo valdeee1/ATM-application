@@ -14,6 +14,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::sendWebToken,dashboard,&Dashboard::handleWebToken);
     connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
+    connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
+    connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
 }
 
 MainWindow::~MainWindow()
@@ -85,7 +87,6 @@ void MainWindow::logoutHandler()
     qDebug()<<"Kirjaudutaan ulos";
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
-    dashboard->deleteLater();
     this->show();
 }
 
@@ -93,7 +94,6 @@ void MainWindow::openDashboard()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     this->hide();
-    connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     dashboard->show();
 }
 
