@@ -20,6 +20,7 @@ protected:
     virtual void run() override;
     int exec();
 
+
 signals:
     void signalFound(QString);
 

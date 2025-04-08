@@ -40,7 +40,7 @@ private:
 signals:
     void sendWebToken(QByteArray);
     void sendData(QString, QString, QString);
-
+    void rfidHandleLogout();
 
 public slots:
     void handlePIN(QString);
