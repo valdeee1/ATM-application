@@ -5,6 +5,7 @@ Rfid::Rfid(QObject * parent) : QObject(parent)
     //quint16 device = 0x0016;
     qDebug() << "Kirjasto toimii";
     pRfidDetect = new rfidDetect("this");
+    pConn = new QSerialPort(this);
     pRfidDetect->start();
     connect(pRfidDetect,SIGNAL(signalFound(QString)),this,SLOT(initiateConnection(QString)));
 //    const auto serialPortInfos = QSerialPortInfo::availablePorts();
@@ -22,9 +23,8 @@ Rfid::Rfid(QObject * parent) : QObject(parent)
 
 void Rfid::initiateConnection(QString passedPort)
 {
-    qDebug() << "Yhdistetään porttiin " << passedPort << "\n";
     pRfidDetect->terminate();
-    pConn = new QSerialPort(this);
+    qDebug() << "Yhdistetään porttiin " << passedPort << "\n";
     pConn->setPortName(passedPort);
     pConn->setBaudRate(QSerialPort::Baud9600);
     pConn->setDataBits(QSerialPort::Data8);
