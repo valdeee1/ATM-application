@@ -39,6 +39,7 @@ private:
 
 signals:
     void sendData(QString, QString, QString, QByteArray);
+    void rfidHandleLogout();
 
 public slots:
     void handlePIN(QString);

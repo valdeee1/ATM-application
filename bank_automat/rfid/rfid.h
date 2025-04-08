@@ -19,6 +19,8 @@ private:
     QSerialPort * pConn;
     rfidDetect * pRfidDetect;
 
+public slots:
+    void handleLogout();
 
 signals:
     //void signalFound(QString);

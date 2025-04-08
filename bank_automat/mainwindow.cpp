@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     dashboard = new Dashboard(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
+    connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
     connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
 }
 

@@ -2,23 +2,11 @@
 
 Rfid::Rfid(QObject * parent) : QObject(parent)
 {
-    //quint16 device = 0x0016;
     qDebug() << "Kirjasto toimii";
-    pRfidDetect = new rfidDetect("this");
+    pRfidDetect = new rfidDetect("detectRfid");
     pConn = new QSerialPort(this);
     pRfidDetect->start();
     connect(pRfidDetect,SIGNAL(signalFound(QString)),this,SLOT(initiateConnection(QString)));
-//    const auto serialPortInfos = QSerialPortInfo::availablePorts();
-//    for (const QSerialPortInfo &portInfo : serialPortInfos)
-//    {
-//        if(portInfo.productIdentifier() == device)
-//        {
-//            qDebug() << "Laite löytyi";
-//            port = portInfo.portName();
-//            qDebug() << "portista " << port << "\n";
-//            emit signalFound(port);
-//        }
-//    }
 }
 
 void Rfid::initiateConnection(QString passedPort)
@@ -51,6 +39,16 @@ Rfid::~Rfid()
     delete pConn;
     delete pRfidDetect;
 }
+
+void Rfid::handleLogout()
+{
+    disconnect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
+    pRfidDetect->start();
+}
+
+
+
+
 
 
 
