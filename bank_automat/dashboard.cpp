@@ -8,6 +8,8 @@ Dashboard::Dashboard(QWidget *parent)
     ui->setupUi(this);
     //connectit napeille
     networkManager = new QNetworkAccessManager(this);
+    siirrot = new transactions(this);
+    connect(this,&Dashboard::sendToTransactions, siirrot, &transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
     connect(ui->transactionsButton,&QPushButton::clicked,this, &Dashboard::transactionsClickHandler);
@@ -25,6 +27,7 @@ Dashboard::~Dashboard()
 void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas, QByteArray token){
     webToken = token;
     asiakasid = idasiakas;
+    emit sendToTransactions(idasiakas, token);
     qDebug()<<"Saatu asiakasid: "<<asiakasid;
     QString teksti = "Tervetuloa "+etunimi + " " + sukunimi;
     ui->tervetuliaistoivotustekstinpatkalabelillatoteutettu->setText(teksti); // NONIIN
@@ -57,8 +60,6 @@ void Dashboard::balanceClickHandler()
 {
     QString get_endpoint = environment::url() + "/pankkitili" + "/" + asiakasid;
     QNetworkRequest request((QUrl(get_endpoint)));
-    qDebug()<<get_endpoint;
-    qDebug()<<webToken;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
     QNetworkReply *reply = networkManager->get(request);
     reply->setProperty("slotName", "balanceClickHandler");
@@ -81,7 +82,8 @@ void Dashboard::withdrawClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
-
+    siirrot->getTransactions();
+    siirrot->show();
 }
 
 //uloskirjautumis napin handler

@@ -11,6 +11,8 @@
 #include <QMessageBox>
 #include "numpad.h"
 #include "withdraw.h"
+#include "transactions.h"
+
 namespace Ui {
 class Dashboard;
 }
@@ -27,6 +29,7 @@ private:
     Ui::Dashboard *ui;
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
+    transactions *siirrot;
     QByteArray response_data;
     QByteArray webToken;
     QString asiakasid;
@@ -49,6 +52,7 @@ private slots:
     void showResult(QNetworkReply *reply);
 signals:
     void logout();
+    void sendToTransactions(QString, QString);
 };
 
 #endif // DASHBOARD_H

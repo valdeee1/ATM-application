@@ -24,6 +24,17 @@ router.get('/latest',function(request, response){
     })
 });
 
+router.get('/getByAsiakas/:id',function(request, response){
+    tilitapahtumat.getByAsiakas(request.params.id,function(err, result){
+        if(err){
+            response.json(err);
+        }
+        else{
+            response.json(result);
+        }
+    })
+});
+
 router.get('/:id',function(request, response){
     tilitapahtumat.getById(request.params.id,function(err, result){
         if(err){
