@@ -8,7 +8,8 @@ Dashboard::Dashboard(QWidget *parent)
     ui->setupUi(this);
     //connectit napeille
     networkManager = new QNetworkAccessManager(this);
-    connect(this,&Dashboard::sendToTransactions, transactions, &transactions::handleData);
+    siirrot = new transactions(this);
+    connect(this,&Dashboard::sendToTransactions, siirrot, &transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
     connect(ui->transactionsButton,&QPushButton::clicked,this, &Dashboard::transactionsClickHandler);
@@ -81,6 +82,8 @@ void Dashboard::withdrawClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
+    siirrot->getTransactions();
+    siirrot->show();
 }
 
 //uloskirjautumis napin handler

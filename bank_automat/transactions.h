@@ -10,6 +10,7 @@
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
 #include "environment.h"
+#include <QDateTime>
 
 namespace Ui {
 class transactions;
@@ -22,6 +23,7 @@ class transactions : public QDialog
 public:
     explicit transactions(QWidget *parent = nullptr);
     ~transactions();
+    void getTransactions();
 
 public slots:
     void handleData(QString, QString);
@@ -31,13 +33,11 @@ private slots:
 
 private:
     Ui::transactions *ui;
-    void getTransactions();
     QString asiakasid;
     QByteArray webToken;
     QNetworkAccessManager *networkManager;
     QByteArray response_data;
     QJsonObject data;
-    QTableWidget *table;
 };
 
 #endif // TRANSACTIONS_H

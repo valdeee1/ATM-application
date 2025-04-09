@@ -7,7 +7,6 @@ transactions::transactions(QWidget *parent)
 {
     ui->setupUi(this);
     networkManager = new QNetworkAccessManager(this);
-    table = new QTableWidget(this);
 }
 
 transactions::~transactions()
@@ -23,12 +22,14 @@ void transactions::handleData(QString asiakas, QString token)
 
 void transactions::getTransactions()
 {
+    ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
     QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakas/"+ asiakasid;
     QNetworkRequest request((QUrl(endpoint)));
-    request.setRawHeader(QByteArray("Authorization"), "Bearer"+ webToken);
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
     QNetworkReply *reply = networkManager->get(request);
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
+
 void transactions::handleResponse(QNetworkReply *reply)
 {
     response_data = reply->readAll();
@@ -40,19 +41,29 @@ void transactions::handleResponse(QNetworkReply *reply)
         QJsonDocument jsonData = QJsonDocument::fromJson(response_data);
         QJsonArray jsonArray = jsonData.array();
         QJsonObject obj = jsonArray.at(0).toObject();
-        QStringList otsikot = obj.keys();
-        table->setColumnCount(otsikot.size());
-        table->setHorizontalHeaderLabels(otsikot);
-        table->setRowCount(jsonArray.size());
+        QStringList otsikot = obj.keys(); // Otsikoiden nimet json objektin key-arvosta
+        ui->tableWidget->setColumnCount(otsikot.size()); // Sarakkeiden määrä otsikoiden määrän mukaan
+        ui->tableWidget->setHorizontalHeaderLabels(otsikot); // Asetetaan otsikot
+        ui->tableWidget->setRowCount(jsonArray.size()); // Rivien määrä arrayn pituuden mukaan
 
-        for (int i = 0; i < jsonArray.size(); ++i) {
-            QJsonObject obj = jsonArray.at(i).toObject();
+        for (int i = 0; i < jsonArray.size(); ++i) { // Loop taulukoiden täyttöön
+            QJsonObject obj = jsonArray.at(i).toObject(); // Json arvo takaisin objektiksi
             for (int j = 0; j < otsikot.size(); ++j) {
-                QString key = otsikot[j];
-                QTableWidgetItem* item = new QTableWidgetItem(obj.value(key).toString());
-                table->setItem(i, j, item);
+                QString key = otsikot[j]; // Otsikko
+                if(key =="aika"){ // Jos avaimen arvo on aikaleima
+                    QString dateString = obj.value(key).toString();
+                    QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
+                    QString formattedDate = date.toString("dd.MM.yyyy hh:mm");
+                    QTableWidgetItem* item = new QTableWidgetItem(formattedDate);
+                    ui->tableWidget->setItem(i, j, item);
+                    //Muutetaan aikaleima järkevämpään muotoon ja asetetaan taulukkoon
+                }
+                else{ //Jos avaimen arvo on jokin muu kuin aikaleima, asetetaan se vain tavallisesti taulukkoon
+                    QTableWidgetItem* item = new QTableWidgetItem(obj.value(key).toString());
+                    ui->tableWidget->setItem(i, j, item);
+                }
             }
         }
-    table->show();
     }
+    reply->deleteLater();
 }

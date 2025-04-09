@@ -29,7 +29,7 @@ private:
     Ui::Dashboard *ui;
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
-    transactions *transactions;
+    transactions *siirrot;
     QByteArray response_data;
     QByteArray webToken;
     QString asiakasid;
