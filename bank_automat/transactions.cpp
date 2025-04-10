@@ -6,6 +6,8 @@ transactions::transactions(QWidget *parent)
     , ui(new Ui::transactions)
 {
     ui->setupUi(this);
+    connect(ui->seuraavaButton,&QPushButton::clicked,this,&transactions::seuraavaClickHandler);
+    connect(ui->edellinenButton,&QPushButton::clicked,this,&::transactions::previousClickHandler);
     networkManager = new QNetworkAccessManager(this);
 }
 
@@ -23,8 +25,9 @@ void transactions::handleData(QString asiakas, QString token)
 void transactions::getTransactions()
 {
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
-    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakas/"+ asiakasid;
+    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakas/"+ asiakasid + "/" + offset;
     QNetworkRequest request((QUrl(endpoint)));
+    qDebug() << endpoint;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
     QNetworkReply *reply = networkManager->get(request);
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
@@ -40,6 +43,22 @@ void transactions::handleResponse(QNetworkReply *reply)
         qDebug()<<response_data;
         QJsonDocument jsonData = QJsonDocument::fromJson(response_data);
         QJsonArray jsonArray = jsonData.array();
+
+        if(offset.toInt() < 10){
+            ui->edellinenButton->setDisabled(true);
+        }
+        else{
+            ui->edellinenButton->setDisabled(false);
+
+        }
+        if(jsonArray.size() < 10 && offset.toInt() > 0){
+            ui->seuraavaButton->setDisabled(true);
+        }
+        else{
+            ui->seuraavaButton->setDisabled(false);
+        }
+
+
         QJsonObject obj = jsonArray.at(0).toObject();
         QStringList otsikot = obj.keys(); // Otsikoiden nimet json objektin key-arvosta
         ui->tableWidget->setColumnCount(otsikot.size()); // Sarakkeiden määrä otsikoiden määrän mukaan
@@ -50,7 +69,7 @@ void transactions::handleResponse(QNetworkReply *reply)
             QJsonObject obj = jsonArray.at(i).toObject(); // Json arvo takaisin objektiksi
             for (int j = 0; j < otsikot.size(); ++j) {
                 QString key = otsikot[j]; // Otsikko
-                if(key =="aika"){ // Jos avaimen arvo on aikaleima
+                if(key == "aika"){ // Jos avaimen arvo on aikaleima
                     QString dateString = obj.value(key).toString();
                     QDateTime date = QDateTime::fromString(dateString, Qt::ISODate);
                     QString formattedDate = date.toString("dd.MM.yyyy hh:mm");
@@ -66,4 +85,21 @@ void transactions::handleResponse(QNetworkReply *reply)
         }
     }
     reply->deleteLater();
+}
+
+void transactions::seuraavaClickHandler()
+{
+    qint16 offsetInt = offset.toInt();
+    offsetInt += 10;
+    offset = QString::number(offsetInt);
+    getTransactions();
+}
+
+void transactions::previousClickHandler()
+{
+    qint16 offsetInt = offset.toInt();
+    if(ui->tableWidget->rowCount() )
+    offsetInt -= 10;
+    offset = QString::number(offsetInt);
+    getTransactions();
 }

@@ -30,6 +30,8 @@ public slots:
 
 private slots:
     void handleResponse(QNetworkReply *);
+    void seuraavaClickHandler();
+    void previousClickHandler();
 
 private:
     Ui::transactions *ui;
@@ -38,6 +40,7 @@ private:
     QNetworkAccessManager *networkManager;
     QByteArray response_data;
     QJsonObject data;
+    QString offset = "0";
 };
 
 #endif // TRANSACTIONS_H
