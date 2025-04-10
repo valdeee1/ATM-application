@@ -22,6 +22,7 @@ private:
 private slots:
     void sumHandler();
     void otherHandler();
+    void otherSumHandler(QString);
     void withdrawValue(QString);
 signals:
     void setSum(QString);

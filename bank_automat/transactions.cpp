@@ -45,17 +45,17 @@ void transactions::handleResponse(QNetworkReply *reply)
         QJsonArray jsonArray = jsonData.array();
 
         if(offset.toInt() < 10){
-            ui->edellinenButton->setDisabled(true);
+            ui->edellinenButton->setDisabled(true); // Jos selataan ensimmäistä sivua edellinen-nappi pois
         }
         else{
-            ui->edellinenButton->setDisabled(false);
+            ui->edellinenButton->setDisabled(false); // Jos ollaan yli ensimmäisellä sivulla nappi käyttöön
 
         }
-        if(jsonArray.size() < 10 && offset.toInt() > 0){
-            ui->seuraavaButton->setDisabled(true);
+        if(jsonArray.size() < 10 && offset.toInt() > 0){ // Jos tulevien rivien määrä on alle 10 ja ollaan yli ensimmäisen sivun
+            ui->seuraavaButton->setDisabled(true);       // laitetaan seuraava-nappi pois
         }
         else{
-            ui->seuraavaButton->setDisabled(false);
+            ui->seuraavaButton->setDisabled(false); // Jos rivejä on 10 niin nappi päälle
         }
 
 
@@ -98,7 +98,6 @@ void transactions::seuraavaClickHandler()
 void transactions::previousClickHandler()
 {
     qint16 offsetInt = offset.toInt();
-    if(ui->tableWidget->rowCount() )
     offsetInt -= 10;
     offset = QString::number(offsetInt);
     getTransactions();
