@@ -75,10 +75,29 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 }
                 else {
                     // Jos kaikki on niinkuin pitää
+                    luottotiliExist = responseJson["luottotili_olemassa"].toBool();
+                    pankkitiliExist = responseJson["pankkitili_olemassa"].toBool();
                     // lähetetään tiedot dashboardiin
                     webToken = token.toUtf8();
-                    emit sendData(etunimi, sukunimi, idasiakas, webToken);
-                    openDashboard();
+
+                    if(luottotiliExist && pankkitiliExist == 1)
+                        {
+                            qDebug()<<"Molemmat";
+                        }
+                        else if(pankkitiliExist && !luottotiliExist == 1)
+                            {
+                            qDebug()<<"Pankkitili";
+                            emit sendData(etunimi, sukunimi, idasiakas, webToken);
+                            openDashboard();
+                            }
+                            else if(luottotiliExist && !pankkitiliExist == 1)
+                            {
+                            qDebug()<<"Luottotili";
+                            //openLuottoDashboard();
+                            }
+                            else{
+                                qDebug()<<"tilejä ei löytynyt";
+                            }
                 }
             }
         }
