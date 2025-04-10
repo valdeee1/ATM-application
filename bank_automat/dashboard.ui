@@ -39,20 +39,6 @@
       </widget>
      </item>
      <item>
-      <widget class="QPushButton" name="talletusButton">
-       <property name="text">
-        <string>Talletus</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="transferButton">
-       <property name="text">
-        <string>Siirto</string>
-       </property>
-      </widget>
-     </item>
-     <item>
       <widget class="QPushButton" name="transactionsButton">
        <property name="text">
         <string>Tilitapahtumat</string>
