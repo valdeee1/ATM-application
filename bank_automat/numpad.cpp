@@ -42,6 +42,11 @@ void Numpad::setLabel(QString teksti)
     ui->ohjeteksti->setText(teksti);
 }
 
+void Numpad::disableTimer()
+{
+    timer->stop();
+}
+
 void Numpad::numberClickHandler()
 {
     QPushButton * button = qobject_cast<QPushButton *>(sender());
@@ -61,6 +66,7 @@ void Numpad::clrClickHandler()
 void Numpad::okClickHandler()
 {
     pin = ui->lineEdit->text();
+    ui->lineEdit->clear();
     emit setPIN(pin);
     this->reject();
 }

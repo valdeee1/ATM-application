@@ -6,12 +6,16 @@ withdraw::withdraw(QWidget *parent)
     , ui(new Ui::withdraw)
 {
     ui->setupUi(this);
+    pNumpad = new Numpad(this);
+    pNumpad->disableTimer();
+    connect(pNumpad, &Numpad::setPIN, this,&withdraw::otherSumHandler);
     connect(ui->tenButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->twentyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->fiftyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->sixtyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->eightyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->hundredButton, &QPushButton::clicked,this,&withdraw::sumHandler);
+    connect(ui->otherButton, &QPushButton::clicked, this, &withdraw::otherHandler);
 }
 
 withdraw::~withdraw()
@@ -35,7 +39,21 @@ void withdraw::sumHandler()
 
 void withdraw::otherHandler()
 {
+    pNumpad->exec();
+}
 
+void withdraw::otherSumHandler(QString sum)
+{
+
+    if(sum.toInt() % 10 == 0){
+        emit setSum(sum);
+        pNumpad->close();
+        pNumpad->deleteLater();
+        this->reject();
+    }
+    else{
+        QMessageBox::warning(this, "Varoitus", "Summaa ei voida nostaa!");
+    }
 }
 
 void withdraw::withdrawValue(QString s)
