@@ -12,6 +12,7 @@ transactions::transactions(QWidget *parent)
 transactions::~transactions()
 {
     delete ui;
+    qDebug()<<"Tilitapahtumat tuhottu";
 }
 
 void transactions::handleData(QString asiakas, QString token)
