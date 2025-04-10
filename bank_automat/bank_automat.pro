@@ -17,6 +17,7 @@ SOURCES += \
     numpad.cpp \
     environment.cpp \
     transactions.cpp \
+    typechoose.cpp \
     withdraw.cpp
 
 HEADERS += \
@@ -26,6 +27,7 @@ HEADERS += \
     numpad.h \
     environment.h \
     transactions.h \
+    typechoose.h \
     withdraw.h
 
 FORMS += \
@@ -34,6 +36,7 @@ FORMS += \
     mainwindow.ui \
     numpad.ui \
     transactions.ui \
+    typechoose.ui \
     withdraw.ui
 
 # Default rules for deployment.

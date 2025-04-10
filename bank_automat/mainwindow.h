@@ -36,6 +36,8 @@ private:
     Dashboard * dashboard;
     QString serialnum;
     QByteArray webToken;
+    bool luottotiliExist;
+    bool pankkitiliExist;
 
 signals:
     void sendData(QString, QString, QString, QByteArray);

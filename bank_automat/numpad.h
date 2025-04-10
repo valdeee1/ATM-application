@@ -18,6 +18,7 @@ public:
     QString card_id;
     ~Numpad();
     void setLabel(QString);
+    void disableTimer();
 
 signals:
     void setPIN(QString);
@@ -26,7 +27,6 @@ private:
     QString pin;
     Ui::Numpad *ui;
     QTimer *timer;
-
 
 
 private slots:

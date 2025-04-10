@@ -93,11 +93,6 @@ void Dashboard::logoutClickHandler()
     this->close();
 }
 
-void Dashboard::depositClickHandler()
-{
-    qDebug()<<"talletus nappi";
-}
-
 void Dashboard::handleResponse(QNetworkReply *reply)
 {
     response_data = reply->readAll(); // Luetaan vastaus API:lta
