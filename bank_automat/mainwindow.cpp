@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "typechoose.h"
 #include "ui_mainwindow.h"
 #include "environment.h"
 
@@ -75,10 +76,36 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 }
                 else {
                     // Jos kaikki on niinkuin pitää
+                    QJsonObject tilitiedot = responseJson["tilitiedot"].toObject();
+                    bool pankkitiliExist = tilitiedot["pankkitili_olemassa"].toInt() == 1;
+                    bool luottotiliExist = tilitiedot["luottotili_olemassa"].toInt() == 1;
+                    qDebug()<<luottotiliExist;
+                    qDebug()<<pankkitiliExist;
                     // lähetetään tiedot dashboardiin
                     webToken = token.toUtf8();
                     emit sendData(etunimi, sukunimi, idasiakas, webToken);
-                    openDashboard();
+
+                    if(luottotiliExist && pankkitiliExist)
+                        {
+                            qDebug()<<"Molemmat";
+                            typeChoose = new TypeChoose(this);
+                            connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
+                            typeChoose->show();
+                        }
+                        else if(pankkitiliExist)
+                            {
+                            qDebug()<<"Pankkitili";
+                            openDashboard();
+                            }
+                            else if(luottotiliExist)
+                            {
+                            qDebug()<<"Luottotili";
+                            //openLuottoDashboard();
+                            }
+                            else
+                            {
+                                qDebug()<<"tilejä ei löytynyt";
+                            }
                 }
             }
         }

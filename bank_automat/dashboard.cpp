@@ -8,13 +8,11 @@ Dashboard::Dashboard(QWidget *parent)
     ui->setupUi(this);
     //connectit napeille
     networkManager = new QNetworkAccessManager(this);
-    siirrot = new transactions(this);
     connect(this,&Dashboard::sendToTransactions, siirrot, &transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
     connect(ui->transactionsButton,&QPushButton::clicked,this, &Dashboard::transactionsClickHandler);
     connect(ui->logoutButton,&QPushButton::clicked,this, &Dashboard::logoutClickHandler);
-    connect(ui->talletusButton,&QPushButton::clicked,this, &Dashboard::depositClickHandler);
 }
 
 Dashboard::~Dashboard()
@@ -82,8 +80,10 @@ void Dashboard::withdrawClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
+    siirrot = new transactions(this);
     siirrot->getTransactions();
     siirrot->show();
+    //siirrot->deleteLater();
 }
 
 //uloskirjautumis napin handler
@@ -91,11 +91,6 @@ void Dashboard::logoutClickHandler()
 {
     emit logout();
     this->close();
-}
-
-void Dashboard::depositClickHandler()
-{
-    qDebug()<<"talletus nappi";
 }
 
 void Dashboard::handleResponse(QNetworkReply *reply)
