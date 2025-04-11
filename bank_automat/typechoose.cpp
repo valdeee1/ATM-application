@@ -20,11 +20,13 @@ void TypeChoose::SelectionHandler()
      QObject* senderObj = sender();
     if(senderObj == ui->creditButton)
     {
+         emit creditSignal();
          this->close();
          this->deleteLater();
     }
         else if(senderObj == ui->debitButton)
         {
+        emit debitSignal();
         this->close();
         this->deleteLater();
         }

@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include "typechoose.h"
 #include "ui_mainwindow.h"
 #include "environment.h"
 
@@ -75,27 +76,34 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 }
                 else {
                     // Jos kaikki on niinkuin pitää
-                    luottotiliExist = responseJson["luottotili_olemassa"].toBool();
-                    pankkitiliExist = responseJson["pankkitili_olemassa"].toBool();
+                    QJsonObject tilitiedot = responseJson["tilitiedot"].toObject();
+                    bool pankkitiliExist = tilitiedot["pankkitili_olemassa"].toInt() == 1;
+                    bool luottotiliExist = tilitiedot["luottotili_olemassa"].toInt() == 1;
+                    qDebug()<<luottotiliExist;
+                    qDebug()<<pankkitiliExist;
                     // lähetetään tiedot dashboardiin
                     webToken = token.toUtf8();
+                    emit sendData(etunimi, sukunimi, idasiakas, webToken);
 
-                    if(luottotiliExist && pankkitiliExist == 1)
+                    if(luottotiliExist && pankkitiliExist)
                         {
                             qDebug()<<"Molemmat";
+                            typeChoose = new TypeChoose(this);
+                            connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
+                            typeChoose->show();
                         }
-                        else if(pankkitiliExist && !luottotiliExist == 1)
+                        else if(pankkitiliExist)
                             {
                             qDebug()<<"Pankkitili";
-                            emit sendData(etunimi, sukunimi, idasiakas, webToken);
                             openDashboard();
                             }
-                            else if(luottotiliExist && !pankkitiliExist == 1)
+                            else if(luottotiliExist)
                             {
                             qDebug()<<"Luottotili";
                             //openLuottoDashboard();
                             }
-                            else{
+                            else
+                            {
                                 qDebug()<<"tilejä ei löytynyt";
                             }
                 }
