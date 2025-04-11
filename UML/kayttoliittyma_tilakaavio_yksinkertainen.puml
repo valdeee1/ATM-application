@@ -1,0 +1,36 @@
+@startuml
+[*] --> Kirjautuminen
+[*] --> RFID
+RFID --> Kirjautuminen
+Kirjautuminen --> Numpad
+Numpad --> Kirjautuminen
+Kirjautuminen --> Dashboard
+Dashboard --> Tilitapahtumat
+Dashboard --> Nosto
+Dashboard --> Talletus
+Dashboard --> Saldo
+Dashboard --> Uloskirjautuminen
+Uloskirjautuminen --> Kirjautuminen
+Uloskirjautuminen --> RFID
+
+RFID : Tunnista ja yhdistä kortinlukija
+RFID : Anna korttinumero kirjautumisikkunalle
+
+Kirjautuminen : Anna ohjeet kirjautumista varten
+Kirjautuminen : Avaa kaksoiskorttidialogi saadessa sitä merkitsevän vastauksen rajapinnasta
+
+Numpad : Vastaanota PIN-koodi 10 sekunnin sisällä
+
+Tilitapahtumat : Näytä 10 tilitapahtumaa kerrallaan
+
+Nosto : Nosta tililtä rahaa (tai nosta luottoa)
+
+Talletus : Talleta rahaa (tai maksa luottoa)
+
+Saldo : Näytä tilin saldo (tai näytä jäljellä oleva määrä luottorajaan)
+
+Dashboard : Tervehdi asiakasta
+Dashboard : Näytä napit toiminnoille
+
+Uloskirjautuminen : Uudelleenkäynnistä RFID-kirjasto ja siirry takaisin kirjautumisikkunaan
+@enduml
