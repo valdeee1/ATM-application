@@ -19,7 +19,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Käyttäjä pääsee katsomaan saldoaan
     - [x] Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
     - [x] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
-    - [ ] Käyttäjä voi myös nostaa valitsemansa summan
+    - [x] Käyttäjä voi myös nostaa valitsemansa summan
     - [ ] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
     - [ ] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
     - [ ] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
@@ -31,6 +31,8 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 
 <img src="UML/er_kaavio.png" width="600">
 
+## REST APIn toiminta UML
+<img src="UML/rest_api_uml.png" width="600">
 
 ## Käyttötapauskaavio
 

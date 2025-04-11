@@ -21,9 +21,7 @@ const tilitapahtumat={
             [id],callback
         );
     },
-    getLatest(callback){
-        return db.query('SELECT * FROM tilitapahtumat ORDER BY tilitapahtumaid DESC LIMIT 10',callback);
-    },
+    
     getByAsiakas(id, offset, callback){
         const offsetNumber = Number(offset);
         return db.query(`SELECT tilitapahtuma as tapahtuma, maara as määrä, aikaleima as aika

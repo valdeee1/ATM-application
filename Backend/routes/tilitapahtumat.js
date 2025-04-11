@@ -13,17 +13,6 @@ router.get('/',function(request, response){
     })
 });
 
-router.get('/latest',function(request, response){
-    tilitapahtumat.getLatest(function(err, result){
-        if(err){
-            response.json(err);
-        }
-        else{
-            response.json(result);
-        }
-    })
-});
-
 router.get('/getByAsiakas/:id/:offset',function(request, response){
     tilitapahtumat.getByAsiakas(request.params.id, request.params.offset,function(err, result){
         if(err){
