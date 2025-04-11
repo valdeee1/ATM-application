@@ -1,0 +1,70 @@
+@startuml
+[*] --> Kirjautuminen
+[*] --> rfidDetect
+rfidDetect --> pConn
+pConn --> Kirjautuminen
+Kirjautuminen --> pNumpad
+pNumpad --> Kirjautuminen
+Kirjautuminen --> QJsonObject_login
+QJsonObject_login --> QNetworkManager
+QNetworkManager --> Kirjautuminen
+Kirjautuminen --> Dashboard
+
+Dashboard --> Saldo
+Dashboard --> Talletus
+Dashboard --> Nosto
+Dashboard --> Tilitapahtumat
+Dashboard --> Uloskirjautuminen
+Uloskirjautuminen --> Kirjautuminen
+Uloskirjautuminen --> rfidDetect
+Talletus --> updateTilitapahtuma
+Nosto --> updateTilitapahtuma
+Tilitapahtumat --> QNetworkRequest
+Saldo --> QNetworkRequest
+QNetworkRequest --> QNetworkManager
+QNetworkManager --> handleResponse_transactions
+QNetworkManager --> handleResponse
+handleResponse_transactions --> Tilitapahtumat
+updateTilitapahtuma --> QNetworkManager
+handleResponse --> showResult
+handleResponse --> showBalance
+
+
+
+
+rfidDetect : Etsi RFID-lukijaa 10 sekunnin sykleissä
+rfidDetect : Palauta löydetyn laitteen portti signalFound-signaalilla
+pConn : Avaa sarjayhteys lukijaan
+pConn : Palauta kirjautumisikkunalle saatu korttinumero tagFound-signaalin parametrinä
+Kirjautuminen : Avaa numpad saatua signaalin tagFound
+Kirjautuminen : Anna PIN-koodi ja korttinumero QJsonObjectille
+Kirjautuminen : Tulkitse QNetworkManagerin antamaa vastausta ja autentikoi
+pNumpad : Vastaanota käyttäjän antama PIN-koodi
+pNumpad : palauta kirjautumisikkunalle PIN-koodi ja tuhoudu
+QJsonObject_login : Koosta kirjautumisikkunan antamat tiedot JSON-muotoon
+QJsonObject_login : Anna tiedot JSON-muodossa QNetworkManagerille
+QNetworkManager : Lähetä koostettu pyyntö määriteltyyn endpointiin REST-rajapinnassa
+QNetworkManager : Palauta vastaus pyytäjäluokan slottiin
+
+
+Dashboard : Ota vastaan asiakkaan nimi, asiakasID ja WebToken
+Dashboard : Tervehdi asiakasta tervetuliaistoivotustekstinpatkalabelillatoteutettu-objektilla
+
+Tilitapahtumat : Määritä endpoint GET-pyynnölle
+Tilitapahtumat : avaa uusi ikkuna ja listaa saadut tilitapahtumat QTableWidget-objektilla
+
+QNetworkRequest : Koosta pyyntö ja lisää WebToken mukaan
+QNetworkRequest : Lähetä pyyntö QNetworkManagerillä lähetystä varten
+
+handleResponse_transactions : Asettele saadut tiedot tilitapahtumien näyttämistä varten
+
+handleResponse : Käsittelee vastaukset nosto-, talletus- ja saldopyyntöjä varten
+
+updateTilitapahtuma : koostaa talletus- tai nostotapahtuman JSON-muodossa
+
+showResult : Kertoo käyttäjälle nosto- tai talletustapahtuman onnistumisesta/epäonnistumisesta
+
+showBalance : Näytä saldo
+
+Uloskirjautuminen : Palauta käyttäjä kirjautumisikkunaan ja uudelleenkäynnistä rfidDetect
+@enduml
