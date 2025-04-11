@@ -83,7 +83,7 @@ void Dashboard::transactionsClickHandler()
     siirrot = new transactions(this);
     siirrot->getTransactions();
     siirrot->show();
-    siirrot->deleteLater();
+    //siirrot->deleteLater();
 }
 
 //uloskirjautumis napin handler
