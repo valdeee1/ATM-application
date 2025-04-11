@@ -31,6 +31,8 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 
 <img src="UML/er_kaavio.png" width="600">
 
+## REST APIn toiminta UML
+<img src="UML/rest_api_uml.png" width="600">
 
 ## Käyttötapauskaavio
 
