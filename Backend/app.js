@@ -10,9 +10,6 @@ var luottotiliRouter = require('./routes/luottotili');
 var tilitapahtumaRouter = require('./routes/tilitapahtumat');
 var korttiRouter = require('./routes/kortti');
 var loginRouter = require('./routes/login');
-var addNewAsiakasWithKorttiRouter = require('./routes/asiakas');
-var addFullClientRouter = require('./routes/asiakas');
-
 
 var app = express();
 
@@ -22,14 +19,12 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-app.use('/addFullClient', authenticateToken,addFullClientRouter);
 app.use('/login', loginRouter);
 app.use('/asiakas', authenticateToken, asiakasRouter);
 app.use('/pankkitili', authenticateToken, pankkitiliRouter);
 app.use('/luottotili', authenticateToken, luottotiliRouter);
 app.use('/tilitapahtumat', authenticateToken, tilitapahtumaRouter);
 app.use('/kortti', authenticateToken, korttiRouter);
-app.use('/addNewAsiakasWithKortti', authenticateToken, addNewAsiakasWithKorttiRouter);
 
 
 function authenticateToken(req, res, next) {

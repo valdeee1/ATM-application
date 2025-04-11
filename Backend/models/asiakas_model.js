@@ -22,12 +22,6 @@ const asiakas={
             [id],callback
         );
     },
-    addNewAsiakasWithKortti(newData,callback){
-        bcrypt.hash(newData.pinkoodi, saltRounds, function(err ,hash){
-            return db.query('CALL addAsiakasWithKortti(?,?,?,?)',
-            [newData.etunimi, newData.sukunimi, hash, newData.sarjanumero],callback);
-    })
-    },
     addFullClient(newData,callback){
         bcrypt.hash(newData.pinkoodi, saltRounds, function(err ,hash){
             return db.query('CALL addFullClient(?,?,?,?,?,?,?,?,?)',

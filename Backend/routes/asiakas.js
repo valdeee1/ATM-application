@@ -57,32 +57,6 @@ router.delete('/:id',function(request, response){
     })
 });
 
-router.post('/addNewAsiakasWithKortti',
-    function(request, response) {
-        if(request.body.etunimi && request.body.sukunimi && request.body.sarjanumero && request.body.pinkoodi){
-            const newData ={
-                etunimi: request.body.etunimi,
-                sukunimi: request.body.sukunimi,
-                sarjanumero: request.body.sarjanumero,
-                pinkoodi: request.body.pinkoodi
-            };
-            asiakas.addNewAsiakasWithKortti(newData, function(err, result){
-                if(err){
-                    response.json(err);
-                }
-                else{
-                    response.json(result.affectedRows);
-                    console.log("New data added successfully");
-                }
-                }
-            );   
-        }   
-        else{
-            response.json("data missing");
-            console.log("data missing");
-        }
-
-    });
     router.post('/addFullClient',
         function(request, response) {
             if(request.body.etunimi && request.body.sukunimi && request.body.osoite && request.body.puhelinnumero && request.body.sarjanumero && request.body.pinkoodi && 
