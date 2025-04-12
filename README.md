@@ -7,11 +7,13 @@ Tästä reposta löytyy L03-ryhmän versio Ohjelmistokehityksen sovellusprojekti
 - Käyttöliittymä tehty Qt - C++ (bank_automat)
 - Node.js Express API (Backend)
 - MySQL - tietokanta
+- DLL-komponentti RFID:n lukemiseen
 
 ## Ominaisuudet / Tavoitteet
 
 Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 
+ - [x] RFID-kortinlukijan integrointi toteutettu DLL-komponenttina
  - [x] Tietokanta, josta löytyy asiakkaan tiedot ja pin-koodi hashattuna
  - [x] CRUD-operaatiot kaikille tietokannan tauluille 
  - [ ] Käyttöliittymä:
