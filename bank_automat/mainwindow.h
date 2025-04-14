@@ -10,6 +10,7 @@
 #include "numpad.h"
 #include "rfid.h"
 #include "balance.h"
+#include "typechoose.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -34,6 +35,7 @@ private:
     QNetworkReply *reply;
     QByteArray response_data;
     Dashboard * dashboard;
+    TypeChoose *typeChoose;
     QString serialnum;
     QByteArray webToken;
 

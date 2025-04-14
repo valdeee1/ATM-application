@@ -7,11 +7,13 @@ Tästä reposta löytyy L03-ryhmän versio Ohjelmistokehityksen sovellusprojekti
 - Käyttöliittymä tehty Qt - C++ (bank_automat)
 - Node.js Express API (Backend)
 - MySQL - tietokanta
+- DLL-komponentti RFID:n lukemiseen
 
 ## Ominaisuudet / Tavoitteet
 
 Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 
+ - [x] RFID-kortinlukijan integrointi toteutettu DLL-komponenttina
  - [x] Tietokanta, josta löytyy asiakkaan tiedot ja pin-koodi hashattuna
  - [x] CRUD-operaatiot kaikille tietokannan tauluille 
  - [ ] Käyttöliittymä:
@@ -21,8 +23,8 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
     - [x] Käyttäjä voi myös nostaa valitsemansa summan
     - [ ] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
-    - [ ] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
-    - [ ] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
+    - [x] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
+    - [x] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
     - [x] Tilitapahtumien selaus
     - [ ] Uuden käyttäjän lisääminen suoraan sovelluksesta
  - [ ] Tilakaavio
