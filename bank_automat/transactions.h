@@ -9,6 +9,7 @@
 #include <QTableWidgetItem>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include <QTimer>
 #include "environment.h"
 #include <QDateTime>
 
@@ -41,6 +42,7 @@ private:
     QByteArray response_data;
     QJsonObject data;
     QString offset = "0";
+    void okClickHandler();
 };
 
 #endif // TRANSACTIONS_H

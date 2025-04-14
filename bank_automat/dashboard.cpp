@@ -6,8 +6,12 @@ Dashboard::Dashboard(QWidget *parent)
     , ui(new Ui::Dashboard)
 {
     ui->setupUi(this);
-    //connectit napeille
     networkManager = new QNetworkAccessManager(this);
+    pTimer = new QTimer(this);
+    siirrot = new transactions(this);
+    pTimer->setSingleShot(true);
+    pTimer->start(30000);
+    connect(pTimer,&QTimer::timeout,this, &Dashboard::timeOutHandler);
     connect(this,&Dashboard::sendToTransactions, siirrot, &transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
@@ -18,7 +22,6 @@ Dashboard::Dashboard(QWidget *parent)
 Dashboard::~Dashboard()
 {
     delete ui;
-    delete networkManager;
     qDebug()<<"Dashboard tuhottu";
 }
 
@@ -31,31 +34,11 @@ void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas,
     ui->tervetuliaistoivotustekstinpatkalabelillatoteutettu->setText(teksti); // NONIIN
 }
 
-void Dashboard::updateTilitapahtuma(QString event, double amount)
-{
-    QJsonObject newData;
-    if(event == "nosto"){ //Tarkistetaan mikä tapahtuma kyseessä
-        newData.insert("tilitapahtuma", "nosto");
-    }
-    else{
-        newData.insert("tilitapahtuma", "talletus");
-    }
-    newData.insert("maara", amount); // Syötetään data Json-objektiin
-    newData.insert("idpankkitili", pankkitiliid);
-    QString endpoint = environment::url() + "/tilitapahtumat"; //Määritetään URL
-    QNetworkRequest request((QUrl(endpoint))); // Luodaan http-pyyntö
-    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken)); //Laitetaan webtoken mukaan
-    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json"); //Määritetään vietävän tiedon tietotyyppi (Json)
-    QNetworkReply *reply = networkManager->post(request, QJsonDocument(newData).toJson()); // Tehdään pyyntö
-    reply->setProperty("slotName", "updateTilitapahtumat"); // Asetetaan pyynnön lähettäjäksi tämä metodi
-    //Yhdistetään http-pyynnön valmistuminen handleResponse-funktioon lambda-funktiolla
-    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
-}
-
 
 //saldo napin handler
 void Dashboard::balanceClickHandler()
 {
+    pTimer->stop();
     QString get_endpoint = environment::url() + "/pankkitili" + "/" + asiakasid;
     QNetworkRequest request((QUrl(get_endpoint)));
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
@@ -67,6 +50,7 @@ void Dashboard::balanceClickHandler()
 //siirto napin handler
 void Dashboard::withdrawClickHandler()
 {
+    pTimer->stop();
     // Haetaan ensimmäiseksi tilillä jo oleva saldo
     QString getSaldo = environment::url() + "/pankkitili/"+ asiakasid;
     QNetworkRequest request((QUrl(getSaldo)));
@@ -80,7 +64,7 @@ void Dashboard::withdrawClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
-    siirrot = new transactions(this);
+    pTimer->stop();
     siirrot->getTransactions();
     siirrot->show();
     //siirrot->deleteLater();
@@ -90,7 +74,6 @@ void Dashboard::transactionsClickHandler()
 void Dashboard::logoutClickHandler()
 {
     emit logout();
-    this->close();
 }
 
 void Dashboard::handleResponse(QNetworkReply *reply)
@@ -110,7 +93,8 @@ void Dashboard::handleResponse(QNetworkReply *reply)
             Balance *dialog = new Balance(this);
             dialog->showBalance(saldo);
             dialog->exec();
-
+            dialog->deleteLater();
+            pTimer->start(30000);
         }
     }
     else if(reply->property("slotName").toString() == "withdrawClickHandler"){
@@ -122,7 +106,8 @@ void Dashboard::handleResponse(QNetworkReply *reply)
         korttiid = responseJson["idkortti"].toInt();
         withdraw *pWithdraw = new withdraw(this);
         connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer); // Dialogista tuleva signaali kytketään
-        pWithdraw->exec();                                                      // omaan slottiin
+        pWithdraw->exec();
+        pTimer->start(30000);
         pWithdraw->deleteLater();
     }
     else if(reply->property("slotName").toString() == "transferClickHandler"){
@@ -161,6 +146,7 @@ void Dashboard::withdrawTransfer(QString s)
     if(saldoDouble - sum < 0){
         qDebug()<<"Ei tarpeeksi rahaa";
         qDebug()<<"Summa: "<<saldo<<"nostettava määrä: "<<sum;
+        QMessageBox::warning(this, "Varoitus", "Saldo ei riitä!");
     }
     else{
         // Tehdään saldon vähennys ja pakataan data takaisin JSON-muotoon ja lähetetään
@@ -190,6 +176,7 @@ void Dashboard::showResult(QNetworkReply *reply)
         qDebug()<<"Nosto onnistui";
         QMessageBox::information(this, "Nosto", "Nosto onnistui!");
         updateTilitapahtuma("nosto", sum);
+        pTimer->start(30000);
     }
     //Epäonnistunut nosto
     else{
@@ -197,5 +184,31 @@ void Dashboard::showResult(QNetworkReply *reply)
         QMessageBox::warning(this, "Nosto", "Nosto epäonnistui!");
     }
     reply->deleteLater();
+}
+void Dashboard::updateTilitapahtuma(QString event, double amount)
+{
+    QJsonObject newData;
+    if(event == "nosto"){ //Tarkistetaan mikä tapahtuma kyseessä
+        newData.insert("tilitapahtuma", "nosto");
+    }
+    else{
+        newData.insert("tilitapahtuma", "talletus");
+    }
+    newData.insert("maara", amount); // Syötetään data Json-objektiin
+    newData.insert("idpankkitili", pankkitiliid);
+    QString endpoint = environment::url() + "/tilitapahtumat"; //Määritetään URL
+    QNetworkRequest request((QUrl(endpoint))); // Luodaan http-pyyntö
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken)); //Laitetaan webtoken mukaan
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json"); //Määritetään vietävän tiedon tietotyyppi (Json)
+    QNetworkReply *reply = networkManager->post(request, QJsonDocument(newData).toJson()); // Tehdään pyyntö
+    reply->setProperty("slotName", "updateTilitapahtumat"); // Asetetaan pyynnön lähettäjäksi tämä metodi
+    //Yhdistetään http-pyynnön valmistuminen handleResponse-funktioon lambda-funktiolla
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
+}
+
+void Dashboard::timeOutHandler()
+{
+    QMessageBox::information(this,"Kirjataan ulos","Olet ollut liian kauan tekemättä mitään!");
+    logoutClickHandler();
 }
 

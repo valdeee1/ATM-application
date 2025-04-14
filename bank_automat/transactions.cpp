@@ -8,6 +8,7 @@ transactions::transactions(QWidget *parent)
     ui->setupUi(this);
     connect(ui->seuraavaButton,&QPushButton::clicked,this,&transactions::seuraavaClickHandler);
     connect(ui->edellinenButton,&QPushButton::clicked,this,&::transactions::previousClickHandler);
+    connect(ui->okButton,&QPushButton::clicked, this,&transactions::okClickHandler);
     networkManager = new QNetworkAccessManager(this);
 }
 
@@ -41,7 +42,6 @@ void transactions::handleResponse(QNetworkReply *reply)
         qDebug()<<"Tietokantaan ei saatu yhteyttä";
     }
     else{
-        qDebug()<<response_data;
         QJsonDocument jsonData = QJsonDocument::fromJson(response_data);
         QJsonArray jsonArray = jsonData.array();
 
@@ -102,4 +102,10 @@ void transactions::previousClickHandler()
     offsetInt -= 10;
     offset = QString::number(offsetInt);
     getTransactions();
+}
+
+void transactions::okClickHandler()
+{
+    offset = "0";
+    this->close();
 }

@@ -6,6 +6,7 @@
 #include <QJsonObject>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include <QTimer>
 #include "environment.h"
 #include "balance.h"
 #include <QMessageBox>
@@ -30,6 +31,7 @@ private:
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
     transactions *siirrot;
+    QTimer *pTimer;
     QByteArray response_data;
     QByteArray webToken;
     QString asiakasid;
@@ -49,6 +51,7 @@ private slots:
     void handleResponse(QNetworkReply *reply);
     void withdrawTransfer(QString);
     void showResult(QNetworkReply *reply);
+    void timeOutHandler();
 signals:
     void logout();
     void sendToTransactions(QString, QString);
