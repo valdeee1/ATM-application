@@ -10,11 +10,8 @@ MainWindow::MainWindow(QWidget *parent)
 {
     ui->setupUi(this);
     ptrRfid = new Rfid(this);
-    dashboard = new Dashboard(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
-    connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
 }
 
 MainWindow::~MainWindow()
@@ -24,6 +21,18 @@ MainWindow::~MainWindow()
     delete pNumpad;
     delete dashboard;
     qDebug()<<"Mainwindow tuhottu";
+}
+
+void MainWindow::spawnWindow(QString sarjanumero)
+{
+    serialnum = sarjanumero;
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    pNumpad = new Numpad(this);
+    connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
+    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
+    qDebug()<<"Sarjanumero: "<<serialnum;
+    pNumpad->exec();
+    pNumpad->deleteLater();
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -76,6 +85,9 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 else {
                     // Jos kaikki on niinkuin pitää
                     // lähetetään tiedot dashboardiin
+                    dashboard = new Dashboard(this);
+                    connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
+                    connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
                     webToken = token.toUtf8();
                     emit sendData(etunimi, sukunimi, idasiakas, webToken);
                     openDashboard();
@@ -91,6 +103,8 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
+    disconnect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
+    delete dashboard;
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
     this->show();
@@ -103,17 +117,7 @@ void MainWindow::openDashboard()
     dashboard->show();
 }
 
-void MainWindow::spawnWindow(QString sarjanumero)
-{
-    serialnum = sarjanumero;
-    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    pNumpad = new Numpad(this);
-    connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
-    qDebug()<<"Sarjanumero: "<<serialnum;
-    pNumpad->exec();
-    pNumpad->deleteLater();
-}
+
 
 
 
