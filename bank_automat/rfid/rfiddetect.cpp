@@ -17,23 +17,26 @@ void rfidDetect::run()
 }
 
 
-int rfidDetect::exec()
+void rfidDetect::exec()
 {
-    while(1)
+    while(search != false)
     {
-        quint16 device = 0x0016;
             const auto serialPortInfos = QSerialPortInfo::availablePorts();
             for (const QSerialPortInfo &portInfo : serialPortInfos)
             {
                 if(portInfo.productIdentifier() == device)
                 {
                     qDebug() << "Laite löytyi";
-                    detectedPort = portInfo.portName();
-                    qDebug() << "portista " << detectedPort << "\n";
-                    emit signalFound(detectedPort);
+                    qDebug() << "portista " << portInfo.portName() << "\n";
+                    emit signalFound(portInfo);
                 }
 
             }
         sleep(10);
     }
+}
+
+void rfidDetect::setSearch(bool receivedBool)
+{
+    search = receivedBool;
 }

@@ -6,20 +6,23 @@ Rfid::Rfid(QObject * parent) : QObject(parent)
     pRfidDetect = new rfidDetect("detectRfid");
     pConn = new QSerialPort(this);
     pRfidDetect->start();
-    connect(pRfidDetect,SIGNAL(signalFound(QString)),this,SLOT(initiateConnection(QString)));
+    connect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
+    connect(this,SIGNAL(search(bool)),pRfidDetect,SLOT(setSearch(bool)));
 }
 
-void Rfid::initiateConnection(QString passedPort)
+void Rfid::initiateConnection(const QSerialPortInfo &portInfo)
 {
-    pRfidDetect->terminate();
-    qDebug() << "Yhdistetään porttiin " << passedPort << "\n";
-    pConn->setPortName(passedPort);
+    connect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
+    disconnect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
+    emit search(false);
+    qDebug() << "Yhdistetään porttiin " << portInfo.portName() << "\n";
+    pConn->setPort(portInfo);
     pConn->setBaudRate(QSerialPort::Baud9600);
     pConn->setDataBits(QSerialPort::Data8);
     pConn->setParity(QSerialPort::NoParity);
     pConn->setStopBits(QSerialPort::OneStop);
     pConn->setFlowControl(QSerialPort::NoFlowControl);
-    connect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
+    qDebug() << "Avataan sarjayhteys" << "\n";
     pConn->open(QIODevice::ReadOnly);
 }
 
@@ -42,9 +45,24 @@ Rfid::~Rfid()
 
 void Rfid::handleLogout()
 {
-    disconnect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
-    pRfidDetect->start();
+        const auto serialPortInfos = QSerialPortInfo::availablePorts();
+        for (const QSerialPortInfo &portInfo : serialPortInfos)
+        {
+            if(portInfo.productIdentifier() == device)
+            {
+                qDebug() << "Laite vielä yhdistettynä";
+            }
+        else {
+                pConn->close();
+                connect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
+                emit search(true);
+            }
+        }
+    //connect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
+    //emit search(true);
+
 }
+
 
 
 
