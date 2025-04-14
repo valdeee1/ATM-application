@@ -18,16 +18,18 @@ private:
     //QString port;
     QSerialPort * pConn;
     rfidDetect * pRfidDetect;
+    quint16 device = 0x0016;
 
 public slots:
     void handleLogout();
+    void initiateConnection(const QSerialPortInfo &portInfo);
 
 signals:
     //void signalFound(QString);
     void tagFound(QString);
+    void search(bool);
 
 private slots:
-    void initiateConnection(QString);
     void startRead();
 };
 

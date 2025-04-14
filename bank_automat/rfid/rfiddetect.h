@@ -14,16 +14,20 @@ public:
 
 private:
     QString threadName;
+    quint16 device = 0x0016;
     QString detectedPort;
+    bool search = true;
 
 protected:
     virtual void run() override;
-    int exec();
+    void exec();
 
 
 signals:
-    void signalFound(QString);
+    void signalFound(const QSerialPortInfo &portInfo);
 
+public slots:
+    void setSearch(bool);
 };
 
 #endif // RFIDDETECT_H
