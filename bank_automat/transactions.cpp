@@ -18,6 +18,11 @@ transactions::~transactions()
     qDebug()<<"Tilitapahtumat tuhottu";
 }
 
+void transactions::getLuottoTransactions()
+{
+
+}
+
 void transactions::handleData(QString asiakas, QString token)
 {
     asiakasid = asiakas;
