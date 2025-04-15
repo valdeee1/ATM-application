@@ -13,14 +13,9 @@ rfidDetect::~rfidDetect()
 
 void rfidDetect::run()
 {
-    exec();
-}
-
-
-void rfidDetect::exec()
-{
-    while(search != false)
+    while(search)
     {
+        qDebug() << "etsitään...";
             const auto serialPortInfos = QSerialPortInfo::availablePorts();
             for (const QSerialPortInfo &portInfo : serialPortInfos)
             {
@@ -32,8 +27,8 @@ void rfidDetect::exec()
                 }
 
             }
-        sleep(10);
     }
+        sleep(10);
 }
 
 void rfidDetect::setSearch(bool receivedBool)
