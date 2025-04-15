@@ -126,7 +126,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         reply->deleteLater();
         networkManager->deleteLater();
         typeChoose->deleteLater();
-    }
+}
 
 
 void MainWindow::logoutHandler()
