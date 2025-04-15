@@ -6,6 +6,7 @@ Numpad::Numpad(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::Numpad)
 {
+
     ui->setupUi(this);
     timer = new QTimer(this);
     timer->setSingleShot(true);
@@ -27,7 +28,6 @@ Numpad::Numpad(QWidget *parent) :
     /* Yhteydet CLR- ja OK-napeille */
         connect(ui->CLR,&QPushButton::clicked,this,&Numpad::clrClickHandler);
         connect(ui->OK,&QPushButton::clicked,this,&Numpad::okClickHandler);
-
 
 }
 
