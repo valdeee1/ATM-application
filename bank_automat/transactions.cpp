@@ -7,7 +7,7 @@ transactions::transactions(QWidget *parent)
 {
     ui->setupUi(this);
     connect(ui->seuraavaButton,&QPushButton::clicked,this,&transactions::seuraavaClickHandler);
-    connect(ui->edellinenButton,&QPushButton::clicked,this,&::transactions::previousClickHandler);
+    connect(ui->edellinenButton,&QPushButton::clicked,this,&transactions::previousClickHandler);
     connect(ui->okButton,&QPushButton::clicked, this,&transactions::okClickHandler);
     networkManager = new QNetworkAccessManager(this);
 }
@@ -90,6 +90,7 @@ void transactions::handleResponse(QNetworkReply *reply)
 
 void transactions::seuraavaClickHandler()
 {
+    ui->tableWidget->clearContents();
     qint16 offsetInt = offset.toInt();
     offsetInt += 10;
     offset = QString::number(offsetInt);
@@ -98,6 +99,7 @@ void transactions::seuraavaClickHandler()
 
 void transactions::previousClickHandler()
 {
+    ui->tableWidget->clearContents();
     qint16 offsetInt = offset.toInt();
     offsetInt -= 10;
     offset = QString::number(offsetInt);

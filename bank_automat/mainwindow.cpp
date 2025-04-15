@@ -58,16 +58,17 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-        response_data = reply->readAll();
+       // response_data = reply->readAll();
 
-        if (response_data.length() < 2 || response_data == "db_error") {
+        if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
             ui->status->setText("Verkko rikki");
             pNumpad->close();
         } else {
+            response_data = reply->readAll();
             if (response_data == "false") {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
-                ui->status->setText("Seis");
+                ui->status->setText("Väärä pin");
             } else {
 
                 // Jos ei virheitä puretaan data muuttujiin
@@ -120,13 +121,15 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                             {
                                 qDebug()<<"tilejä ei löytynyt";
                             }
+
                 }
             }
         }
 
         reply->deleteLater();
         networkManager->deleteLater();
-    }
+        typeChoose->deleteLater();
+}
 
 
 void MainWindow::logoutHandler()

@@ -13,6 +13,7 @@ TypeChoose::TypeChoose(QWidget *parent)
 TypeChoose::~TypeChoose()
 {
     delete ui;
+    qDebug()<<"TypeChoose tuhottu";
 }
 
 void TypeChoose::SelectionHandler()
@@ -22,12 +23,11 @@ void TypeChoose::SelectionHandler()
     {
          emit creditSignal();
          this->close();
-         this->deleteLater();
     }
-        else if(senderObj == ui->debitButton)
-        {
+    else if(senderObj == ui->debitButton)
+    {
         emit debitSignal();
         this->close();
-        this->deleteLater();
-        }
+    }
+    this->deleteLater();
 }
