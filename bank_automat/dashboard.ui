@@ -50,8 +50,8 @@
    <widget class="QPushButton" name="logoutButton">
     <property name="geometry">
      <rect>
-      <x>290</x>
-      <y>200</y>
+      <x>180</x>
+      <y>250</y>
       <width>101</width>
       <height>20</height>
      </rect>
@@ -63,8 +63,8 @@
    <widget class="QLabel" name="tervetuliaistoivotustekstinpatkalabelillatoteutettu">
     <property name="geometry">
      <rect>
-      <x>166</x>
-      <y>390</y>
+      <x>60</x>
+      <y>310</y>
       <width>341</width>
       <height>71</height>
      </rect>
@@ -76,6 +76,39 @@
      <set>Qt::AlignmentFlag::AlignCenter</set>
     </property>
    </widget>
+   <widget class="QWidget" name="verticalLayoutWidget_2">
+    <property name="geometry">
+     <rect>
+      <x>240</x>
+      <y>80</y>
+      <width>160</width>
+      <height>151</height>
+     </rect>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <widget class="QPushButton" name="LuottorajaButton">
+       <property name="text">
+        <string>Luottoraja</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="luottoWithdrawButton">
+       <property name="text">
+        <string>Nosto</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="luottoTransactionsButton">
+       <property name="text">
+        <string>Tilitapahtumat</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -83,7 +116,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>22</height>
+     <height>18</height>
     </rect>
    </property>
   </widget>

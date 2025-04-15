@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "typechoose.h"
+#include "ui_dashboard.h"
 #include "ui_mainwindow.h"
 #include "environment.h"
 
@@ -33,7 +34,7 @@ void MainWindow::spawnWindow(QString sarjanumero)
     connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
     pNumpad->exec();
-    pNumpad->deleteLater();
+    //pNumpad->deleteLater();
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -100,25 +101,27 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
                     if(luottotiliExist && pankkitiliExist)
                         {
-                        qDebug()<<"Molemmat";
-                        typeChoose = new TypeChoose(this);
-                        connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
-                        typeChoose->exec();
+                            qDebug()<<"Molemmat";
+                            typeChoose = new TypeChoose(this);
+                            connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
+                            connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
+                            typeChoose->show();
                         }
-                    else if(pankkitiliExist)
-                        {
-                        qDebug()<<"Pankkitili";
-                        openDashboard();
-                        }
-                    else if(luottotiliExist)
-                        {
-                        qDebug()<<"Luottotili";
-                        //openLuottoDashboard();
-                        }
-                    else
-                        {
-                        qDebug()<<"tilejä ei löytynyt";
-                        }
+                        else if(pankkitiliExist)
+                            {
+                            qDebug()<<"Pankkitili";
+                            openDashboard();
+                            }
+                            else if(luottotiliExist)
+                            {
+                            qDebug()<<"Luottotili";
+                            openLuottoDashboard();
+                            }
+                            else
+                            {
+                                qDebug()<<"tilejä ei löytynyt";
+                            }
+
                 }
             }
         }
@@ -142,6 +145,19 @@ void MainWindow::logoutHandler()
 void MainWindow::openDashboard()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    this->hide();
+    dashboard->ui->luottoWithdrawButton->setVisible(false);
+    dashboard->ui->luottoTransactionsButton->setVisible(false);
+    dashboard->ui->LuottorajaButton->setVisible(false);
+    dashboard->show();
+}
+
+void MainWindow::openLuottoDashboard()
+{
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    dashboard->ui->withdrawButton->setVisible(false);
+    dashboard->ui->transactionsButton->setVisible(false);
+    dashboard->ui->balanceButton->setVisible(false);
     this->hide();
     dashboard->show();
 }
