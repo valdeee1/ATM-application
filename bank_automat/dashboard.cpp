@@ -17,6 +17,9 @@ Dashboard::Dashboard(QWidget *parent)
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
     connect(ui->transactionsButton,&QPushButton::clicked,this, &Dashboard::transactionsClickHandler);
     connect(ui->logoutButton,&QPushButton::clicked,this, &Dashboard::logoutClickHandler);
+    connect(ui->luottoWithdrawButton,&QPushButton::clicked,this,&Dashboard::withdrawClickHandler);
+    connect(ui->luottoSaldo,&QPushButton::clicked,this,&Dashboard::balanceClickHandler);
+    connect(ui->LuottorajaButton,&QPushButton::clicked,this,&Dashboard::luottorajaClickHandler);
 }
 
 Dashboard::~Dashboard()
@@ -39,7 +42,14 @@ void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas,
 void Dashboard::balanceClickHandler()
 {
     pTimer->stop();
-    QString get_endpoint = environment::url() + "/pankkitili" + "/" + asiakasid;
+    QPushButton * button = qobject_cast<QPushButton *>(sender());
+    QString get_endpoint;
+    if(button->objectName() == "luottoSaldo"){
+        get_endpoint = environment::url() + "/luottotili" + "/" + asiakasid;
+    }
+    else{
+        get_endpoint = environment::url() + "/pankkitili" + "/" + asiakasid;
+    }
     QNetworkRequest request((QUrl(get_endpoint)));
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
     QNetworkReply *reply = networkManager->get(request);
@@ -52,7 +62,14 @@ void Dashboard::withdrawClickHandler()
 {
     pTimer->stop();
     // Haetaan ensimmäiseksi tilillä jo oleva saldo
-    QString getSaldo = environment::url() + "/pankkitili/"+ asiakasid;
+    QString getSaldo;
+    QPushButton *button = qobject_cast<QPushButton *>(sender());
+    if(button->objectName() == "luottoWithdrawButton"){
+        getSaldo = environment::url() + "/luottotili/" + asiakasid;
+    }
+    else{
+        getSaldo = environment::url() + "/pankkitili/" + asiakasid;
+    }
     QNetworkRequest request((QUrl(getSaldo)));
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
     QNetworkReply *reply = networkManager->get(request);
@@ -76,16 +93,24 @@ void Dashboard::logoutClickHandler()
     emit logout();
 }
 
+void Dashboard::luottorajaClickHandler()
+{
+    QString getLuottoraja = environment::url() + "/luottotili/luottoraja/" + asiakasid;
+    QNetworkRequest request((QUrl(getLuottoraja)));
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
+    QNetworkReply *reply = networkManager->get(request);
+    reply->setProperty("slotName", "luottorajaClickHandler");
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
+}
+
 void Dashboard::handleResponse(QNetworkReply *reply)
 {
-    response_data = reply->readAll(); // Luetaan vastaus API:lta
-    if(reply->property("slotName").toString() == "balanceClickHandler"){ //Jos lähettäjä on saldo-nappi
-        if(response_data.length()<2 || response_data=="db_error"){
-            qDebug()<<"Virhe tietoliikenteessä";
-            qDebug()<<response_data;
-        }
-        else{
-            // Muutetaan vastauksen mukana tullut saldo stringiksi ja nätyteään se omassa dialogissa
+    if(reply->NoError != QNetworkReply::NoError){
+        QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
+    }
+    else{
+        response_data = reply->readAll(); // Luetaan vastaus API:lta
+        if(reply->property("slotName").toString() == "balanceClickHandler"){
             QJsonDocument data = QJsonDocument::fromJson(response_data);
             QJsonObject responseJson = data.object();
             QString saldo = responseJson["saldo"].toString();
@@ -95,44 +120,52 @@ void Dashboard::handleResponse(QNetworkReply *reply)
             dialog->exec();
             dialog->deleteLater();
             pTimer->start(30000);
+            }
+        else if(reply->property("slotName").toString() == "withdrawClickHandler"){
+            // Puretaan data muuttujiin ja avataan dialogi nostamista varten
+                QJsonDocument data = QJsonDocument::fromJson(response_data);
+                QJsonObject responseJson = data.object();
+                if(responseJson.keys().contains("idluottotili") == true){ // Jos pyyntö tulee luottotililtä otetaan talteen myös luottoraja
+                    luottoraja = responseJson["luottoraja"].toDouble();
+                    luottotiliid = responseJson["idluottotili"].toInt();
+                }
+                else{
+                    pankkitiliid = responseJson["idpankkitili"].toInt();
+                }
+                saldo = responseJson["saldo"].toString();
+                korttiid = responseJson["idkortti"].toInt();
+                withdraw *pWithdraw = new withdraw(this);
+                connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer); // Dialogista tuleva signaali kytketään
+                pWithdraw->exec();
+                pTimer->start(30000);
+                pWithdraw->deleteLater();
         }
-    }
-    else if(reply->property("slotName").toString() == "withdrawClickHandler"){
-        // Puretaan data muuttujiin ja avataan dialogi nostamista varten
-        QJsonDocument data = QJsonDocument::fromJson(response_data);
-        QJsonObject responseJson = data.object();
-        saldo = responseJson["saldo"].toString();
-        pankkitiliid = responseJson["idpankkitili"].toInt();
-        korttiid = responseJson["idkortti"].toInt();
-        withdraw *pWithdraw = new withdraw(this);
-        connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer); // Dialogista tuleva signaali kytketään
-        pWithdraw->exec();
-        pTimer->start(30000);
-        pWithdraw->deleteLater();
-    }
-    else if(reply->property("slotName").toString() == "transferClickHandler"){
-        qDebug()<<"toimii";
+        else if(reply->property("slotName").toString() == "luottorajaClickHandler"){
 
-    }
-    else if(reply->property("slotName").toString() == "transactionsClickHandler"){
-        qDebug()<<"toimii";
+                QJsonDocument data = QJsonDocument::fromJson(response_data);
+                QJsonObject responseJson = data.object();
+                QString luottoraja = responseJson["luottoraja"].toString();
+                qDebug()<<luottoraja;
+                Balance *dialog = new Balance(this);
+                dialog->showLuottoraja(luottoraja);
+                dialog->exec();
+                dialog->deleteLater();
+                pTimer->start(30000);
 
-    }
-    else if(reply->property("slotName").toString() == "updateTilitapahtumat"){
-        // Jos API lähettää virheen:
-        if(response_data == "Error"){
-            qDebug()<<"Virhe tietoliikenteessä";
-            qDebug()<<"Virheilmoitus: " << response_data;
         }
-        //Jos tilitapahtuman lisäys onnistui
-        else{
+        else if(reply->property("slotName").toString() == "transactionsClickHandler"){
+            qDebug()<<"toimii";
+
+        }
+        else if(reply->property("slotName").toString() == "updateTilitapahtumat"){
             qDebug()<<"Tilitapahtumat päivitetty";
         }
-    }
-    else{
-        qDebug()<<"Virhe slottia valitessa";
+        else{
+            qDebug()<<"Virhe slottia valitessa";
 
+        }
     }
+
     reply->deleteLater();
 }
 
@@ -143,7 +176,12 @@ void Dashboard::withdrawTransfer(QString s)
     double saldoDouble = saldo.toDouble();
 
     // Tarkastetaan ettei tili mene miinukselle
-    if(saldoDouble - sum < 0){
+
+    if(luottoraja > 0 && (saldoDouble + luottoraja) - sum < 0){
+            QMessageBox::warning(this,"Varoitus","Luottoraja ei riitä!");
+            return;
+        }
+    if(saldoDouble + - sum < 0){
         qDebug()<<"Ei tarpeeksi rahaa";
         qDebug()<<"Summa: "<<saldo<<"nostettava määrä: "<<sum;
         QMessageBox::warning(this, "Varoitus", "Saldo ei riitä!");
@@ -153,11 +191,19 @@ void Dashboard::withdrawTransfer(QString s)
         // http-pyyntö
         saldoDouble -= sum;
         QJsonObject newData;
-        newData.insert("idpankkitili", pankkitiliid);
+        QString put_endpoint;
+        if(luottoraja > 0){
+            newData.insert("idluottotili", luottotiliid);
+            newData.insert("luottoraja", luottoraja);
+            put_endpoint = environment::url() + "/luottotili/" + asiakasid;
+        }
+        else{
+            newData.insert("idpankkitili", pankkitiliid);
+            put_endpoint = environment::url() + "/pankkitili/" + asiakasid;
+        }
         newData.insert("saldo", saldoDouble);
         newData.insert("idkortti", korttiid);
         newData.insert("idasiakas",asiakasid);
-        QString put_endpoint = environment::url() + "/pankkitili/" + asiakasid;
         QNetworkRequest request((QUrl(put_endpoint)));
         request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
         request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
@@ -188,14 +234,14 @@ void Dashboard::showResult(QNetworkReply *reply)
 void Dashboard::updateTilitapahtuma(QString event, double amount)
 {
     QJsonObject newData;
-    if(event == "nosto"){ //Tarkistetaan mikä tapahtuma kyseessä
-        newData.insert("tilitapahtuma", "nosto");
+    if(luottoraja > 0){
+        newData.insert("idluottotili",luottotiliid);
     }
     else{
-        newData.insert("tilitapahtuma", "talletus");
+        newData.insert("idpankkitili", pankkitiliid);
     }
+    newData.insert("tilitapahtuma", "nosto");
     newData.insert("maara", amount); // Syötetään data Json-objektiin
-    newData.insert("idpankkitili", pankkitiliid);
     QString endpoint = environment::url() + "/tilitapahtumat"; //Määritetään URL
     QNetworkRequest request((QUrl(endpoint))); // Luodaan http-pyyntö
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken)); //Laitetaan webtoken mukaan

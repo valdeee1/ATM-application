@@ -37,11 +37,12 @@ void transactions::getTransactions()
 
 void transactions::handleResponse(QNetworkReply *reply)
 {
-    response_data = reply->readAll();
-    if(response_data == "ECONNREFUSED"){
-        qDebug()<<"Tietokantaan ei saatu yhteyttä";
+    if(reply->error() != QNetworkReply::NoError){
+        QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
+        qDebug()<<reply->readAll();
     }
     else{
+        response_data = reply->readAll();
         QJsonDocument jsonData = QJsonDocument::fromJson(response_data);
         QJsonArray jsonArray = jsonData.array();
 

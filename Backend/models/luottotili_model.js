@@ -5,7 +5,10 @@ const luottotili={
         return db.query('SELECT * FROM luottotili',callback);
     },
     getById(id, callback){
-        return db.query('SELECT * FROM luottotili WHERE idluottotili=?',[id],callback);
+        return db.query('SELECT * FROM luottotili WHERE idasiakas=?',[id],callback);
+    },
+    getLuottoraja(id, callback){
+        return db.query('SELECT luottoraja FROM luottotili WHERE idasiakas=?',[id],callback);
     },
     add(newLuottotili,callback){
         return db.query('INSERT INTO luottotili(saldo, luottoraja, idkortti, idasiakas) VALUES(?,?,?,?)',[newLuottotili.saldo, newLuottotili.luottoraja, newLuottotili.idkortti, newLuottotili.idasiakas],callback);

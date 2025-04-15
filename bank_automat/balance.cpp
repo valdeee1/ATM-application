@@ -20,6 +20,13 @@ void Balance::showBalance(QString balance)
    ui->BalanceLine->setText("Saldo: " + balance + " €");
 }
 
+void Balance::showLuottoraja(QString luottoraja)
+{
+    ui->BalanceLine->setText("Luottoraja: " + luottoraja + " €");
+}
+
+
+
 void Balance::returnHandler()
 {
     this->reject();

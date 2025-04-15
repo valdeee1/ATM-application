@@ -9,6 +9,7 @@
 #include <QTableWidgetItem>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include <QMessageBox>
 #include <QTimer>
 #include "environment.h"
 #include <QDateTime>

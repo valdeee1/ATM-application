@@ -15,6 +15,7 @@ public:
     explicit Balance(QWidget *parent = nullptr);
     ~Balance();
     void showBalance(QString);
+    void showLuottoraja(QString);
 
 private:
     Ui::Balance *ui;

@@ -62,7 +62,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
-            ui->status->setText("Verkko rikki");
+            QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
             pNumpad->close();
         } else {
             response_data = reply->readAll();
@@ -83,6 +83,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
                 if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty()) {
                     qDebug() << "Tietoa puuttuu";
+                    QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
 
                 }
                 else {
@@ -105,7 +106,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                             typeChoose = new TypeChoose(this);
                             connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
                             connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
-                            typeChoose->show();
+                            typeChoose->exec();
                         }
                         else if(pankkitiliExist)
                             {
@@ -149,6 +150,7 @@ void MainWindow::openDashboard()
     dashboard->ui->luottoWithdrawButton->setVisible(false);
     dashboard->ui->luottoTransactionsButton->setVisible(false);
     dashboard->ui->LuottorajaButton->setVisible(false);
+    dashboard->ui->luottoSaldo->setVisible(false);
     dashboard->show();
 }
 
