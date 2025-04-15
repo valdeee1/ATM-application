@@ -1,5 +1,6 @@
 #include "mainwindow.h"
 #include "typechoose.h"
+#include "ui_dashboard.h"
 #include "ui_mainwindow.h"
 #include "environment.h"
 
@@ -57,16 +58,17 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-        response_data = reply->readAll();
+       // response_data = reply->readAll();
 
-        if (response_data.length() < 2 || response_data == "db_error") {
+        if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
             ui->status->setText("Verkko rikki");
             pNumpad->close();
         } else {
+            response_data = reply->readAll();
             if (response_data == "false") {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
-                ui->status->setText("Seis");
+                ui->status->setText("Väärä pin");
             } else {
 
                 // Jos ei virheitä puretaan data muuttujiin
@@ -102,6 +104,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                             qDebug()<<"Molemmat";
                             typeChoose = new TypeChoose(this);
                             connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
+                            connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
                             typeChoose->show();
                         }
                         else if(pankkitiliExist)
@@ -112,19 +115,21 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                             else if(luottotiliExist)
                             {
                             qDebug()<<"Luottotili";
-                            //openLuottoDashboard();
+                            openLuottoDashboard();
                             }
                             else
                             {
                                 qDebug()<<"tilejä ei löytynyt";
                             }
+
                 }
             }
         }
 
         reply->deleteLater();
         networkManager->deleteLater();
-    }
+        typeChoose->deleteLater();
+}
 
 
 void MainWindow::logoutHandler()
@@ -140,6 +145,19 @@ void MainWindow::logoutHandler()
 void MainWindow::openDashboard()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    this->hide();
+    dashboard->ui->luottoWithdrawButton->setVisible(false);
+    dashboard->ui->luottoTransactionsButton->setVisible(false);
+    dashboard->ui->LuottorajaButton->setVisible(false);
+    dashboard->show();
+}
+
+void MainWindow::openLuottoDashboard()
+{
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    dashboard->ui->withdrawButton->setVisible(false);
+    dashboard->ui->transactionsButton->setVisible(false);
+    dashboard->ui->balanceButton->setVisible(false);
     this->hide();
     dashboard->show();
 }

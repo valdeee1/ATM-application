@@ -29,7 +29,6 @@ Numpad::Numpad(QWidget *parent) :
         connect(ui->CLR,&QPushButton::clicked,this,&Numpad::clrClickHandler);
         connect(ui->OK,&QPushButton::clicked,this,&Numpad::okClickHandler);
 
-
 }
 
 Numpad::~Numpad()
@@ -46,6 +45,16 @@ void Numpad::setLabel(QString teksti)
 void Numpad::disableTimer()
 {
     timer->stop();
+    timer->deleteLater();
+}
+
+void Numpad::closeEvent(QCloseEvent *event)
+{
+    pin = ui->lineEdit->text();
+    ui->lineEdit->clear();
+    emit setPIN(pin);
+    disableTimer();
+    this->reject();
 }
 
 void Numpad::numberClickHandler()
@@ -69,7 +78,8 @@ void Numpad::okClickHandler()
     pin = ui->lineEdit->text();
     ui->lineEdit->clear();
     emit setPIN(pin);
-    this->accept();
+    disableTimer();
+    this->reject();
 }
 
 void Numpad::handleTimeout()

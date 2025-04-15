@@ -23,11 +23,12 @@ class Dashboard : public QMainWindow
     Q_OBJECT
 
 public:
+    Ui::Dashboard *ui;
     explicit Dashboard(QWidget *parent = nullptr);
     ~Dashboard();
 
 private:
-    Ui::Dashboard *ui;
+
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
     transactions *siirrot;
