@@ -57,5 +57,16 @@ router.delete('/:id',function(request, response){
     })
 });
 
+router.get('/luottoraja/:id',function(request, response){
+    luottotili.getLuottoraja(request.params.id,function(err, result){
+        if(err){
+            response.json(err);
+        }
+        else{
+            response.json(result[0]);
+        }
+    })
+});
+
 
 module.exports=router;

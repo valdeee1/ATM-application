@@ -38,6 +38,7 @@ private:
     QString asiakasid;
     QString saldo;
     double sum;
+    double luottoraja = 0;
     int pankkitiliid, korttiid, luottotiliid;
     void updateTilitapahtuma(QString, double);
 
@@ -49,6 +50,7 @@ private slots:
     void withdrawClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
+    void luottorajaClickHandler();
     void handleResponse(QNetworkReply *reply);
     void withdrawTransfer(QString);
     void showResult(QNetworkReply *reply);

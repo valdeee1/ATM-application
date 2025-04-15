@@ -80,12 +80,19 @@
     <property name="geometry">
      <rect>
       <x>240</x>
-      <y>80</y>
+      <y>30</y>
       <width>160</width>
-      <height>151</height>
+      <height>201</height>
      </rect>
     </property>
     <layout class="QVBoxLayout" name="verticalLayout_2">
+     <item>
+      <widget class="QPushButton" name="luottoSaldo">
+       <property name="text">
+        <string>Saldo</string>
+       </property>
+      </widget>
+     </item>
      <item>
       <widget class="QPushButton" name="LuottorajaButton">
        <property name="text">
@@ -116,7 +123,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>18</height>
+     <height>25</height>
     </rect>
    </property>
   </widget>
