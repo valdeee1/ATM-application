@@ -45,6 +45,16 @@ void Numpad::setLabel(QString teksti)
 void Numpad::disableTimer()
 {
     timer->stop();
+    timer->deleteLater();
+}
+
+void Numpad::closeEvent(QCloseEvent *event)
+{
+    pin = ui->lineEdit->text();
+    ui->lineEdit->clear();
+    emit setPIN(pin);
+    disableTimer();
+    this->reject();
 }
 
 void Numpad::numberClickHandler()
@@ -68,6 +78,7 @@ void Numpad::okClickHandler()
     pin = ui->lineEdit->text();
     ui->lineEdit->clear();
     emit setPIN(pin);
+    disableTimer();
     this->reject();
 }
 
