@@ -6,6 +6,7 @@ Numpad::Numpad(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::Numpad)
 {
+
     ui->setupUi(this);
     timer = new QTimer(this);
     timer->setSingleShot(true);
@@ -68,7 +69,7 @@ void Numpad::okClickHandler()
     pin = ui->lineEdit->text();
     ui->lineEdit->clear();
     emit setPIN(pin);
-    this->reject();
+    this->accept();
 }
 
 void Numpad::handleTimeout()

@@ -30,10 +30,10 @@ void MainWindow::spawnWindow(QString sarjanumero)
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     pNumpad = new Numpad(this);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
+    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
     pNumpad->exec();
-    pNumpad->deleteLater();
+    //pNumpad->deleteLater();
 }
 
 void MainWindow::handlePIN(QString passedPIN)
