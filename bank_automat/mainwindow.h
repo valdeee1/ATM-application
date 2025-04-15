@@ -49,6 +49,7 @@ public slots:
     void loginSlot(QNetworkReply *reply);
     void logoutHandler();
     void openDashboard();
+    void openLuottoDashboard();
     void spawnWindow(QString);
 
 

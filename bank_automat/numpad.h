@@ -19,6 +19,7 @@ public:
     ~Numpad();
     void setLabel(QString);
     void disableTimer();
+    void closeEvent(QCloseEvent *event) override;
 
 signals:
     void setPIN(QString);
