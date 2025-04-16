@@ -32,10 +32,8 @@ void MainWindow::spawnWindow(QString sarjanumero)
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
     connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
-    int result = pNumpad->exec();
-    if(result == QDialog::Rejected){
-        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    }
+    pNumpad->exec();
+    pNumpad->deleteLater();
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -58,8 +56,6 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-        //response_data = reply->readAll();
-
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
             QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
@@ -131,7 +127,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         }
 
         reply->deleteLater();
-        pNumpad->deleteLater();
         networkManager->deleteLater();
         if(typeChoose){
             typeChoose->deleteLater();
@@ -142,7 +137,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
-    disconnect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     delete dashboard;
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
@@ -152,7 +146,6 @@ void MainWindow::logoutHandler()
 void MainWindow::openDashboard()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    this->hide();
     //napit näkyviin:
     dashboard->ui->withdrawButton->setVisible(true);
     dashboard->ui->transactionsButton->setVisible(true);
@@ -163,6 +156,7 @@ void MainWindow::openDashboard()
     dashboard->ui->LuottorajaButton->setVisible(false);
     dashboard->ui->luottoSaldo->setVisible(false);
     dashboard ->luottoMode = false;
+    this->hide();
     dashboard->show();
 }
 
@@ -178,8 +172,8 @@ void MainWindow::openLuottoDashboard()
     dashboard->ui->withdrawButton->setVisible(false);
     dashboard->ui->transactionsButton->setVisible(false);
     dashboard->ui->balanceButton->setVisible(false);
-    this->hide();
     dashboard->luottoMode = true;
+    this->hide();
     dashboard->show();
 }
 
