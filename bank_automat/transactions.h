@@ -25,7 +25,8 @@ class transactions : public QDialog
 public:
     explicit transactions(QWidget *parent = nullptr);
     ~transactions();
-    void getTransactions();
+    void getPankkiTransactions();
+    void getLuottoTransactions();
 
 public slots:
     void handleData(QString, QString);
@@ -44,6 +45,7 @@ private:
     QJsonObject data;
     QString offset = "0";
     void okClickHandler();
+    bool luottoMode;
 };
 
 #endif // TRANSACTIONS_H

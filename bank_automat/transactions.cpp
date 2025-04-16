@@ -20,7 +20,13 @@ transactions::~transactions()
 
 void transactions::getLuottoTransactions()
 {
-
+    ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
+    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasLuotto/"+ asiakasid + "/" + offset;
+    QNetworkRequest request((QUrl(endpoint)));
+    qDebug() << endpoint;
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
+    QNetworkReply *reply = networkManager->get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
 
 void transactions::handleData(QString asiakas, QString token)
@@ -29,10 +35,10 @@ void transactions::handleData(QString asiakas, QString token)
     webToken = token.toUtf8();
 }
 
-void transactions::getTransactions()
+void transactions::getPankkiTransactions()
 {
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
-    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakas/"+ asiakasid + "/" + offset;
+    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasPankki/"+ asiakasid + "/" + offset;
     QNetworkRequest request((QUrl(endpoint)));
     qDebug() << endpoint;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
@@ -100,7 +106,12 @@ void transactions::seuraavaClickHandler()
     qint16 offsetInt = offset.toInt();
     offsetInt += 10;
     offset = QString::number(offsetInt);
-    getTransactions();
+    if(luottoMode){
+        getLuottoTransactions();
+    }
+    else{
+        getPankkiTransactions();
+    }
 }
 
 void transactions::previousClickHandler()
@@ -109,7 +120,12 @@ void transactions::previousClickHandler()
     qint16 offsetInt = offset.toInt();
     offsetInt -= 10;
     offset = QString::number(offsetInt);
-    getTransactions();
+    if(luottoMode){
+        getLuottoTransactions();
+    }
+    else{
+        getPankkiTransactions();
+    }
 }
 
 void transactions::okClickHandler()

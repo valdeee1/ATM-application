@@ -50,11 +50,8 @@ void Numpad::disableTimer()
 
 void Numpad::closeEvent(QCloseEvent *event)
 {
-    pin = ui->lineEdit->text();
-    ui->lineEdit->clear();
-    emit setPIN(pin);
-    disableTimer();
-    this->reject();
+    this->close();
+    this->deleteLater();
 }
 
 void Numpad::numberClickHandler()

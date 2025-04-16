@@ -82,9 +82,13 @@ void Dashboard::withdrawClickHandler()
 void Dashboard::transactionsClickHandler()
 {
     pTimer->stop();
-    siirrot->getTransactions();
+    if(luottoraja > 0){
+        siirrot->getLuottoTransactions();
+    }
+    else{
+        siirrot->getPankkiTransactions();
+    }
     siirrot->show();
-    //siirrot->deleteLater();
 }
 
 //uloskirjautumis napin handler
@@ -181,35 +185,34 @@ void Dashboard::withdrawTransfer(QString s)
             QMessageBox::warning(this,"Varoitus","Luottoraja ei riitä!");
             return;
         }
-    if(saldoDouble + - sum < 0){
+    if(luottoraja == 0 && saldoDouble - sum < 0){
         qDebug()<<"Ei tarpeeksi rahaa";
         qDebug()<<"Summa: "<<saldo<<"nostettava määrä: "<<sum;
         QMessageBox::warning(this, "Varoitus", "Saldo ei riitä!");
+        return;
+    }
+    // Tehdään saldon vähennys ja pakataan data takaisin JSON-muotoon ja lähetetään
+    // http-pyyntö
+    saldoDouble -= sum;
+    QJsonObject newData;
+    QString put_endpoint;
+    if(luottoraja > 0){
+        newData.insert("idluottotili", luottotiliid);
+        newData.insert("luottoraja", luottoraja);
+        put_endpoint = environment::url() + "/luottotili/" + asiakasid;
     }
     else{
-        // Tehdään saldon vähennys ja pakataan data takaisin JSON-muotoon ja lähetetään
-        // http-pyyntö
-        saldoDouble -= sum;
-        QJsonObject newData;
-        QString put_endpoint;
-        if(luottoraja > 0){
-            newData.insert("idluottotili", luottotiliid);
-            newData.insert("luottoraja", luottoraja);
-            put_endpoint = environment::url() + "/luottotili/" + asiakasid;
-        }
-        else{
-            newData.insert("idpankkitili", pankkitiliid);
-            put_endpoint = environment::url() + "/pankkitili/" + asiakasid;
-        }
-        newData.insert("saldo", saldoDouble);
-        newData.insert("idkortti", korttiid);
-        newData.insert("idasiakas",asiakasid);
-        QNetworkRequest request((QUrl(put_endpoint)));
-        request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
-        request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-        QNetworkReply *reply = networkManager->put(request,QJsonDocument(newData).toJson());
-        connect(reply, &QNetworkReply::finished, this, [this, reply]() { showResult(reply); });
+        newData.insert("idpankkitili", pankkitiliid);
+        put_endpoint = environment::url() + "/pankkitili/" + asiakasid;
     }
+    newData.insert("saldo", saldoDouble);
+    newData.insert("idkortti", korttiid);
+    newData.insert("idasiakas",asiakasid);
+    QNetworkRequest request((QUrl(put_endpoint)));
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
+    request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    QNetworkReply *reply = networkManager->put(request,QJsonDocument(newData).toJson());
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() { showResult(reply); });
 }
 
 void Dashboard::showResult(QNetworkReply *reply)
@@ -229,6 +232,7 @@ void Dashboard::showResult(QNetworkReply *reply)
         qDebug()<<"Nosto epäonnistui";
         QMessageBox::warning(this, "Nosto", "Nosto epäonnistui!");
     }
+    luottoraja = 0;
     reply->deleteLater();
 }
 void Dashboard::updateTilitapahtuma(QString event, double amount)
