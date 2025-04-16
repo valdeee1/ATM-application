@@ -14,7 +14,7 @@ const luottotili={
         return db.query('INSERT INTO luottotili(saldo, luottoraja, idkortti, idasiakas) VALUES(?,?,?,?)',[newLuottotili.saldo, newLuottotili.luottoraja, newLuottotili.idkortti, newLuottotili.idasiakas],callback);
     },
     update(id,newData,callback){
-        return db.query('UPDATE luottotili SET saldo=?, luottoraja=?, idkortti=?, idasiakas=? WHERE idkortti=?',
+        return db.query('UPDATE luottotili SET saldo=?, luottoraja=?, idkortti=?, idasiakas=? WHERE idasiakas=?',
             [newData.saldo, newData.luottoraja, newData.idkortti, newData.idasiakas, id],callback
         );
     },

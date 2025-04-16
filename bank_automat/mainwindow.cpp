@@ -28,10 +28,9 @@ MainWindow::~MainWindow()
 void MainWindow::spawnWindow(QString sarjanumero)
 {
     serialnum = sarjanumero;
-    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     pNumpad = new Numpad(this);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
+    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
     int result = pNumpad->exec();
     pNumpad->deleteLater();
@@ -56,7 +55,6 @@ void MainWindow::onCloseNumpad()
     networkManager = new QNetworkAccessManager(this);
     connect(networkManager, &QNetworkAccessManager::finished, this, &MainWindow::loginSlot);
     reply = networkManager->post(request, QJsonDocument(login).toJson());
-    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 void MainWindow::loginSlot(QNetworkReply *reply)
@@ -131,8 +129,11 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         }
 
         reply->deleteLater();
+        pNumpad->deleteLater();
         networkManager->deleteLater();
-        typeChoose->deleteLater();
+        if(typeChoose){
+            typeChoose->deleteLater();
+        }
 }
 
 
@@ -159,6 +160,7 @@ void MainWindow::openDashboard()
     dashboard->ui->luottoTransactionsButton->setVisible(false);
     dashboard->ui->LuottorajaButton->setVisible(false);
     dashboard->ui->luottoSaldo->setVisible(false);
+    dashboard ->luottoMode = false;
     dashboard->show();
 }
 
@@ -175,6 +177,7 @@ void MainWindow::openLuottoDashboard()
     dashboard->ui->transactionsButton->setVisible(false);
     dashboard->ui->balanceButton->setVisible(false);
     this->hide();
+    dashboard->luottoMode = true;
     dashboard->show();
 }
 

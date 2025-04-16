@@ -25,7 +25,9 @@ class transactions : public QDialog
 public:
     explicit transactions(QWidget *parent = nullptr);
     ~transactions();
-    void getTransactions();
+    void getPankkiTransactions();
+    void getLuottoTransactions();
+    bool luottoMode;
 
 public slots:
     void handleData(QString, QString);

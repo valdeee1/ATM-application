@@ -18,16 +18,27 @@ transactions::~transactions()
     qDebug()<<"Tilitapahtumat tuhottu";
 }
 
+void transactions::getLuottoTransactions()
+{
+    ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
+    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasLuotto/"+ asiakasid + "/" + offset;
+    QNetworkRequest request((QUrl(endpoint)));
+    qDebug() << endpoint;
+    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
+    QNetworkReply *reply = networkManager->get(request);
+    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
+}
+
 void transactions::handleData(QString asiakas, QString token)
 {
     asiakasid = asiakas;
     webToken = token.toUtf8();
 }
 
-void transactions::getTransactions()
+void transactions::getPankkiTransactions()
 {
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
-    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakas/"+ asiakasid + "/" + offset;
+    QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasPankki/"+ asiakasid + "/" + offset;
     QNetworkRequest request((QUrl(endpoint)));
     qDebug() << endpoint;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
@@ -46,18 +57,20 @@ void transactions::handleResponse(QNetworkReply *reply)
         QJsonDocument jsonData = QJsonDocument::fromJson(response_data);
         QJsonArray jsonArray = jsonData.array();
 
+        // Edellinen-nappi
         if(offset.toInt() < 10){
-            ui->edellinenButton->setDisabled(true); // Jos selataan ensimmäistä sivua edellinen-nappi pois
+            ui->edellinenButton->setDisabled(true); // Ekalla sivulla disabloi
         }
         else{
-            ui->edellinenButton->setDisabled(false); // Jos ollaan yli ensimmäisellä sivulla nappi käyttöön
+            ui->edellinenButton->setDisabled(false);
+        }
 
-        }
-        if(jsonArray.size() < 10 && offset.toInt() > 0){ // Jos tulevien rivien määrä on alle 10 ja ollaan yli ensimmäisen sivun
-            ui->seuraavaButton->setDisabled(true);       // laitetaan seuraava-nappi pois
+        // Seuraava-nappi
+        if(jsonArray.size() < 10){
+            ui->seuraavaButton->setDisabled(true); // Jos tuloksia vähemmän kuin 10, ei enää seuraavaa sivua
         }
         else{
-            ui->seuraavaButton->setDisabled(false); // Jos rivejä on 10 niin nappi päälle
+            ui->seuraavaButton->setDisabled(false);
         }
 
 
@@ -95,7 +108,12 @@ void transactions::seuraavaClickHandler()
     qint16 offsetInt = offset.toInt();
     offsetInt += 10;
     offset = QString::number(offsetInt);
-    getTransactions();
+    if(luottoMode){
+        getLuottoTransactions();
+    }
+    else{
+        getPankkiTransactions();
+    }
 }
 
 void transactions::previousClickHandler()
@@ -104,7 +122,12 @@ void transactions::previousClickHandler()
     qint16 offsetInt = offset.toInt();
     offsetInt -= 10;
     offset = QString::number(offsetInt);
-    getTransactions();
+    if(luottoMode){
+        getLuottoTransactions();
+    }
+    else{
+        getPankkiTransactions();
+    }
 }
 
 void transactions::okClickHandler()

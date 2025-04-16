@@ -21,8 +21,7 @@ const tilitapahtumat={
             [id],callback
         );
     },
-    
-    getByAsiakas(id, offset, callback){
+    getByAsiakasPankki(id, offset, callback){
         const offsetNumber = Number(offset);
         return db.query(`SELECT tilitapahtuma as tapahtuma, maara as määrä, aikaleima as aika
                         FROM tilitapahtumat t
@@ -32,6 +31,15 @@ const tilitapahtumat={
                         ORDER BY aikaleima DESC
                         LIMIT ?, 10;` ,[id,id,offsetNumber],callback);
     },
+    getByAsiakasLuotto(id, offset, callback){
+        const offsetNumber = Number(offset);
+        return db.query(`SELECT tilitapahtuma as tapahtuma, maara as määrä, aikaleima as aika
+                        FROM tilitapahtumat t
+                        LEFT JOIN luottotili l ON t.idluottotili = l.idluottotili
+                        WHERE l.idasiakas = ?
+                        ORDER BY aikaleima DESC
+                        LIMIT ?, 10;` ,[id,offsetNumber],callback);
+    }
 }
 
 module.exports=tilitapahtumat;

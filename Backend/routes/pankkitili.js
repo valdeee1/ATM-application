@@ -42,6 +42,7 @@ router.put('/:id',function(request, response){
         }
         else{
             response.json(result.affectedRows);
+            console.log("Pankkitili päivitetty onnistuneesti!");
         }
     })
 });
