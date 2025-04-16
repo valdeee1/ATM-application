@@ -6,7 +6,7 @@ Numpad::Numpad(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::Numpad)
 {
-
+    qDebug() << "Numpad luotu";
     ui->setupUi(this);
     timer = new QTimer(this);
     timer->setSingleShot(true);
@@ -76,11 +76,8 @@ void Numpad::okClickHandler()
 
 void Numpad::handleTimeout()
 {
-   int reply = QMessageBox::information(this, "Virhe", "Sinun täytyy syöttää pin-koodi 10 sekunnin aikana"
-                          ,QMessageBox::Ok);
-    if(reply == QMessageBox::Ok){
-       this->close();
-    }
+    QMessageBox::information(this, "Virhe", "Sinun täytyy syöttää pin-koodi 10 sekunnin aikana");
+    this->reject();
 }
 
 

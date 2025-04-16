@@ -5,12 +5,12 @@ Dashboard::Dashboard(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::Dashboard)
 {
+    qDebug() << "Dashboard luotu";
     ui->setupUi(this);
     networkManager = new QNetworkAccessManager(this);
     pTimer = new QTimer(this);
     siirrot = new transactions(this);
-    pTimer->setSingleShot(true);
-    pTimer->start(30000);
+    resetTimer();
     connect(pTimer,&QTimer::timeout,this, &Dashboard::timeOutHandler);
     connect(this,&Dashboard::sendToTransactions, siirrot, &transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
@@ -42,7 +42,7 @@ void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas,
 //saldo napin handler
 void Dashboard::balanceClickHandler()
 {
-    pTimer->stop();
+    resetTimer();
     QPushButton * button = qobject_cast<QPushButton *>(sender());
     QString get_endpoint;
     if(button->objectName() == "luottoSaldo"){
@@ -61,7 +61,7 @@ void Dashboard::balanceClickHandler()
 //siirto napin handler
 void Dashboard::withdrawClickHandler()
 {
-    pTimer->stop();
+    resetTimer();
     // Haetaan ensimmäiseksi tilillä jo oleva saldo
     QString getSaldo;
     QPushButton *button = qobject_cast<QPushButton *>(sender());
@@ -82,7 +82,7 @@ void Dashboard::withdrawClickHandler()
 //tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
-    pTimer->stop();
+    resetTimer();
     if(luottoMode){
         siirrot->luottoMode = true;
         siirrot->getLuottoTransactions();
@@ -102,6 +102,7 @@ void Dashboard::logoutClickHandler()
 
 void Dashboard::luottorajaClickHandler()
 {
+    resetTimer();
     QString getLuottoraja = environment::url() + "/luottotili/luottoraja/" + asiakasid;
     QNetworkRequest request((QUrl(getLuottoraja)));
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
@@ -160,10 +161,6 @@ void Dashboard::handleResponse(QNetworkReply *reply)
                 dialog->exec();
                 dialog->deleteLater();
                 pTimer->start(30000);
-
-        }
-        else if(reply->property("slotName").toString() == "transactionsClickHandler"){
-            qDebug()<<"toimii";
 
         }
         else if(reply->property("slotName").toString() == "updateTilitapahtumat"){
@@ -257,6 +254,12 @@ void Dashboard::updateTilitapahtuma(QString event, double amount)
     reply->setProperty("slotName", "updateTilitapahtumat"); // Asetetaan pyynnön lähettäjäksi tämä metodi
     //Yhdistetään http-pyynnön valmistuminen handleResponse-funktioon lambda-funktiolla
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
+}
+
+void Dashboard::resetTimer()
+{
+    pTimer->setSingleShot(true);
+    pTimer->start(30000);
 }
 
 void Dashboard::timeOutHandler()

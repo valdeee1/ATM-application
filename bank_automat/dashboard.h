@@ -41,6 +41,7 @@ private:
     double luottoraja;
     int pankkitiliid, korttiid, luottotiliid;
     void updateTilitapahtuma(QString, double);
+    void resetTimer();
 
 public slots:
     void handleData(QString, QString, QString, QByteArray);

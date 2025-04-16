@@ -30,13 +30,10 @@ void MainWindow::spawnWindow(QString sarjanumero)
     serialnum = sarjanumero;
     pNumpad = new Numpad(this);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
+    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
-    int result = pNumpad->exec();
+    pNumpad->exec();
     pNumpad->deleteLater();
-    if(result == QDialog::Rejected){
-        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    }
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -59,17 +56,17 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-        //response_data = reply->readAll();
-
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
             QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
             pNumpad->close();
+            return;
         } else {
-            //response_data = reply->readAll();
+            response_data = reply->readAll();
             if (response_data == "false") {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
                 ui->status->setText("Väärä pin");
+                return;
             } else {
 
                 // Jos ei virheitä puretaan data muuttujiin
@@ -129,7 +126,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         }
 
         reply->deleteLater();
-        pNumpad->deleteLater();
         networkManager->deleteLater();
         if(typeChoose){
             typeChoose->deleteLater();
@@ -140,7 +136,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
-    disconnect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     delete dashboard;
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
@@ -150,7 +145,6 @@ void MainWindow::logoutHandler()
 void MainWindow::openDashboard()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    this->hide();
     //napit näkyviin:
     dashboard->ui->withdrawButton->setVisible(true);
     dashboard->ui->transactionsButton->setVisible(true);
@@ -161,6 +155,7 @@ void MainWindow::openDashboard()
     dashboard->ui->LuottorajaButton->setVisible(false);
     dashboard->ui->luottoSaldo->setVisible(false);
     dashboard ->luottoMode = false;
+    this->hide();
     dashboard->show();
 }
 
@@ -176,8 +171,8 @@ void MainWindow::openLuottoDashboard()
     dashboard->ui->withdrawButton->setVisible(false);
     dashboard->ui->transactionsButton->setVisible(false);
     dashboard->ui->balanceButton->setVisible(false);
-    this->hide();
     dashboard->luottoMode = true;
+    this->hide();
     dashboard->show();
 }
 
