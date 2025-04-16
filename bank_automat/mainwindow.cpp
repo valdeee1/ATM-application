@@ -61,7 +61,7 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-        response_data = reply->readAll();
+        //response_data = reply->readAll();
 
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
