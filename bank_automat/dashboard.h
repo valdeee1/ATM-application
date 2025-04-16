@@ -26,9 +26,9 @@ public:
     Ui::Dashboard *ui;
     explicit Dashboard(QWidget *parent = nullptr);
     ~Dashboard();
+    bool luottoMode;
 
 private:
-
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
     transactions *siirrot;
@@ -38,7 +38,7 @@ private:
     QString asiakasid;
     QString saldo;
     double sum;
-    double luottoraja = 0;
+    double luottoraja;
     int pankkitiliid, korttiid, luottotiliid;
     void updateTilitapahtuma(QString, double);
 
