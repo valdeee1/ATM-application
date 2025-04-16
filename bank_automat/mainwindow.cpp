@@ -67,11 +67,13 @@ void MainWindow::loginSlot(QNetworkReply *reply)
             qDebug() << "Virhe verkkoyhteydessä";
             QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
             pNumpad->close();
+            return;
         } else {
-            //response_data = reply->readAll();
+            response_data = reply->readAll();
             if (response_data == "false") {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
                 ui->status->setText("Väärä pin");
+                return;
             } else {
 
                 // Jos ei virheitä puretaan data muuttujiin
