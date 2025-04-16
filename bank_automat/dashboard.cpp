@@ -163,10 +163,6 @@ void Dashboard::handleResponse(QNetworkReply *reply)
                 pTimer->start(30000);
 
         }
-        else if(reply->property("slotName").toString() == "transactionsClickHandler"){
-            qDebug()<<"toimii";
-
-        }
         else if(reply->property("slotName").toString() == "updateTilitapahtumat"){
             qDebug()<<"Tilitapahtumat päivitetty";
         }
