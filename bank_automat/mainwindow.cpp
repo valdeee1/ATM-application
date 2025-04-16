@@ -30,10 +30,9 @@ void MainWindow::spawnWindow(QString sarjanumero)
     serialnum = sarjanumero;
     pNumpad = new Numpad(this);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
+    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
     int result = pNumpad->exec();
-    pNumpad->deleteLater();
     if(result == QDialog::Rejected){
         connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     }
@@ -110,6 +109,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                             connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
                             connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
                             typeChoose->exec();
+                            typeChoose->deleteLater();
                         }
                         else if(pankkitiliExist)
                             {
