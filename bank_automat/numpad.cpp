@@ -1,7 +1,6 @@
 #include "numpad.h"
 #include "ui_numpad.h"
 #include "mainwindow.h"
-
 Numpad::Numpad(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::Numpad)
@@ -12,6 +11,7 @@ Numpad::Numpad(QWidget *parent) :
     timer->setSingleShot(true);
     connect(timer, &QTimer::timeout, this, &Numpad::handleTimeout);
     timer->start(10000);
+    pin = 0;
 
     /* Yhteydet numeronäppäimille */
         connect(ui->N0,&QPushButton::clicked,this,&Numpad::numberClickHandler);
@@ -48,15 +48,6 @@ void Numpad::disableTimer()
     timer->deleteLater();
 }
 
-void Numpad::closeEvent(QCloseEvent *event)
-{
-    pin = ui->lineEdit->text();
-    ui->lineEdit->clear();
-    emit setPIN(pin);
-    disableTimer();
-    this->reject();
-}
-
 void Numpad::numberClickHandler()
 {
     QPushButton * button = qobject_cast<QPushButton *>(sender());
@@ -79,7 +70,7 @@ void Numpad::okClickHandler()
     ui->lineEdit->clear();
     emit setPIN(pin);
     disableTimer();
-    this->reject();
+    this->accept();
 }
 
 void Numpad::handleTimeout()
