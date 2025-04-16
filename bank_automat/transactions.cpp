@@ -57,18 +57,20 @@ void transactions::handleResponse(QNetworkReply *reply)
         QJsonDocument jsonData = QJsonDocument::fromJson(response_data);
         QJsonArray jsonArray = jsonData.array();
 
+        // Edellinen-nappi
         if(offset.toInt() < 10){
-            ui->edellinenButton->setDisabled(true); // Jos selataan ensimmäistä sivua edellinen-nappi pois
+            ui->edellinenButton->setDisabled(true); // Ekalla sivulla disabloi
         }
         else{
-            ui->edellinenButton->setDisabled(false); // Jos ollaan yli ensimmäisellä sivulla nappi käyttöön
+            ui->edellinenButton->setDisabled(false);
+        }
 
-        }
-        if(jsonArray.size() < 10 && offset.toInt() > 0){ // Jos tulevien rivien määrä on alle 10 ja ollaan yli ensimmäisen sivun
-            ui->seuraavaButton->setDisabled(true);       // laitetaan seuraava-nappi pois
+        // Seuraava-nappi
+        if(jsonArray.size() < 10){
+            ui->seuraavaButton->setDisabled(true); // Jos tuloksia vähemmän kuin 10, ei enää seuraavaa sivua
         }
         else{
-            ui->seuraavaButton->setDisabled(false); // Jos rivejä on 10 niin nappi päälle
+            ui->seuraavaButton->setDisabled(false);
         }
 
 

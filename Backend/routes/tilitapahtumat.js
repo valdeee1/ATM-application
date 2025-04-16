@@ -25,7 +25,7 @@ router.get('/getByAsiakasPankki/:id/:offset',function(request, response){
 });
 
 router.get('/getByAsiakasLuotto/:id/:offset',function(request, response){
-    tilitapahtumat.getByAsiakasLuotto(request.params.id,function(err, result){
+    tilitapahtumat.getByAsiakasLuotto(request.params.id, request.params.offset, function(err, result){
         if(err){
             response.json(err);
         }

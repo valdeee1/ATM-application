@@ -27,6 +27,7 @@ public:
     ~transactions();
     void getPankkiTransactions();
     void getLuottoTransactions();
+    bool luottoMode;
 
 public slots:
     void handleData(QString, QString);
@@ -45,7 +46,6 @@ private:
     QJsonObject data;
     QString offset = "0";
     void okClickHandler();
-    bool luottoMode;
 };
 
 #endif // TRANSACTIONS_H

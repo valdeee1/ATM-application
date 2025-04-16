@@ -31,7 +31,7 @@ const tilitapahtumat={
                         ORDER BY aikaleima DESC
                         LIMIT ?, 10;` ,[id,id,offsetNumber],callback);
     },
-    getByAsiakasLuotto(id, offset, callbaclk){
+    getByAsiakasLuotto(id, offset, callback){
         const offsetNumber = Number(offset);
         return db.query(`SELECT tilitapahtuma as tapahtuma, maara as määrä, aikaleima as aika
                         FROM tilitapahtumat t

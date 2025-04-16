@@ -151,6 +151,7 @@ void MainWindow::openDashboard()
     dashboard->ui->luottoTransactionsButton->setVisible(false);
     dashboard->ui->LuottorajaButton->setVisible(false);
     dashboard->ui->luottoSaldo->setVisible(false);
+    dashboard ->luottoMode = false;
     dashboard->show();
 }
 
@@ -161,6 +162,7 @@ void MainWindow::openLuottoDashboard()
     dashboard->ui->transactionsButton->setVisible(false);
     dashboard->ui->balanceButton->setVisible(false);
     this->hide();
+    dashboard->luottoMode = true;
     dashboard->show();
 }
 

@@ -20,6 +20,7 @@ Dashboard::Dashboard(QWidget *parent)
     connect(ui->luottoWithdrawButton,&QPushButton::clicked,this,&Dashboard::withdrawClickHandler);
     connect(ui->luottoSaldo,&QPushButton::clicked,this,&Dashboard::balanceClickHandler);
     connect(ui->LuottorajaButton,&QPushButton::clicked,this,&Dashboard::luottorajaClickHandler);
+    connect(ui->luottoTransactionsButton,&QPushButton::clicked,this,&Dashboard::transactionsClickHandler);
 }
 
 Dashboard::~Dashboard()
@@ -82,10 +83,12 @@ void Dashboard::withdrawClickHandler()
 void Dashboard::transactionsClickHandler()
 {
     pTimer->stop();
-    if(luottoraja > 0){
+    if(luottoMode){
+        siirrot->luottoMode = true;
         siirrot->getLuottoTransactions();
     }
     else{
+        siirrot->luottoMode = false;
         siirrot->getPankkiTransactions();
     }
     siirrot->show();
@@ -109,7 +112,7 @@ void Dashboard::luottorajaClickHandler()
 
 void Dashboard::handleResponse(QNetworkReply *reply)
 {
-    if(reply->NoError != QNetworkReply::NoError){
+    if(reply->error() != QNetworkReply::NoError){
         QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
     }
     else{
@@ -129,8 +132,10 @@ void Dashboard::handleResponse(QNetworkReply *reply)
             // Puretaan data muuttujiin ja avataan dialogi nostamista varten
                 QJsonDocument data = QJsonDocument::fromJson(response_data);
                 QJsonObject responseJson = data.object();
+                qDebug() << responseJson;
                 if(responseJson.keys().contains("idluottotili") == true){ // Jos pyyntö tulee luottotililtä otetaan talteen myös luottoraja
-                    luottoraja = responseJson["luottoraja"].toDouble();
+                    QString temp = responseJson["luottoraja"].toString();
+                    luottoraja = temp.toDouble();
                     luottotiliid = responseJson["idluottotili"].toInt();
                 }
                 else{
@@ -180,12 +185,11 @@ void Dashboard::withdrawTransfer(QString s)
     double saldoDouble = saldo.toDouble();
 
     // Tarkastetaan ettei tili mene miinukselle
-
-    if(luottoraja > 0 && (saldoDouble + luottoraja) - sum < 0){
+    if(luottoMode && (saldoDouble + luottoraja) - sum < 0){
             QMessageBox::warning(this,"Varoitus","Luottoraja ei riitä!");
             return;
         }
-    if(luottoraja == 0 && saldoDouble - sum < 0){
+    if(!luottoMode && saldoDouble - sum < 0){
         qDebug()<<"Ei tarpeeksi rahaa";
         qDebug()<<"Summa: "<<saldo<<"nostettava määrä: "<<sum;
         QMessageBox::warning(this, "Varoitus", "Saldo ei riitä!");
@@ -196,7 +200,7 @@ void Dashboard::withdrawTransfer(QString s)
     saldoDouble -= sum;
     QJsonObject newData;
     QString put_endpoint;
-    if(luottoraja > 0){
+    if(luottoMode){
         newData.insert("idluottotili", luottotiliid);
         newData.insert("luottoraja", luottoraja);
         put_endpoint = environment::url() + "/luottotili/" + asiakasid;
@@ -232,13 +236,12 @@ void Dashboard::showResult(QNetworkReply *reply)
         qDebug()<<"Nosto epäonnistui";
         QMessageBox::warning(this, "Nosto", "Nosto epäonnistui!");
     }
-    luottoraja = 0;
     reply->deleteLater();
 }
 void Dashboard::updateTilitapahtuma(QString event, double amount)
 {
     QJsonObject newData;
-    if(luottoraja > 0){
+    if(luottoMode){
         newData.insert("idluottotili",luottotiliid);
     }
     else{
