@@ -30,7 +30,7 @@ const asiakas={
     },
     addPankkiClient(newData,callback){
         bcrypt.hash(newData.pinkoodi, saltRounds, function(err ,hash){
-            return db.query('CALL addPankkiClient(?,?,?,?,?,?)',
+            return db.query('CALL addPankkiClient(?,?,?,?,?,?,?)',
             [newData.etunimi, newData.sukunimi, newData.osoite, newData.puhelinnumero, hash, newData.sarjanumero, newData.ptilisaldo],callback);
     })
     },
