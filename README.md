@@ -22,10 +22,11 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
     - [x] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
     - [x] Käyttäjä voi myös nostaa valitsemansa summan
-    - [ ] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
+    - [x] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
     - [x] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
     - [x] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
     - [x] Tilitapahtumien selaus
+    - [x] Tilitapahtumien selaus PREMIUM
     - [ ] Uuden käyttäjän lisääminen suoraan sovelluksesta
  - [ ] Tilakaavio
  - [x] Käyttötapauskaavio
