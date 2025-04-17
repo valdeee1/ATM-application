@@ -106,6 +106,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                             connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
                             connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
                             typeChoose->exec();
+                            typeChoose->deleteLater();
                         }
                         else if(pankkitiliExist)
                             {
