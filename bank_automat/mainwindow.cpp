@@ -19,21 +19,22 @@ MainWindow::MainWindow(QWidget *parent)
 MainWindow::~MainWindow()
 {
     delete ui;
-    delete ptrRfid;
-    delete pNumpad;
-    delete dashboard;
-    qDebug()<<"Mainwindow tuhottu";
 }
 
 void MainWindow::spawnWindow(QString sarjanumero)
 {
     serialnum = sarjanumero;
-    pNumpad = new Numpad(this);
-    connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
-    qDebug()<<"Sarjanumero: "<<serialnum;
-    pNumpad->exec();
-    pNumpad->deleteLater();
+    if(this != QApplication::activeWindow()){
+        return;
+    }
+    else{
+        pNumpad = new Numpad(this);
+        connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
+        connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
+        qDebug()<<"Sarjanumero: "<<serialnum;
+        pNumpad->exec();
+        pNumpad->deleteLater();
+    }
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -136,9 +137,10 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 void MainWindow::logoutHandler()
 {
     qDebug()<<"Kirjaudutaan ulos";
-    delete dashboard;
+    dashboard->close();
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     ui->status->setText("Lue kortti");
+    dashboard->deleteLater();
     this->show();
 }
 
