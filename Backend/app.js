@@ -33,8 +33,8 @@ function authenticateToken(req, res, next) {
     const token = authHeader && authHeader.split(' ')[1]
     //const ADMIN_TOKEN = process.env.ADMIN_TOKEN
   
-    // console.log("token = "+token);
-    // if (token == null) return res.sendStatus(401);
+    console.log("token = "+token);
+    if (token == null) return res.sendStatus(401);
       
     // if (token === ADMIN_TOKEN) {
     //   req.user = { role: "admin" };
