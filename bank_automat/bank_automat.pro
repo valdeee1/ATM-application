@@ -11,7 +11,9 @@ CONFIG += c++17
 
 SOURCES += \
     balance.cpp \
+    createuser.cpp \
     dashboard.cpp \
+    keyboard.cpp \
     main.cpp \
     mainwindow.cpp \
     numpad.cpp \
@@ -22,7 +24,9 @@ SOURCES += \
 
 HEADERS += \
     balance.h \
+    createuser.h \
     dashboard.h \
+    keyboard.h \
     mainwindow.h \
     numpad.h \
     environment.h \
@@ -32,7 +36,9 @@ HEADERS += \
 
 FORMS += \
     balance.ui \
+    createuser.ui \
     dashboard.ui \
+    keyboard.ui \
     mainwindow.ui \
     numpad.ui \
     transactions.ui \

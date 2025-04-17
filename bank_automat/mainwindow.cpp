@@ -28,12 +28,19 @@ MainWindow::~MainWindow()
 void MainWindow::spawnWindow(QString sarjanumero)
 {
     serialnum = sarjanumero;
+    if (this != QApplication::activeWindow())
+    {
+        return;
+    }
+    else
+    {
     pNumpad = new Numpad(this);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
     connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
     pNumpad->exec();
     pNumpad->deleteLater();
+    }
 }
 
 void MainWindow::handlePIN(QString passedPIN)
