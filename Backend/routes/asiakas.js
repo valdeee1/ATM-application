@@ -90,5 +90,76 @@ router.delete('/:id',function(request, response){
     
         });
 
+router.post('/addPankkiClient', function(request, response) {
+    const {
+        etunimi,
+        sukunimi,
+        osoite,
+        puhelinnumero,
+        sarjanumero,
+        pinkoodi,
+        ptilisaldo
+    } = request.body;
+
+    if (etunimi && sukunimi && osoite && puhelinnumero && sarjanumero && pinkoodi && ptilisaldo) {
+        const newData = {
+            etunimi,
+            sukunimi,
+            osoite,
+            puhelinnumero,
+            sarjanumero,
+            pinkoodi,
+            ptilisaldo,
+        };
+        asiakas.addPankkiClient(newData, function(err, result) {
+            if (err) {
+                response.json(err);
+            } else {
+                response.json(result.affectedRows);
+                console.log("New data added successfully");
+            }
+        });
+    } else {
+        response.json("data missing");
+        console.log("data missing");
+    }
+});
+
+router.post('/addLuottoClient', function(request, response) {
+    const {
+        etunimi,
+        sukunimi,
+        osoite,
+        puhelinnumero,
+        sarjanumero,
+        pinkoodi,
+        ltilisaldo,
+        luottoraja
+    } = request.body;
+
+    if (etunimi && sukunimi && osoite && puhelinnumero && sarjanumero && pinkoodi && ltilisaldo && luottoraja) {
+        const newData = {
+            etunimi,
+            sukunimi,
+            osoite,
+            puhelinnumero,
+            sarjanumero,
+            pinkoodi,
+            ltilisaldo,
+            luottoraja
+        };
+        asiakas.addLuottoClient(newData, function(err, result) {
+            if (err) {
+                response.json(err);
+            } else {
+                response.json(result.affectedRows);
+                console.log("New data added successfully");
+            }
+        });
+    } else {
+        response.json("data missing");
+        console.log("data missing");
+    }
+});
 
 module.exports=router;
