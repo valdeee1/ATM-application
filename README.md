@@ -28,7 +28,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Tilitapahtumien selaus
     - [x] Tilitapahtumien selaus PREMIUM
     - [ ] Uuden käyttäjän lisääminen suoraan sovelluksesta
- - [ ] Tilakaavio
+ - [x] Tilakaavio
  - [x] Käyttötapauskaavio
 ## Tietokannan rakenne UML-malli
 
@@ -40,6 +40,11 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 ## Käyttötapauskaavio
 
 <img src="UML/Käyttötapauskaavio.png" width="600">
+
+## Tilakaavio
+
+<img src="UML/tilakaavio.drawio.png" width="600">
+
 
 
 
