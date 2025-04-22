@@ -23,6 +23,7 @@ SOURCES += \
     withdraw.cpp
 
 HEADERS += \
+    CustomLineEdit.h \
     balance.h \
     createuser.h \
     dashboard.h \

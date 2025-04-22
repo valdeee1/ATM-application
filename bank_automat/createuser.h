@@ -3,6 +3,8 @@
 
 #include "keyboard.h"
 #include <QDialog>
+#include "keyboard.h"
+#include <QFocusEvent>
 
 namespace Ui {
 class CreateUser;
@@ -16,10 +18,14 @@ public:
     explicit CreateUser(QWidget *parent = nullptr);
     ~CreateUser();
 
+private slots:
+    void openKeyboard();
+    void okButtonClickHandler();
+
 private:
     Ui::CreateUser *ui;
-    Keyboard * pkeyboard;
-    void openKeyboard();
+    Keyboard *pKeyboard;
+
 };
 
 #endif // CREATEUSER_H

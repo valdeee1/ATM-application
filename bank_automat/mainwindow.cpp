@@ -3,6 +3,7 @@
 #include "ui_dashboard.h"
 #include "ui_mainwindow.h"
 #include "environment.h"
+#include "createuser.h"
 
 #include <QDebug>
 
@@ -14,6 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     ptrRfid = new Rfid(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
+    connect(ui->createUserButton,&QPushButton::clicked,this,&MainWindow::openCreateUser);
 }
 
 MainWindow::~MainWindow()
@@ -35,6 +37,12 @@ void MainWindow::spawnWindow(QString sarjanumero)
         pNumpad->exec();
         pNumpad->deleteLater();
     }
+}
+
+void MainWindow::openCreateUser()
+{
+    pCreateUser = new CreateUser(this);
+    pCreateUser->exec();
 }
 
 void MainWindow::handlePIN(QString passedPIN)

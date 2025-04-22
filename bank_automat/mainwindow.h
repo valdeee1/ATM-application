@@ -6,6 +6,7 @@
 #include <QJsonObject>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include "createuser.h"
 #include "dashboard.h"
 #include "numpad.h"
 #include "rfid.h"
@@ -31,6 +32,7 @@ private:
     QNetworkAccessManager *networkManager;
     Numpad * pNumpad;
     Rfid * ptrRfid;
+    CreateUser * pCreateUser;
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
@@ -51,6 +53,7 @@ public slots:
     void openDashboard();
     void openLuottoDashboard();
     void spawnWindow(QString);
+    void openCreateUser();
 
 
 private slots:
