@@ -85,7 +85,7 @@
     </rect>
    </property>
   </widget>
-  <widget class="QLabel" name="spostiLabel">
+  <widget class="QLabel" name="osoiteLine">
    <property name="geometry">
     <rect>
      <x>120</x>
@@ -95,7 +95,7 @@
     </rect>
    </property>
    <property name="text">
-    <string>S-posti</string>
+    <string>Osoite</string>
    </property>
   </widget>
   <widget class="customLineEdit" name="puhLine">
@@ -165,6 +165,29 @@
    </property>
    <property name="text">
     <string>PIN-koodi uudestaan</string>
+   </property>
+  </widget>
+  <widget class="customLineEdit" name="luottorajaLine">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>340</y>
+     <width>181</width>
+     <height>28</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="luottorajaLabel">
+   <property name="geometry">
+    <rect>
+     <x>110</x>
+     <y>340</y>
+     <width>71</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Luottoraja</string>
    </property>
   </widget>
  </widget>
