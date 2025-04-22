@@ -19,6 +19,7 @@ private:
     QSerialPort * pConn;
     rfidDetect * pRfidDetect;
     quint16 device = 0x0016;
+    QString connectedPort;
 
 public slots:
     void handleLogout();
