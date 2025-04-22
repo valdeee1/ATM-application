@@ -2,6 +2,15 @@
 #define CREATEUSER_H
 
 #include <QDialog>
+#include "keyboard.h"
+#include "environment.h"
+#include <QFocusEvent>
+#include <QNetworkAccessManager>
+#include <QNetworkReply>
+#include <QNetworkRequest>
+#include <QJsonDocument>
+#include <QJsonObject>
+#include <QMessageBox>
 
 namespace Ui {
 class CreateUser;
@@ -14,9 +23,25 @@ class CreateUser : public QDialog
 public:
     explicit CreateUser(QWidget *parent = nullptr);
     ~CreateUser();
+    void setSerialNum(QString);
+
+private slots:
+    void openKeyboard();
+    void okButtonClickHandler();
+    void handleResponse(QNetworkReply*);
+
+public slots:
+    void selectBoth();
+    void selectDebit();
+    void selectCredit();
 
 private:
     Ui::CreateUser *ui;
+    Keyboard *pKeyboard;
+    int valinta;
+    QNetworkAccessManager * networkManager;
+    QString serialnum;
+
 };
 
 #endif // CREATEUSER_H
