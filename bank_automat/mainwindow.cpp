@@ -140,6 +140,7 @@ void MainWindow::logoutHandler()
     qDebug()<<"Kirjaudutaan ulos";
     dashboard->close();
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    emit rfidHandleLogout();
     ui->status->setText("Lue kortti");
     dashboard->deleteLater();
     this->show();
