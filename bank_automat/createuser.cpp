@@ -6,9 +6,16 @@ CreateUser::CreateUser(QWidget *parent)
     , ui(new Ui::CreateUser)
 {
     ui->setupUi(this);
+    pkeyboard = new Keyboard(this);
 }
 
 CreateUser::~CreateUser()
 {
     delete ui;
+    delete pkeyboard;
+}
+
+void CreateUser::openKeyboard()
+{
+    pkeyboard->exec();
 }

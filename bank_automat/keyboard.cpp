@@ -39,6 +39,7 @@ Keyboard::Keyboard(QWidget *parent)
     connect(ui->capsButton, &QPushButton::clicked, this, &Keyboard::capsClicked);
     connect(ui->enterButton, &QPushButton::clicked, this, &Keyboard::enterClicked);
     capsLock = false;
+    this->resize(950, 200);
 }
 
 Keyboard::~Keyboard()

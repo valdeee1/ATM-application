@@ -1,6 +1,7 @@
 #ifndef CREATEUSER_H
 #define CREATEUSER_H
 
+#include "keyboard.h"
 #include <QDialog>
 
 namespace Ui {
@@ -17,6 +18,8 @@ public:
 
 private:
     Ui::CreateUser *ui;
+    Keyboard * pkeyboard;
+    void openKeyboard();
 };
 
 #endif // CREATEUSER_H
