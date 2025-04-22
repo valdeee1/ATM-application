@@ -31,7 +31,7 @@ void MainWindow::spawnWindow(QString sarjanumero)
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     pNumpad = new Numpad(this);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
+    connect(pNumpad,&Numpad::rejected,this,&MainWindow::onCloseNumpad);
     qDebug()<<"Sarjanumero: "<<serialnum;
     pNumpad->exec();
     //pNumpad->deleteLater();
@@ -139,6 +139,7 @@ void MainWindow::logoutHandler()
     disconnect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
     delete dashboard;
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    emit rfidHandleLogout();
     ui->status->setText("Lue kortti");
     this->show();
 }

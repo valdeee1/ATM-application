@@ -39,7 +39,7 @@ void rfidDetect::searchDevice()
     }
     else
     {
-    qDebug() << "Odotetaan";
+    qDebug() << "Odotetaan" << search;
     }
 }
 

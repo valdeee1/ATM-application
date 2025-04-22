@@ -60,11 +60,11 @@ void Rfid::handleLogout()
             qDebug() << "Laite vielä yhdistettynä";
         }
     }
+    emit search(true);
     pConn->close();
     pConn->deleteLater();
     pConn = nullptr;
     connect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
-    emit search(true);
 }
 
 
