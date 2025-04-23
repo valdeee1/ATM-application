@@ -40,108 +40,110 @@ void CreateUser::openKeyboard()
 
 void CreateUser::okButtonClickHandler()
 {
-    if(ui->pin1Line != ui->pin2Line){
-        QMessageBox::information(this,"Pin koodit eivät täsmää");
+    if(ui->pin1Line->text() == ui->pin2Line->text())
+    {
+        if(valinta == 0){
+            bool filled =
+            !ui->etunimiLine->text().isEmpty() &&
+            !ui->sukunimiLine->text().isEmpty() &&
+            !ui->osoiteLine->text().isEmpty() &&
+            !ui->puhLine->text().isEmpty() &&
+            !ui->pin1Line->text().isEmpty() &&
+            !ui->pin2Line->text().isEmpty() &&
+            !ui->luottorajaLine->text().isEmpty();
+
+            if(!filled){
+                QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
+                return;
+            }
+            else{
+                networkManager = new QNetworkAccessManager(this);
+                QJsonObject obj;
+                obj.insert("etunimi",ui->etunimiLine->text());
+                obj.insert("sukunimi",ui->sukunimiLine->text());
+                obj.insert("puhelinnumero",ui->puhLine->text());
+                obj.insert("osoite",ui->osoiteLine->text());
+                obj.insert("luottoraja",ui->luottorajaLine->text());
+                obj.insert("pinkoodi",ui->pin1Line->text());
+                obj.insert("sarjanumero",serialnum);
+                obj.insert("ptilisaldo",0);
+                obj.insert("ltilisaldo",0);
+                QString endpoint = environment::url() + "/addclient/" + "addfullclient";
+                QNetworkRequest request((QUrl(endpoint)));
+                request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+                QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
+                connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
+            }
+
+        }
+        else if(valinta == 1){
+            bool filled =
+            !ui->etunimiLine->text().isEmpty() &&
+            !ui->sukunimiLine->text().isEmpty() &&
+            !ui->osoiteLine->text().isEmpty() &&
+            !ui->puhLine->text().isEmpty() &&
+            !ui->pin1Line->text().isEmpty() &&
+            !ui->pin2Line->text().isEmpty();
+
+            if(!filled){
+                QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
+                return;
+            }
+            else{
+                networkManager = new QNetworkAccessManager(this);
+                QJsonObject obj;
+                obj.insert("etunimi",ui->etunimiLine->text());
+                obj.insert("sukunimi",ui->sukunimiLine->text());
+                obj.insert("puhelinnumero",ui->puhLine->text());
+                obj.insert("osoite",ui->osoiteLine->text());
+                obj.insert("pinkoodi",ui->pin1Line->text());
+                obj.insert("sarjanumero",serialnum);
+                obj.insert("ptilisaldo",0);
+                QString endpoint = environment::url() + "/addclient/" + "addpankkiclient";
+                QNetworkRequest request((QUrl(endpoint)));
+                request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+                QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
+                connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
+            }
+        }
+        else{
+            bool filled =
+            !ui->etunimiLine->text().isEmpty() &&
+            !ui->sukunimiLine->text().isEmpty() &&
+            !ui->osoiteLine->text().isEmpty() &&
+            !ui->puhLine->text().isEmpty() &&
+            !ui->pin1Line->text().isEmpty() &&
+            !ui->pin2Line->text().isEmpty() &&
+            !ui->luottorajaLine->text().isEmpty();
+
+            if(!filled){
+                QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
+                return;
+            }
+            else{
+                networkManager = new QNetworkAccessManager(this);
+                QJsonObject obj;
+                obj.insert("etunimi",ui->etunimiLine->text());
+                obj.insert("sukunimi",ui->sukunimiLine->text());
+                obj.insert("puhelinnumero",ui->puhLine->text());
+                obj.insert("osoite",ui->osoiteLine->text());
+                obj.insert("luottoraja",ui->luottorajaLine->text());
+                obj.insert("pinkoodi",ui->pin1Line->text());
+                obj.insert("sarjanumero",serialnum);
+                obj.insert("ltilisaldo",0);
+                QString endpoint = environment::url() + "/addclient/addluottoclient";
+                QNetworkRequest request((QUrl(endpoint)));
+                request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+                QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
+                connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
+            }
+        }
+    }
+    else
+    {
+        QMessageBox::information(this,"Virhe","pin koodit eivät täsmää");
         return;
     }
-    if(valinta == 0){
-        bool filled =
-        !ui->etunimiLine->text().isEmpty() &&
-        !ui->sukunimiLine->text().isEmpty() &&
-        !ui->osoiteLine->text().isEmpty() &&
-        !ui->puhLine->text().isEmpty() &&
-        !ui->pin1Line->text().isEmpty() &&
-        !ui->pin2Line->text().isEmpty() &&
-        !ui->luottorajaLine->text().isEmpty();
-
-        if(!filled){
-            QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
-            return;
-        }
-        else{
-            networkManager = new QNetworkAccessManager(this);
-            QJsonObject obj;
-            obj.insert("etunimi",ui->etunimiLine->text());
-            obj.insert("sukunimi",ui->sukunimiLine->text());
-            obj.insert("puhelinnumero",ui->puhLine->text());
-            obj.insert("osoite",ui->osoiteLine->text());
-            obj.insert("luottoraja",ui->luottorajaLine->text());
-            obj.insert("pinkoodi",ui->pin1Line->text());
-            obj.insert("sarjanumero",serialnum);
-            obj.insert("ptilisaldo",0);
-            obj.insert("ltilisaldo",0);
-            QString endpoint = environment::url() + "/addclient/" + "addfullclient";
-            QNetworkRequest request((QUrl(endpoint)));
-            request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-            QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
-            connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
-        }
-
-    }
-    else if(valinta == 1){
-        bool filled =
-        !ui->etunimiLine->text().isEmpty() &&
-        !ui->sukunimiLine->text().isEmpty() &&
-        !ui->osoiteLine->text().isEmpty() &&
-        !ui->puhLine->text().isEmpty() &&
-        !ui->pin1Line->text().isEmpty() &&
-        !ui->pin2Line->text().isEmpty();
-
-        if(!filled){
-            QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
-            return;
-        }
-        else{
-            networkManager = new QNetworkAccessManager(this);
-            QJsonObject obj;
-            obj.insert("etunimi",ui->etunimiLine->text());
-            obj.insert("sukunimi",ui->sukunimiLine->text());
-            obj.insert("puhelinnumero",ui->puhLine->text());
-            obj.insert("osoite",ui->osoiteLine->text());
-            obj.insert("pinkoodi",ui->pin1Line->text());
-            obj.insert("sarjanumero",serialnum);
-            obj.insert("ptilisaldo",0);
-            QString endpoint = environment::url() + "/addclient/" + "addpankkiclient";
-            QNetworkRequest request((QUrl(endpoint)));
-            request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-            QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
-            connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
-        }
-    }
-    else{
-        bool filled =
-        !ui->etunimiLine->text().isEmpty() &&
-        !ui->sukunimiLine->text().isEmpty() &&
-        !ui->osoiteLine->text().isEmpty() &&
-        !ui->puhLine->text().isEmpty() &&
-        !ui->pin1Line->text().isEmpty() &&
-        !ui->pin2Line->text().isEmpty() &&
-        !ui->luottorajaLine->text().isEmpty();
-
-        if(!filled){
-            QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
-            return;
-        }
-        else{
-            networkManager = new QNetworkAccessManager(this);
-            QJsonObject obj;
-            obj.insert("etunimi",ui->etunimiLine->text());
-            obj.insert("sukunimi",ui->sukunimiLine->text());
-            obj.insert("puhelinnumero",ui->puhLine->text());
-            obj.insert("osoite",ui->osoiteLine->text());
-            obj.insert("luottoraja",ui->luottorajaLine->text());
-            obj.insert("pinkoodi",ui->pin1Line->text());
-            obj.insert("sarjanumero",serialnum);
-            obj.insert("ltilisaldo",0);
-            QString endpoint = environment::url() + "/addclient/addluottoclient";
-            QNetworkRequest request((QUrl(endpoint)));
-            request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
-            QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
-            connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
-        }
-    }
-
-
 }
 
 void CreateUser::handleResponse(QNetworkReply *reply)
