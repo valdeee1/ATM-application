@@ -29,7 +29,7 @@
     <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
    </property>
   </widget>
-  <widget class="customLineEdit" name="etunimiLine">
+  <widget class="CustomLineEdit" name="etunimiLine">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -52,7 +52,7 @@
     <string>Etunimi</string>
    </property>
   </widget>
-  <widget class="customLineEdit" name="sukunimiLine">
+  <widget class="CustomLineEdit" name="sukunimiLine">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -75,7 +75,7 @@
     <string>Sukunimi</string>
    </property>
   </widget>
-  <widget class="customLineEdit" name="spostiLine">
+  <widget class="CustomLineEdit" name="spostiLine">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -98,7 +98,7 @@
     <string>Osoite</string>
    </property>
   </widget>
-  <widget class="customLineEdit" name="puhLine">
+  <widget class="CustomLineEdit" name="puhLine">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -121,7 +121,7 @@
     <string>Puhelinnumero</string>
    </property>
   </widget>
-  <widget class="customLineEdit" name="pin1Line">
+  <widget class="CustomLineEdit" name="pin1Line">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -144,7 +144,7 @@
     <string>PIN-koodi</string>
    </property>
   </widget>
-  <widget class="customLineEdit" name="pin2Line">
+  <widget class="CustomLineEdit" name="pin2Line">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -167,7 +167,7 @@
     <string>PIN-koodi uudestaan</string>
    </property>
   </widget>
-  <widget class="customLineEdit" name="luottorajaLine">
+  <widget class="CustomLineEdit" name="luottorajaLine">
    <property name="geometry">
     <rect>
      <x>190</x>
@@ -193,9 +193,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>customLineEdit</class>
+   <class>CustomLineEdit</class>
    <extends>QLineEdit</extends>
-   <header location="global">customlineedit.h</header>
+   <header location="local">customlineedit.h</header>
   </customwidget>
  </customwidgets>
  <resources/>
