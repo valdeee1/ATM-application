@@ -9,11 +9,13 @@ CreateUser::CreateUser(QWidget *parent)
     pKeyboard = new Keyboard(this);
     connect(ui->etunimiLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->sukunimiLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
-    connect(ui->spostiLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
+    connect(ui->osoiteLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->puhLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->pin1Line,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->pin2Line,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->okButton,&QDialogButtonBox::clicked,this,&CreateUser::okButtonClickHandler);
+    ui->pin1Line->setEchoMode(QLineEdit::Password);
+    ui->pin2Line->setEchoMode(QLineEdit::Password);
 }
 
 CreateUser::~CreateUser()
@@ -146,11 +148,12 @@ void CreateUser::handleResponse(QNetworkReply *reply)
     }
     else{
         QByteArray responseData = reply->readAll();
-        if(responseData == "1"){
-            QMessageBox::information(this,"Success","Käyttäjän luonti onnistui!");
+        qDebug() << responseData;
+        if(responseData != "success"){
+            QMessageBox::critical(this,"Virhe", "Käyttäjä on jo olemassa!");
         }
         else{
-            QMessageBox::critical(this,"Virhe","Käyttäjän luonti epäonnistui!");
+            QMessageBox::information(this,"Success","Käyttäjän luonti onnistui!");
         }
     }
     reply->deleteLater();

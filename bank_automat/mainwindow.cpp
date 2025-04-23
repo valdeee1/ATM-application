@@ -28,17 +28,13 @@ MainWindow::~MainWindow()
 void MainWindow::spawnWindow(QString sarjanumero)
 {
     serialnum = sarjanumero;
-    if(this != QApplication::activeWindow()){
-        return;
-    }
-    else{
-        pNumpad = new Numpad(this);
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    pNumpad = new Numpad(this);
         connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
         connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
         qDebug()<<"Sarjanumero: "<<serialnum;
         pNumpad->exec();
         pNumpad->deleteLater();
-    }
 }
 
 
@@ -102,13 +98,14 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         if (reply->error() != QNetworkReply::NoError) {
             qDebug() << "Virhe verkkoyhteydessä";
             QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
-            pNumpad->close();
+            connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
             return;
         } else {
             response_data = reply->readAll();
             if (response_data == "false") {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
                 ui->status->setText("Väärä pin");
+                connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
                 return;
             } else {
 
@@ -171,6 +168,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
         reply->deleteLater();
         networkManager->deleteLater();
+        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 

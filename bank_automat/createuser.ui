@@ -2,6 +2,9 @@
 <ui version="4.0">
  <class>CreateUser</class>
  <widget class="QDialog" name="CreateUser">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -29,173 +32,100 @@
     <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>
    </property>
   </widget>
-  <widget class="CustomLineEdit" name="etunimiLine">
+  <widget class="QWidget" name="formLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>190</x>
-     <y>50</y>
-     <width>181</width>
-     <height>28</height>
+     <x>160</x>
+     <y>80</y>
+     <width>331</width>
+     <height>361</height>
     </rect>
    </property>
-  </widget>
-  <widget class="QLabel" name="etunimiLabel">
-   <property name="geometry">
-    <rect>
-     <x>120</x>
-     <y>50</y>
-     <width>81</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Etunimi</string>
-   </property>
-  </widget>
-  <widget class="CustomLineEdit" name="sukunimiLine">
-   <property name="geometry">
-    <rect>
-     <x>190</x>
-     <y>100</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="sukunimiLabel">
-   <property name="geometry">
-    <rect>
-     <x>120</x>
-     <y>100</y>
-     <width>81</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Sukunimi</string>
-   </property>
-  </widget>
-  <widget class="CustomLineEdit" name="spostiLine">
-   <property name="geometry">
-    <rect>
-     <x>190</x>
-     <y>150</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="osoiteLine">
-   <property name="geometry">
-    <rect>
-     <x>120</x>
-     <y>150</y>
-     <width>81</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Osoite</string>
-   </property>
-  </widget>
-  <widget class="CustomLineEdit" name="puhLine">
-   <property name="geometry">
-    <rect>
-     <x>190</x>
-     <y>200</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="puhLabel">
-   <property name="geometry">
-    <rect>
-     <x>80</x>
-     <y>200</y>
-     <width>111</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Puhelinnumero</string>
-   </property>
-  </widget>
-  <widget class="CustomLineEdit" name="pin1Line">
-   <property name="geometry">
-    <rect>
-     <x>190</x>
-     <y>250</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="pin1Label">
-   <property name="geometry">
-    <rect>
-     <x>100</x>
-     <y>250</y>
-     <width>111</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>PIN-koodi</string>
-   </property>
-  </widget>
-  <widget class="CustomLineEdit" name="pin2Line">
-   <property name="geometry">
-    <rect>
-     <x>190</x>
-     <y>300</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="pin2Label">
-   <property name="geometry">
-    <rect>
-     <x>40</x>
-     <y>300</y>
-     <width>171</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>PIN-koodi uudestaan</string>
-   </property>
-  </widget>
-  <widget class="CustomLineEdit" name="luottorajaLine">
-   <property name="geometry">
-    <rect>
-     <x>190</x>
-     <y>340</y>
-     <width>181</width>
-     <height>28</height>
-    </rect>
-   </property>
-  </widget>
-  <widget class="QLabel" name="luottorajaLabel">
-   <property name="geometry">
-    <rect>
-     <x>110</x>
-     <y>340</y>
-     <width>71</width>
-     <height>31</height>
-    </rect>
-   </property>
-   <property name="text">
-    <string>Luottoraja</string>
-   </property>
+   <layout class="QFormLayout" name="formLayout">
+    <property name="labelAlignment">
+     <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+    </property>
+    <property name="formAlignment">
+     <set>Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop</set>
+    </property>
+    <item row="0" column="0">
+     <widget class="QLabel" name="etunimiLabel">
+      <property name="text">
+       <string>Etunimi</string>
+      </property>
+     </widget>
+    </item>
+    <item row="0" column="1">
+     <widget class="CustomLineEdit" name="etunimiLine"/>
+    </item>
+    <item row="1" column="0">
+     <widget class="QLabel" name="sukunimiLabel">
+      <property name="text">
+       <string>Sukunimi</string>
+      </property>
+     </widget>
+    </item>
+    <item row="1" column="1">
+     <widget class="CustomLineEdit" name="sukunimiLine"/>
+    </item>
+    <item row="2" column="0">
+     <widget class="QLabel" name="osoiteLabel">
+      <property name="text">
+       <string>Osoite</string>
+      </property>
+     </widget>
+    </item>
+    <item row="2" column="1">
+     <widget class="CustomLineEdit" name="osoiteLine"/>
+    </item>
+    <item row="3" column="0">
+     <widget class="QLabel" name="puhLabel">
+      <property name="text">
+       <string>Puhelinnumero</string>
+      </property>
+     </widget>
+    </item>
+    <item row="3" column="1">
+     <widget class="CustomLineEdit" name="puhLine"/>
+    </item>
+    <item row="4" column="0">
+     <widget class="QLabel" name="pin1Label">
+      <property name="text">
+       <string>PIN-koodi</string>
+      </property>
+     </widget>
+    </item>
+    <item row="4" column="1">
+     <widget class="CustomLineEdit" name="pin1Line"/>
+    </item>
+    <item row="5" column="0">
+     <widget class="QLabel" name="pin2Label">
+      <property name="text">
+       <string>PIN-koodi uudestaan</string>
+      </property>
+     </widget>
+    </item>
+    <item row="5" column="1">
+     <widget class="CustomLineEdit" name="pin2Line"/>
+    </item>
+    <item row="6" column="0">
+     <widget class="QLabel" name="luottorajaLabel">
+      <property name="text">
+       <string>Luottoraja</string>
+      </property>
+     </widget>
+    </item>
+    <item row="6" column="1">
+     <widget class="CustomLineEdit" name="luottorajaLine"/>
+    </item>
+   </layout>
   </widget>
  </widget>
  <customwidgets>
   <customwidget>
    <class>CustomLineEdit</class>
    <extends>QLineEdit</extends>
-   <header location="local">customlineedit.h</header>
+   <header>customlineedit.h</header>
   </customwidget>
  </customwidgets>
  <resources/>

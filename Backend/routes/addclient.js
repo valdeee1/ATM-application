@@ -17,9 +17,11 @@ router.post('/addfullclient', function(request, response){
     console.log(newClient);
     addClient.addFullClient(newClient, function(err, result) {
         if (err) {
-            response.json(err);
+            console.log(err);
+            response.json(err.sqlState);    
         } else {
-            response.json(result);
+            response.send("success");
+            response.send("success");
         }
     });
 }
@@ -38,9 +40,11 @@ router.post('/addpankkiclient', function(request, response){
     console.log(newClient);
     addClient.addPankkiClient(newClient, function(err, result) {
         if (err) {
-            response.json(err);
+            console.log(err.sqlState);
+            response.json(err.sqlState);
         } else {
-            response.json(result.affectedRows);
+            console.log(result);
+            response.send("success");
         }
     });
 } 
@@ -60,9 +64,10 @@ router.post('/addluottoclient', function(request, response){
     console.log(newClient);
     addClient.addLuottoClient(newClient, function(err, result) {
         if (err) {
-            response.json(err);
+            console.log(err.sqlState);
+            response.json(err.sqlState);
         } else {
-            response.json(result.affectedRows);
+            response.send("success");
         }
     });
 }

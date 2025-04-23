@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS `pankki`.`asiakas` (
   `puhelinnumero` VARCHAR(45) NULL DEFAULT NULL,
   PRIMARY KEY (`idasiakas`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 4
+AUTO_INCREMENT = 0
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS `pankki`.`kortti` (
     FOREIGN KEY (`idasiakas`)
     REFERENCES `pankki`.`asiakas` (`idasiakas`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 3
+AUTO_INCREMENT = 0
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -72,7 +72,7 @@ CREATE TABLE IF NOT EXISTS `pankki`.`luottotili` (
     FOREIGN KEY (`idkortti`)
     REFERENCES `pankki`.`kortti` (`idkortti`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 3
+AUTO_INCREMENT = 0
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -94,7 +94,7 @@ CREATE TABLE IF NOT EXISTS `pankki`.`pankkitili` (
     FOREIGN KEY (`idkortti`)
     REFERENCES `pankki`.`kortti` (`idkortti`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 3
+AUTO_INCREMENT = 0
 DEFAULT CHARACTER SET = utf8mb3;
 
 
@@ -118,7 +118,7 @@ CREATE TABLE IF NOT EXISTS `pankki`.`tilitapahtumat` (
     FOREIGN KEY (`idpankkitili`)
     REFERENCES `pankki`.`pankkitili` (`idpankkitili`))
 ENGINE = InnoDB
-AUTO_INCREMENT = 66
+AUTO_INCREMENT = 0
 DEFAULT CHARACTER SET = utf8mb3;
 
 USE `pankki` ;
@@ -128,64 +128,54 @@ USE `pankki` ;
 -- -----------------------------------------------------
 
 DELIMITER $$
-USE `pankki`$$
-CREATE DEFINER=`root`@`localhost` PROCEDURE `addFullClient`(
-IN en VARCHAR(45),
-IN sn VARCHAR(45),
-IN os VARCHAR(45),
-IN puh VARCHAR(45),
-IN pin VARCHAR(255),
-IN snumber VARCHAR(45),
-IN ptilisaldo DECIMAL(10,2),
-IN ltilisaldo DECIMAL(10,2),
-IN Lluottoraja VARCHAR(45)
+
+CREATE PROCEDURE addFullClient(
+    IN p_en VARCHAR(45),
+    IN p_sn VARCHAR(45),
+    IN p_os VARCHAR(45),
+    IN p_puh VARCHAR(45),
+    IN p_pin VARCHAR(255),
+    IN p_snumber VARCHAR(45),
+    IN p_ptilisaldo DECIMAL(10,2),
+    IN p_ltilisaldo DECIMAL(10,2),
+    IN p_Lluottoraja DECIMAL(10,2)
 )
 BEGIN
-DECLARE asiakasID INT DEFAULT NULL;
-DECLARE korttiID INT DEFAULT NULL;
-DECLARE pankkitiliID INT DEFAULT NULL;
-DECLARE luottotiliID INT DEFAULT NULL;
+    DECLARE asiakasID INT DEFAULT NULL;
+    DECLARE korttiID INT DEFAULT NULL;
+    DECLARE pankkitiliID INT DEFAULT NULL;
+    DECLARE luottotiliID INT DEFAULT NULL;
 
-SELECT idasiakas INTO asiakasID FROM asiakas WHERE etunimi=en AND sukunimi=sn;
-IF asiakasID IS NULL THEN
-	INSERT INTO asiakas (etunimi,sukunimi, osoite, puhelinnumero) VALUES(en, sn, os, puh);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Asiakasta ei voitu lisata';
-        END;
-	END IF;
-	SET asiakasID = last_insert_id();
-END IF;
+    START TRANSACTION;
 
-SELECT idkortti into korttiID from kortti WHERE sarjanumero=snumber;
-IF korttiID IS NULL THEN
-    INSERT INTO kortti (pinkoodi, sarjanumero, idasiakas)VALUES (pin, snumber, asiakasID);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Korttia ei voitu lisata';
-        END;
-	END IF;
-	SET korttiID = last_insert_id();
-END IF;
+    -- Tarkista, onko kortti jo olemassa
+    SELECT idkortti INTO korttiID FROM kortti WHERE sarjanumero = p_snumber;
+    IF korttiID IS NOT NULL THEN
+        SIGNAL SQLSTATE '45500' SET MESSAGE_TEXT = 'Kortti on jo olemassa. Käyttäjän luominen keskeytetty.';
+    END IF;
 
-SELECT idpankkitili INTO pankkitiliID FROM pankkitili WHERE idkortti = korttiID;
-IF pankkitiliID IS NULL THEN
-	INSERT INTO pankkitili (saldo, idkortti, idasiakas) VALUES (ptilisaldo, korttiID, asiakasID);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pankkitiliä ei voitu lisätä';
-		END;
-	END IF;
-END IF;
-SELECT idluottotili INTO luottotiliID FROM luottotili WHERE idkortti = korttiID;
-IF luottotiliID IS NULL THEN
-	INSERT INTO luottotili (saldo, luottoraja, idkortti, idasiakas) VALUES (ltilisaldo, Lluottoraja, korttiID, asiakasID);
-	    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Luottotiliä ei voitu lisätä';
-		END;
-		END IF;
-END IF;
+    -- Lisää asiakas
+    SELECT idasiakas INTO asiakasID FROM asiakas WHERE etunimi = p_en AND sukunimi = p_sn;
+    IF asiakasID IS NULL THEN
+        INSERT INTO asiakas (etunimi, sukunimi, osoite, puhelinnumero)
+        VALUES (p_en, p_sn, p_os, p_puh);
+        SET asiakasID = LAST_INSERT_ID();
+    END IF;
+
+    -- Lisää kortti
+    INSERT INTO kortti (pinkoodi, sarjanumero, idasiakas)
+    VALUES (p_pin, p_snumber, asiakasID);
+    SET korttiID = LAST_INSERT_ID();
+
+    -- Lisää pankkitili
+    INSERT INTO pankkitili (saldo, idkortti, idasiakas)
+    VALUES (p_ptilisaldo, korttiID, asiakasID);
+
+    -- Lisää luottotili
+    INSERT INTO luottotili (saldo, luottoraja, idkortti, idasiakas)
+    VALUES (p_ltilisaldo, p_Lluottoraja, korttiID, asiakasID);
+
+    COMMIT;
 END$$
 
 DELIMITER ;
@@ -195,54 +185,54 @@ DELIMITER ;
 -- -----------------------------------------------------
 
 DELIMITER $$
-USE `pankki`$$
-CREATE DEFINER=`root`@`localhost` PROCEDURE `addLuottoClient` (
-IN en VARCHAR(45),
-IN sn VARCHAR(45),
-IN os VARCHAR(45),
-IN puh VARCHAR(45),
-IN pin VARCHAR(255),
-IN snumber VARCHAR(45),
-IN ltilisaldo DECIMAL(10,2),
-IN Lluottoraja DECIMAL(10,2)
+
+CREATE PROCEDURE addLuottoClient(
+    IN en VARCHAR(45),
+    IN sn VARCHAR(45),
+    IN os VARCHAR(45),
+    IN puh VARCHAR(45),
+    IN pin VARCHAR(255),
+    IN snumber VARCHAR(45),
+    IN ltilisaldo DECIMAL(10,2),
+    IN Lluottoraja DECIMAL(10,2)
 )
-
 BEGIN
-DECLARE asiakasID INT DEFAULT NULL;
-DECLARE korttiID INT DEFAULT NULL;
-DECLARE luottotiliID INT DEFAULT NULL;
+    DECLARE asiakasID INT DEFAULT NULL;
+    DECLARE korttiID INT DEFAULT NULL;
+    DECLARE luottotiliID INT DEFAULT NULL;
 
-SELECT idasiakas INTO asiakasID FROM asiakas WHERE etunimi=en AND sukunimi=sn;
-IF asiakasID IS NULL THEN
-	INSERT INTO asiakas (etunimi,sukunimi, osoite, puhelinnumero) VALUES(en, sn, os, puh);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Asiakasta ei voitu lisata';
-        END;
-	END IF;
-	SET asiakasID = last_insert_id();
-END IF;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Virhe tapahtui lisäyksen aikana';
+    END;
 
-SELECT idkortti into korttiID from kortti WHERE sarjanumero=snumber;
-IF korttiID IS NULL THEN
-    INSERT INTO kortti (pinkoodi, sarjanumero, idasiakas)VALUES (pin, snumber, asiakasID);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Korttia ei voitu lisata';
-        END;
-	END IF;
-	SET korttiID = last_insert_id();
-END IF;
+    START TRANSACTION;
 
-SELECT idluottotili INTO luottotiliID FROM luottotili WHERE idkortti = korttiID;
-IF luottotiliID IS NULL THEN
-	INSERT INTO luottotili (saldo, luottoraja, idkortti, idasiakas) VALUES (ltilisaldo, Lluottoraja, korttiID, asiakasID);
-	    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Luottotiliä ei voitu lisätä';
-		END;
-		END IF;
-END IF;
+    -- Tarkista, onko kortti jo olemassa
+    SELECT idkortti INTO korttiID FROM kortti WHERE sarjanumero = snumber;
+    IF korttiID IS NOT NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Kortti on jo olemassa. Käyttäjän luominen keskeytetty.';
+    END IF;
+
+    -- Lisää asiakas
+    SELECT idasiakas INTO asiakasID FROM asiakas WHERE etunimi = en AND sukunimi = sn;
+    IF asiakasID IS NULL THEN
+        INSERT INTO asiakas (etunimi, sukunimi, osoite, puhelinnumero)
+        VALUES (en, sn, os, puh);
+        SET asiakasID = LAST_INSERT_ID();
+    END IF;
+
+    -- Lisää kortti
+    INSERT INTO kortti (pinkoodi, sarjanumero, idasiakas)
+    VALUES (pin, snumber, asiakasID);
+    SET korttiID = LAST_INSERT_ID();
+
+    -- Lisää luottotili
+    INSERT INTO luottotili (saldo, luottoraja, idkortti, idasiakas)
+    VALUES (ltilisaldo, Lluottoraja, korttiID, asiakasID);
+
+    COMMIT;
 END$$
 
 DELIMITER ;
@@ -252,52 +242,53 @@ DELIMITER ;
 -- -----------------------------------------------------
 
 DELIMITER $$
-USE `pankki`$$
-CREATE DEFINER=`root`@`localhost` PROCEDURE `addPankkiClient`(
-IN en VARCHAR(45),
-IN sn VARCHAR(45),
-IN os VARCHAR(45),
-IN puh VARCHAR(45),
-IN pin VARCHAR(255),
-IN snumber VARCHAR(45),
-IN ptilisaldo DECIMAL(10,2)
+
+CREATE PROCEDURE addPankkiClient(
+    IN en VARCHAR(45),
+    IN sn VARCHAR(45),
+    IN os VARCHAR(45),
+    IN puh VARCHAR(45),
+    IN pin VARCHAR(255),
+    IN snumber VARCHAR(45),
+    IN ptilisaldo DECIMAL(10,2)
 )
 BEGIN
-DECLARE asiakasID INT DEFAULT NULL;
-DECLARE korttiID INT DEFAULT NULL;
-DECLARE pankkitiliID INT DEFAULT NULL;
+    DECLARE asiakasID INT DEFAULT NULL;
+    DECLARE korttiID INT DEFAULT NULL;
+    DECLARE pankkitiliID INT DEFAULT NULL;
 
-SELECT idasiakas INTO asiakasID FROM asiakas WHERE etunimi=en AND sukunimi=sn;
-IF asiakasID IS NULL THEN
-	INSERT INTO asiakas (etunimi,sukunimi, osoite, puhelinnumero) VALUES(en, sn, os, puh);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Asiakasta ei voitu lisata';
-        END;
-	END IF;
-	SET asiakasID = last_insert_id();
-END IF;
+    DECLARE EXIT HANDLER FOR SQLEXCEPTION
+    BEGIN
+        ROLLBACK;
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Virhe tapahtui lisäyksen aikana';
+    END;
 
-SELECT idkortti into korttiID from kortti WHERE sarjanumero=snumber;
-IF korttiID IS NULL THEN
-    INSERT INTO kortti (pinkoodi, sarjanumero, idasiakas)VALUES (pin, snumber, asiakasID);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Korttia ei voitu lisata';
-        END;
-	END IF;
-	SET korttiID = last_insert_id();
-END IF;
+    START TRANSACTION;
 
-SELECT idpankkitili INTO pankkitiliID FROM pankkitili WHERE idkortti = korttiID;
-IF pankkitiliID IS NULL THEN
-	INSERT INTO pankkitili (saldo, idkortti, idasiakas) VALUES (ptilisaldo, korttiID, asiakasID);
-    IF ROW_COUNT() = 0 THEN
-		BEGIN
-		SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Pankkitiliä ei voitu lisätä';
-		END;
-	END IF;
-END IF;
+    -- Tarkista, onko kortti jo olemassa
+    SELECT idkortti INTO korttiID FROM kortti WHERE sarjanumero = snumber;
+    IF korttiID IS NOT NULL THEN
+        SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Kortti on jo olemassa. Käyttäjän luominen keskeytetty.';
+    END IF;
+
+    -- Lisää asiakas
+    SELECT idasiakas INTO asiakasID FROM asiakas WHERE etunimi = en AND sukunimi = sn;
+    IF asiakasID IS NULL THEN
+        INSERT INTO asiakas (etunimi, sukunimi, osoite, puhelinnumero)
+        VALUES (en, sn, os, puh);
+        SET asiakasID = LAST_INSERT_ID();
+    END IF;
+
+    -- Lisää kortti
+    INSERT INTO kortti (pinkoodi, sarjanumero, idasiakas)
+    VALUES (pin, snumber, asiakasID);
+    SET korttiID = LAST_INSERT_ID();
+
+    -- Lisää pankkitili
+    INSERT INTO pankkitili (saldo, idkortti, idasiakas)
+    VALUES (ptilisaldo, korttiID, asiakasID);
+
+    COMMIT;
 END$$
 
 DELIMITER ;
