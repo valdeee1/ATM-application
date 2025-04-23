@@ -19,7 +19,7 @@ router.post('/addfullclient', function(request, response){
         if (err) {
             response.json(err);
         } else {
-            response.json(result.affectedRows);
+            response.json(result);
         }
     });
 }

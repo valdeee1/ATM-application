@@ -24,9 +24,9 @@ SOURCES += \
     withdraw.cpp
 
 HEADERS += \
-    CustomLineEdit.h \
     balance.h \
     createuser.h \
+    customlineedit.h \
     dashboard.h \
     keyboard.h \
     mainwindow.h \

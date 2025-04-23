@@ -1,6 +1,7 @@
 #ifndef CREATEUSER_H
 #define CREATEUSER_H
 
+#include "keyboard.h"
 #include <QDialog>
 #include "keyboard.h"
 #include "environment.h"

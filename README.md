@@ -28,6 +28,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Tilitapahtumien selaus
     - [x] Tilitapahtumien selaus PREMIUM
     - [ ] Uuden käyttäjän lisääminen suoraan sovelluksesta
+    - [x] Näyttönäppäimistö
  - [x] Tilakaavio
  - [x] Käyttötapauskaavio
 ## Tietokannan rakenne UML-malli
