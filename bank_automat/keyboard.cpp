@@ -36,26 +36,15 @@ void Keyboard::letterClicked()
     QPushButton * button = qobject_cast<QPushButton *>(sender());
     QString letterName = button->text();
     qDebug()<<letterName;
-    if(capsLock){
-        letterName = letterName.toUpper();
-    }
+    // if(capsLock){
+    //     letterName = letterName.toUpper();
+    // }
     QString showLetter = ui->lineEdit->text();
-        if(letterName == "ä")
-        {
-        showLetter = showLetter + "ä";
-        }
-        else if(letterName == "ö")
-        {
-        showLetter = showLetter + "ö";
-        }
-        else if(letterName == "å")
-        {
-        showLetter = showLetter + "å";
-        }
-        else if(letterName == "_"){
+        if(letterName == "_"){
         showLetter = showLetter + " ";
         }
-        else{
+        else
+        {
         showLetter = showLetter + letterName;
         }
         ui->lineEdit->setText(showLetter);

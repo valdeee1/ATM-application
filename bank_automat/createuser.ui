@@ -35,88 +35,196 @@
   <widget class="QWidget" name="formLayoutWidget">
    <property name="geometry">
     <rect>
-     <x>160</x>
-     <y>80</y>
-     <width>331</width>
-     <height>361</height>
+     <x>50</x>
+     <y>30</y>
+     <width>462</width>
+     <height>396</height>
     </rect>
    </property>
    <layout class="QFormLayout" name="formLayout">
-    <property name="labelAlignment">
-     <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+    <property name="sizeConstraint">
+     <enum>QLayout::SizeConstraint::SetDefaultConstraint</enum>
+    </property>
+    <property name="fieldGrowthPolicy">
+     <enum>QFormLayout::FieldGrowthPolicy::AllNonFixedFieldsGrow</enum>
+    </property>
+    <property name="rowWrapPolicy">
+     <enum>QFormLayout::RowWrapPolicy::DontWrapRows</enum>
     </property>
     <property name="formAlignment">
-     <set>Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop</set>
+     <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignVCenter</set>
+    </property>
+    <property name="horizontalSpacing">
+     <number>10</number>
+    </property>
+    <property name="verticalSpacing">
+     <number>35</number>
     </property>
     <item row="0" column="0">
      <widget class="QLabel" name="etunimiLabel">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Etunimi</string>
       </property>
      </widget>
     </item>
     <item row="0" column="1">
-     <widget class="CustomLineEdit" name="etunimiLine"/>
+     <widget class="CustomLineEdit" name="etunimiLine">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
     </item>
     <item row="1" column="0">
      <widget class="QLabel" name="sukunimiLabel">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Sukunimi</string>
       </property>
      </widget>
     </item>
     <item row="1" column="1">
-     <widget class="CustomLineEdit" name="sukunimiLine"/>
+     <widget class="CustomLineEdit" name="sukunimiLine">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
     </item>
     <item row="2" column="0">
-     <widget class="QLabel" name="osoiteLabel">
+     <widget class="QLabel" name="osoiteLine">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Osoite</string>
       </property>
      </widget>
     </item>
     <item row="2" column="1">
-     <widget class="CustomLineEdit" name="osoiteLine"/>
+     <widget class="CustomLineEdit" name="spostiLine">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
     </item>
     <item row="3" column="0">
      <widget class="QLabel" name="puhLabel">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Puhelinnumero</string>
       </property>
      </widget>
     </item>
     <item row="3" column="1">
-     <widget class="CustomLineEdit" name="puhLine"/>
+     <widget class="CustomLineEdit" name="puhLine">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
     </item>
     <item row="4" column="0">
      <widget class="QLabel" name="pin1Label">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>PIN-koodi</string>
       </property>
      </widget>
     </item>
     <item row="4" column="1">
-     <widget class="CustomLineEdit" name="pin1Line"/>
+     <widget class="CustomLineEdit" name="pin1Line">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
     </item>
     <item row="5" column="0">
      <widget class="QLabel" name="pin2Label">
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>PIN-koodi uudestaan</string>
       </property>
      </widget>
     </item>
     <item row="5" column="1">
-     <widget class="CustomLineEdit" name="pin2Line"/>
+     <widget class="CustomLineEdit" name="pin2Line">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+     </widget>
     </item>
     <item row="6" column="0">
      <widget class="QLabel" name="luottorajaLabel">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="font">
+       <font>
+        <pointsize>16</pointsize>
+       </font>
+      </property>
       <property name="text">
        <string>Luottoraja</string>
       </property>
      </widget>
     </item>
     <item row="6" column="1">
-     <widget class="CustomLineEdit" name="luottorajaLine"/>
+     <widget class="CustomLineEdit" name="luottorajaLine">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="minimumSize">
+       <size>
+        <width>0</width>
+        <height>0</height>
+       </size>
+      </property>
+     </widget>
     </item>
    </layout>
   </widget>
