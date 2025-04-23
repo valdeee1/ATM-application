@@ -40,6 +40,10 @@ void CreateUser::openKeyboard()
 
 void CreateUser::okButtonClickHandler()
 {
+    if(ui->pin1Line != ui->pin2Line){
+        QMessageBox::information(this,"Pin koodit eivät täsmää");
+        return;
+    }
     if(valinta == 0){
         bool filled =
         !ui->etunimiLine->text().isEmpty() &&
