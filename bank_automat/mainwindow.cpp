@@ -15,6 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     ptrRfid = new Rfid(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
+    connect(ptrRfid,&Rfid::deviceConnected,this,&MainWindow::readerConnectHandler);
     connect(ui->createUserButton,&QPushButton::clicked,this,&MainWindow::openCreateUser);
 }
 
@@ -38,6 +39,12 @@ void MainWindow::spawnWindow(QString sarjanumero)
         pNumpad->exec();
         pNumpad->deleteLater();
     }
+}
+
+
+void MainWindow::readerConnectHandler()
+{
+    ui->rfidStatus->setText("Lukija yhdistetty");
 }
 
 void MainWindow::openCreateUser()
@@ -174,6 +181,7 @@ void MainWindow::logoutHandler()
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     emit rfidHandleLogout();
     ui->status->setText("Lue kortti");
+    ui->rfidStatus->setText("Lukija ei yhdistetty");
     dashboard->deleteLater();
     this->show();
 }

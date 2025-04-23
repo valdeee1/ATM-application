@@ -17,6 +17,7 @@ void Rfid::initiateConnection(const QSerialPortInfo &portInfo)
     qDebug() << "Yhdistetään porttiin " << portInfo.portName() << "\n";
     connectedPort = portInfo.portName();
     emit search(false);
+    emit deviceConnected();
     pConn->setPort(portInfo);
     pConn->setBaudRate(QSerialPort::Baud9600);
     pConn->setDataBits(QSerialPort::Data8);
@@ -44,22 +45,10 @@ void Rfid::startRead()
 Rfid::~Rfid()
 {
     qDebug() << "Kirjasto tuhottu";
-    pConn->close();
-    pConn->deleteLater();
-    pRfidDetect->deleteLater();
 }
 
 void Rfid::handleLogout()
 {
-
-    const auto serialPortInfos = QSerialPortInfo::availablePorts();
-    for (const QSerialPortInfo &portInfo : serialPortInfos)
-    {
-        if(portInfo.portName() == connectedPort)
-        {
-            qDebug() << "Laite vielä yhdistettynä";
-        }
-    }
     emit search(true);
     pConn->close();
     pConn->deleteLater();

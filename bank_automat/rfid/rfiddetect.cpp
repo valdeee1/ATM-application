@@ -6,18 +6,31 @@ rfidDetect::rfidDetect()
     thread = new QThread(this);
     pInterval = new QTimer(this);
     pInterval->setInterval(10000);
-    connect(this, &rfidDetect::destroyed, thread, &QThread::quit);
+    // connect(this, &rfidDetect::destroyed, thread, &QThread::quit);
     connect(thread, &QThread::finished, thread, &QThread::deleteLater);
     connect(thread, &QThread::started, this, &rfidDetect::startThread);
     connect(pInterval, &QTimer::timeout, this, &rfidDetect::searchDevice);
     this->moveToThread(thread);
-    pInterval->moveToThread(thread);
+    // pInterval->moveToThread(thread);
     thread->start();
 }
 
 rfidDetect::~rfidDetect()
 {
     qDebug() << "threadikirjasto tuhottu";
+    if (pInterval) {
+        pInterval->stop();
+        pInterval->deleteLater();
+        pInterval = nullptr;
+    }
+
+    if (thread && thread->isRunning()) {
+           thread->quit();
+           thread->wait();
+       }
+
+    delete thread;
+    thread = nullptr;
 }
 
 void rfidDetect::searchDevice()

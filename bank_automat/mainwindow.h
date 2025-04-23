@@ -54,6 +54,7 @@ public slots:
     void openDashboard();
     void openLuottoDashboard();
     void spawnWindow(QString);
+    void readerConnectHandler();
     void openCreateUser();
 
 
