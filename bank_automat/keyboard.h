@@ -18,10 +18,11 @@ public:
 private:
     Ui::Keyboard *ui;
     bool capsLock;
+public slots:
+    void clearClicked();
 private slots:
     void letterClicked();
     void enterClicked();
-    void clearClicked();
     void capsClicked();
 signals:
     void sendWord(QString);

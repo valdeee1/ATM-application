@@ -5,9 +5,12 @@ TypeChoose::TypeChoose(QWidget *parent)
     : QDialog(parent)
     , ui(new Ui::TypeChoose)
 {
+    qDebug() << "Typechoose luotu";
     ui->setupUi(this);
+    ui->bothButton->setVisible(false);
     connect(ui->creditButton,&QPushButton::clicked,this,&TypeChoose::SelectionHandler);
     connect(ui->debitButton,&QPushButton::clicked,this,&TypeChoose::SelectionHandler);
+    connect(ui->bothButton,&QPushButton::clicked,this,&TypeChoose::SelectionHandler);
 }
 
 TypeChoose::~TypeChoose()
@@ -16,18 +19,33 @@ TypeChoose::~TypeChoose()
     qDebug()<<"TypeChoose tuhottu";
 }
 
+void TypeChoose::creatingUser(bool state)
+{
+    if(state){
+        ui->bothButton->setVisible(true);
+    }
+    else{
+        ui->bothButton->setVisible(false);
+    }
+}
+
 void TypeChoose::SelectionHandler()
 {
      QObject* senderObj = sender();
     if(senderObj == ui->creditButton)
     {
          emit creditSignal();
-         this->close();
+         this->accept();
     }
     else if(senderObj == ui->debitButton)
     {
         emit debitSignal();
-        this->close();
+        this->accept();
+    }
+    else if(senderObj == ui->bothButton)
+    {
+        emit bothSignal();
+        this->accept();
     }
     this->deleteLater();
 }

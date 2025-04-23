@@ -14,6 +14,7 @@ class TypeChoose : public QDialog
 public:
     explicit TypeChoose(QWidget *parent = nullptr);
     ~TypeChoose();
+    void creatingUser(bool);
 
 private:
     Ui::TypeChoose *ui;
@@ -22,6 +23,7 @@ private slots:
 signals:
     void debitSignal();
     void creditSignal();
+    void bothSignal();
 };
 
 #endif // TYPECHOOSE_H

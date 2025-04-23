@@ -6,11 +6,13 @@
 #include <QJsonObject>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include "createuser.h"
 #include "dashboard.h"
 #include "numpad.h"
 #include "rfid.h"
 #include "balance.h"
 #include "typechoose.h"
+#include "showcardprompt.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -31,11 +33,12 @@ private:
     QNetworkAccessManager *networkManager;
     Numpad * pNumpad;
     Rfid * ptrRfid;
+    CreateUser * pCreateUser;
+    ShowCardPrompt* Prompt;
     QString pin;
     QNetworkReply *reply;
     QByteArray response_data;
     Dashboard * dashboard;
-    TypeChoose *typeChoose;
     QString serialnum;
     QByteArray webToken;
 
@@ -52,6 +55,7 @@ public slots:
     void openLuottoDashboard();
     void spawnWindow(QString);
     void readerConnectHandler();
+    void openCreateUser();
 
 
 private slots:
