@@ -19,12 +19,7 @@ CreateUser::CreateUser(QWidget *parent)
 CreateUser::~CreateUser()
 {
     delete ui;
-    delete pkeyboard;
-}
-
-void CreateUser::openKeyboard()
-{
-    pkeyboard->exec();
+    delete pKeyboard;
 }
 
 void CreateUser::openKeyboard()
