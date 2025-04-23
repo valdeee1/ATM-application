@@ -31,8 +31,24 @@
     <property name="text">
      <string>Lue kortti</string>
     </property>
-    <property name="alignment">
-     <set>Qt::AlignmentFlag::AlignCenter</set>
+   </widget>
+   <widget class="QLabel" name="rfidStatus">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>500</y>
+      <width>481</width>
+      <height>61</height>
+     </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>12</pointsize>
+      <bold>true</bold>
+     </font>
+    </property>
+    <property name="text">
+     <string>lukija ei yhdistetty</string>
     </property>
    </widget>
   </widget>
@@ -42,7 +58,7 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>25</height>
+     <height>36</height>
     </rect>
    </property>
   </widget>
