@@ -4,30 +4,31 @@
 #include <QThread>
 #include <QDebug>
 #include <QtSerialPort/QSerialPortInfo>
+#include <QTimer>
 
-class rfidDetect : public QThread
+class rfidDetect : public QObject
 {
     Q_OBJECT
 public:
-    rfidDetect(QString paramString);
+    rfidDetect();
     ~rfidDetect();
 
 private:
-    QString threadName;
     quint16 device = 0x0016;
+    QTimer * pInterval;
+    QThread * thread;
     QString detectedPort;
     bool search = true;
-
-protected:
-    virtual void run() override;
-    void exec();
-
 
 signals:
     void signalFound(const QSerialPortInfo &portInfo);
 
 public slots:
-    void setSearch(bool);
+    void setSearch (bool);
+
+private slots:
+    void searchDevice();
+    void startThread();
 };
 
 #endif // RFIDDETECT_H

@@ -18,19 +18,21 @@ SOURCES += \
     mainwindow.cpp \
     numpad.cpp \
     environment.cpp \
+    showcardprompt.cpp \
     transactions.cpp \
     typechoose.cpp \
     withdraw.cpp
 
 HEADERS += \
-    CustomLineEdit.h \
     balance.h \
     createuser.h \
+    customlineedit.h \
     dashboard.h \
     keyboard.h \
     mainwindow.h \
     numpad.h \
     environment.h \
+    showcardprompt.h \
     transactions.h \
     typechoose.h \
     withdraw.h
@@ -42,6 +44,7 @@ FORMS += \
     keyboard.ui \
     mainwindow.ui \
     numpad.ui \
+    showcardprompt.ui \
     transactions.ui \
     typechoose.ui \
     withdraw.ui

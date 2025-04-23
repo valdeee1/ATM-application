@@ -15,6 +15,7 @@ MainWindow::MainWindow(QWidget *parent)
     ptrRfid = new Rfid(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
+    connect(ptrRfid,&Rfid::deviceConnected,this,&MainWindow::readerConnectHandler);
     connect(ui->createUserButton,&QPushButton::clicked,this,&MainWindow::openCreateUser);
 }
 
@@ -22,6 +23,7 @@ MainWindow::~MainWindow()
 {
     delete ui;
 }
+
 
 void MainWindow::spawnWindow(QString sarjanumero)
 {
@@ -39,10 +41,42 @@ void MainWindow::spawnWindow(QString sarjanumero)
     }
 }
 
+
+void MainWindow::readerConnectHandler()
+{
+    ui->rfidStatus->setText("Lukija yhdistetty");
+}
+
 void MainWindow::openCreateUser()
 {
+    disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     pCreateUser = new CreateUser(this);
-    pCreateUser->exec();
+    TypeChoose *typeChoose = new TypeChoose(this);
+    Prompt = new ShowCardPrompt(this);
+    typeChoose->creatingUser(true);
+    connect(ptrRfid,&Rfid::tagFound, this,[this](QString n){
+        pCreateUser->setSerialNum(n);
+        Prompt->accept();
+    });
+    Prompt->exec();
+    if(Prompt->result() == QDialog::Rejected){
+        return;
+    }
+    connect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
+    connect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
+    connect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
+    typeChoose->exec();
+    if(typeChoose->result() == QDialog::Rejected){
+        return;
+    }
+    pCreateUser->show();
+    disconnect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
+    disconnect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
+    disconnect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
+    disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    Prompt->deleteLater();
+    typeChoose->deleteLater();
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -110,7 +144,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                     if(luottotiliExist && pankkitiliExist)
                         {
                             qDebug()<<"Molemmat";
-                            typeChoose = new TypeChoose(this);
+                            TypeChoose *typeChoose = new TypeChoose(this);
                             connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
                             connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
                             typeChoose->exec();
@@ -137,9 +171,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
         reply->deleteLater();
         networkManager->deleteLater();
-        if(typeChoose){
-            typeChoose->deleteLater();
-        }
 }
 
 
@@ -148,7 +179,9 @@ void MainWindow::logoutHandler()
     qDebug()<<"Kirjaudutaan ulos";
     dashboard->close();
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    emit rfidHandleLogout();
     ui->status->setText("Lue kortti");
+    ui->rfidStatus->setText("Lukija ei yhdistetty");
     dashboard->deleteLater();
     this->show();
 }
@@ -186,6 +219,7 @@ void MainWindow::openLuottoDashboard()
     this->hide();
     dashboard->show();
 }
+
 
 
 

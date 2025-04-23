@@ -19,6 +19,7 @@ private:
     QSerialPort * pConn;
     rfidDetect * pRfidDetect;
     quint16 device = 0x0016;
+    QString connectedPort;
 
 public slots:
     void handleLogout();
@@ -27,6 +28,7 @@ public slots:
 signals:
     //void signalFound(QString);
     void tagFound(QString);
+    void deviceConnected();
     void search(bool);
 
 private slots:
