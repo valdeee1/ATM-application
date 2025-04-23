@@ -28,6 +28,7 @@ public slots:
 signals:
     //void signalFound(QString);
     void tagFound(QString);
+    void deviceConnected();
     void search(bool);
 
 private slots:
