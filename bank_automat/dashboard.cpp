@@ -225,7 +225,7 @@ void Dashboard::showResult(QNetworkReply *reply)
     if(response_data == "1"){
         qDebug()<<"Nosto onnistui";
         QMessageBox::information(this, "Nosto", "Nosto onnistui!");
-        updateTilitapahtuma("nosto", sum);
+        updateTilitapahtuma(sum);
         pTimer->start(30000);
     }
     //Epäonnistunut nosto
@@ -235,7 +235,7 @@ void Dashboard::showResult(QNetworkReply *reply)
     }
     reply->deleteLater();
 }
-void Dashboard::updateTilitapahtuma(QString event, double amount)
+void Dashboard::updateTilitapahtuma(double amount)
 {
     QJsonObject newData;
     if(luottoMode){

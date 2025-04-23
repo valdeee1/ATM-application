@@ -40,7 +40,7 @@ private:
     double sum;
     double luottoraja;
     int pankkitiliid, korttiid, luottotiliid;
-    void updateTilitapahtuma(QString, double);
+    void updateTilitapahtuma(double);
     void resetTimer();
 
 public slots:

@@ -2,6 +2,9 @@
 <ui version="4.0">
  <class>CreateUser</class>
  <widget class="QDialog" name="CreateUser">
+  <property name="enabled">
+   <bool>true</bool>
+  </property>
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -35,7 +38,7 @@
      <x>50</x>
      <y>30</y>
      <width>462</width>
-     <height>396</height>
+     <height>464</height>
     </rect>
    </property>
    <layout class="QFormLayout" name="formLayout">
@@ -102,7 +105,7 @@
      </widget>
     </item>
     <item row="2" column="0">
-     <widget class="QLabel" name="osoiteLine">
+     <widget class="QLabel" name="osoiteLabel">
       <property name="font">
        <font>
         <pointsize>16</pointsize>
@@ -114,7 +117,7 @@
      </widget>
     </item>
     <item row="2" column="1">
-     <widget class="CustomLineEdit" name="spostiLine">
+     <widget class="CustomLineEdit" name="osoiteLine">
       <property name="sizePolicy">
        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
         <horstretch>0</horstretch>

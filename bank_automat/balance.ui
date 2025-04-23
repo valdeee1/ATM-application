@@ -22,6 +22,9 @@
      <height>41</height>
     </rect>
    </property>
+   <property name="layoutDirection">
+    <enum>Qt::LayoutDirection::LeftToRight</enum>
+   </property>
    <property name="text">
     <string>TextLabel</string>
    </property>
