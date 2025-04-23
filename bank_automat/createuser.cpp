@@ -48,7 +48,7 @@ void CreateUser::okButtonClickHandler()
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
-            !ui->osoiteLine->text().isEmpty() &&
+            !ui->osoiteLabel->text().isEmpty() &&
             !ui->puhLine->text().isEmpty() &&
             !ui->pin1Line->text().isEmpty() &&
             !ui->pin2Line->text().isEmpty() &&
@@ -82,7 +82,7 @@ void CreateUser::okButtonClickHandler()
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
-            !ui->osoiteLine->text().isEmpty() &&
+            !ui->osoiteLabel->text().isEmpty() &&
             !ui->puhLine->text().isEmpty() &&
             !ui->pin1Line->text().isEmpty() &&
             !ui->pin2Line->text().isEmpty();
@@ -112,7 +112,7 @@ void CreateUser::okButtonClickHandler()
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
-            !ui->osoiteLine->text().isEmpty() &&
+            !ui->osoiteLabel->text().isEmpty() &&
             !ui->puhLine->text().isEmpty() &&
             !ui->pin1Line->text().isEmpty() &&
             !ui->pin2Line->text().isEmpty() &&
