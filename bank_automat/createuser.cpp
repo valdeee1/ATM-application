@@ -13,6 +13,7 @@ CreateUser::CreateUser(QWidget *parent)
     connect(ui->puhLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->pin1Line,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->pin2Line,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
+    connect(ui->luottorajaLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->okButton,&QDialogButtonBox::clicked,this,&CreateUser::okButtonClickHandler);
     ui->pin1Line->setEchoMode(QLineEdit::Password);
     ui->pin2Line->setEchoMode(QLineEdit::Password);
@@ -33,6 +34,9 @@ void CreateUser::setSerialNum(QString n)
 
 void CreateUser::openKeyboard()
 {
+    if(pKeyboard->isVisible()){
+        return;
+    }
     pKeyboard->clearClicked();
     CustomLineEdit * button = qobject_cast<CustomLineEdit *>(sender());
     connect(pKeyboard,&Keyboard::sendWord,button,&CustomLineEdit::setText);
@@ -48,7 +52,7 @@ void CreateUser::okButtonClickHandler()
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
-            !ui->osoiteLabel->text().isEmpty() &&
+            !ui->osoiteLine->text().isEmpty() &&
             !ui->puhLine->text().isEmpty() &&
             !ui->pin1Line->text().isEmpty() &&
             !ui->pin2Line->text().isEmpty() &&
@@ -82,7 +86,7 @@ void CreateUser::okButtonClickHandler()
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
-            !ui->osoiteLabel->text().isEmpty() &&
+            !ui->osoiteLine->text().isEmpty() &&
             !ui->puhLine->text().isEmpty() &&
             !ui->pin1Line->text().isEmpty() &&
             !ui->pin2Line->text().isEmpty();
@@ -112,7 +116,7 @@ void CreateUser::okButtonClickHandler()
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
-            !ui->osoiteLabel->text().isEmpty() &&
+            !ui->osoiteLine->text().isEmpty() &&
             !ui->puhLine->text().isEmpty() &&
             !ui->pin1Line->text().isEmpty() &&
             !ui->pin2Line->text().isEmpty() &&
@@ -151,7 +155,7 @@ void CreateUser::okButtonClickHandler()
 void CreateUser::handleResponse(QNetworkReply *reply)
 {
     if(reply->error() != QNetworkReply::NoError){
-        QMessageBox::critical(this,"Virhe","Käyttäjän luonti epäonnistui!");
+        QMessageBox::critical(this,"Virhe","Yhteysvirhe!");
     }
     else{
         QByteArray responseData = reply->readAll();

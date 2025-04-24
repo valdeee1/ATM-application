@@ -7,9 +7,9 @@
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
 #include <QTimer>
+#include <QMessageBox>
 #include "environment.h"
 #include "balance.h"
-#include <QMessageBox>
 #include "numpad.h"
 #include "withdraw.h"
 #include "transactions.h"

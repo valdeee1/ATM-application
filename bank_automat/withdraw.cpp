@@ -45,7 +45,7 @@ void withdraw::otherHandler()
 void withdraw::otherSumHandler(QString sum)
 {
 
-    if(sum.toInt() % 10 == 0){ // Tarkistetaan voiko summan nostaa
+    if(sum.toInt() % 10 == 0 && sum.toInt() != 0){ // Tarkistetaan voiko summan nostaa
         emit setSum(sum);
         pNumpad->close();
         pNumpad->deleteLater();
