@@ -183,6 +183,7 @@ void MainWindow::logoutHandler()
 
 void MainWindow::openDashboard()
 {
+    qDebug()<<"openDashBoard kutsuttu";
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     //napit näkyviin:
     dashboard->ui->withdrawButton->setVisible(true);
