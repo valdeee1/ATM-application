@@ -7,6 +7,7 @@ Dashboard::Dashboard(QWidget *parent)
 {
     qDebug() << "Dashboard luotu";
     ui->setupUi(this);
+    this->setWindowTitle("Pankkiautomaatti");
     networkManager = new QNetworkAccessManager(this);
     pTimer = new QTimer(this);
     siirrot = new transactions(this);
@@ -19,7 +20,6 @@ Dashboard::Dashboard(QWidget *parent)
     connect(ui->logoutButton,&QPushButton::clicked,this, &Dashboard::logoutClickHandler);
     connect(ui->luottoWithdrawButton,&QPushButton::clicked,this,&Dashboard::withdrawClickHandler);
     connect(ui->luottoSaldo,&QPushButton::clicked,this,&Dashboard::balanceClickHandler);
-    connect(ui->LuottorajaButton,&QPushButton::clicked,this,&Dashboard::luottorajaClickHandler);
     connect(ui->luottoTransactionsButton,&QPushButton::clicked,this,&Dashboard::transactionsClickHandler);
 }
 
@@ -94,21 +94,9 @@ void Dashboard::transactionsClickHandler()
     siirrot->show();
 }
 
-//uloskirjautumis napin handler
 void Dashboard::logoutClickHandler()
 {
     emit logout();
-}
-
-void Dashboard::luottorajaClickHandler()
-{
-    resetTimer();
-    QString getLuottoraja = environment::url() + "/luottotili/luottoraja/" + asiakasid;
-    QNetworkRequest request((QUrl(getLuottoraja)));
-    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
-    QNetworkReply *reply = networkManager->get(request);
-    reply->setProperty("slotName", "luottorajaClickHandler");
-    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
 
 void Dashboard::handleResponse(QNetworkReply *reply)
@@ -119,15 +107,21 @@ void Dashboard::handleResponse(QNetworkReply *reply)
     else{
         response_data = reply->readAll(); // Luetaan vastaus API:lta
         if(reply->property("slotName").toString() == "balanceClickHandler"){
+            Balance *dialog = new Balance(this);
             QJsonDocument data = QJsonDocument::fromJson(response_data);
             QJsonObject responseJson = data.object();
+            qDebug() << responseJson;
             QString saldo = responseJson["saldo"].toString();
-            qDebug()<<saldo;
-            Balance *dialog = new Balance(this);
+            if(responseJson.contains("luottoraja")){
+                qDebug() << "mestoila";
+                QString luottoraja = responseJson["luottoraja"].toString();
+                dialog->Luottoraja(true);
+                dialog->showLuottoraja(luottoraja);
+            }
             dialog->showBalance(saldo);
             dialog->exec();
             dialog->deleteLater();
-            pTimer->start(30000);
+            resetTimer();
             }
         else if(reply->property("slotName").toString() == "withdrawClickHandler"){
             // Puretaan data muuttujiin ja avataan dialogi nostamista varten
@@ -145,23 +139,10 @@ void Dashboard::handleResponse(QNetworkReply *reply)
                 saldo = responseJson["saldo"].toString();
                 korttiid = responseJson["idkortti"].toInt();
                 withdraw *pWithdraw = new withdraw(this);
-                connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer); // Dialogista tuleva signaali kytketään
+                connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawHandler); // Dialogista tuleva signaali kytketään
                 pWithdraw->exec();
-                pTimer->start(30000);
+                resetTimer();
                 pWithdraw->deleteLater();
-        }
-        else if(reply->property("slotName").toString() == "luottorajaClickHandler"){
-
-                QJsonDocument data = QJsonDocument::fromJson(response_data);
-                QJsonObject responseJson = data.object();
-                QString luottoraja = responseJson["luottoraja"].toString();
-                qDebug()<<luottoraja;
-                Balance *dialog = new Balance(this);
-                dialog->showLuottoraja(luottoraja);
-                dialog->exec();
-                dialog->deleteLater();
-                pTimer->start(30000);
-
         }
         else if(reply->property("slotName").toString() == "updateTilitapahtumat"){
             qDebug()<<"Tilitapahtumat päivitetty";
@@ -175,7 +156,7 @@ void Dashboard::handleResponse(QNetworkReply *reply)
     reply->deleteLater();
 }
 
-void Dashboard::withdrawTransfer(QString s)
+void Dashboard::withdrawHandler(QString s)
 {
     // Muutetaan saldo ja summanmuutos desimaaleiksi
     sum = s.toDouble();

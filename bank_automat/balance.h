@@ -16,9 +16,10 @@ public:
     ~Balance();
     void showBalance(QString);
     void showLuottoraja(QString);
-
+    void Luottoraja(bool);
 private:
     Ui::Balance *ui;
+
 private slots:
     void returnHandler();
 

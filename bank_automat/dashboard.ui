@@ -65,9 +65,14 @@
      <rect>
       <x>60</x>
       <y>310</y>
-      <width>341</width>
+      <width>461</width>
       <height>71</height>
      </rect>
+    </property>
+    <property name="font">
+     <font>
+      <pointsize>14</pointsize>
+     </font>
     </property>
     <property name="text">
      <string>TextLabel</string>
@@ -90,13 +95,6 @@
       <widget class="QPushButton" name="luottoSaldo">
        <property name="text">
         <string>Saldo</string>
-       </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QPushButton" name="LuottorajaButton">
-       <property name="text">
-        <string>Luottoraja</string>
        </property>
       </widget>
      </item>

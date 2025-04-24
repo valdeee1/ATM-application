@@ -6,6 +6,7 @@ transactions::transactions(QWidget *parent)
     , ui(new Ui::transactions)
 {
     ui->setupUi(this);
+    this->setWindowTitle("Tilitapahtumat");
     connect(ui->seuraavaButton,&QPushButton::clicked,this,&transactions::seuraavaClickHandler);
     connect(ui->edellinenButton,&QPushButton::clicked,this,&transactions::previousClickHandler);
     connect(ui->okButton,&QPushButton::clicked, this,&transactions::okClickHandler);
