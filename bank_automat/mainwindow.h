@@ -10,8 +10,8 @@
 #include "dashboard.h"
 #include "numpad.h"
 #include "rfid.h"
-#include "balance.h"
 #include "typechoose.h"
+#include "environment.h"
 #include "showcardprompt.h"
 
 QT_BEGIN_NAMESPACE

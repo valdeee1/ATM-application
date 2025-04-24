@@ -1,8 +1,6 @@
 #include "mainwindow.h"
-#include "typechoose.h"
 #include "ui_dashboard.h"
 #include "ui_mainwindow.h"
-#include "environment.h"
 #include "createuser.h"
 
 #include <QDebug>
@@ -168,7 +166,6 @@ void MainWindow::loginSlot(QNetworkReply *reply)
 
         reply->deleteLater();
         networkManager->deleteLater();
-        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 }
 
 

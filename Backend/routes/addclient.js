@@ -14,7 +14,6 @@ router.post('/addfullclient', function(request, response){
         ltilisaldo: request.body.ltilisaldo,
         luottoraja: request.body.luottoraja
     };
-    console.log(newClient);
     addClient.addFullClient(newClient, function(err, result) {
         if (err) {
             console.log(err);
@@ -37,7 +36,6 @@ router.post('/addpankkiclient', function(request, response){
         sarjanumero: request.body.sarjanumero,
         ptilisaldo: request.body.ptilisaldo
     };
-    console.log(newClient);
     addClient.addPankkiClient(newClient, function(err, result) {
         if (err) {
             console.log(err.sqlState);
@@ -61,7 +59,6 @@ router.post('/addluottoclient', function(request, response){
         ltilisaldo: request.body.ltilisaldo,
         luottoraja: request.body.luottoraja
     };
-    console.log(newClient);
     addClient.addLuottoClient(newClient, function(err, result) {
         if (err) {
             console.log(err.sqlState);
