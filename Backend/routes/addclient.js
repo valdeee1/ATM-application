@@ -20,7 +20,6 @@ router.post('/addfullclient', function(request, response){
             response.json(err.sqlState);    
         } else {
             response.send("success");
-            response.send("success");
         }
     });
 }
