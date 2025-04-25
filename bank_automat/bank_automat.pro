@@ -13,11 +13,11 @@ SOURCES += \
     balance.cpp \
     createuser.cpp \
     dashboard.cpp \
+    environment.cpp \
     keyboard.cpp \
     main.cpp \
     mainwindow.cpp \
     numpad.cpp \
-    environment.cpp \
     showcardprompt.cpp \
     transactions.cpp \
     typechoose.cpp \
@@ -28,10 +28,10 @@ HEADERS += \
     createuser.h \
     customlineedit.h \
     dashboard.h \
+    environment.h \
     keyboard.h \
     mainwindow.h \
     numpad.h \
-    environment.h \
     showcardprompt.h \
     transactions.h \
     typechoose.h \

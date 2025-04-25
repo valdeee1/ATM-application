@@ -30,7 +30,7 @@
      </font>
     </property>
     <property name="text">
-     <string>lukija ei yhdistetty</string>
+     <string>Lukija ei yhdistetty</string>
     </property>
    </widget>
    <widget class="QPushButton" name="createUserButton">

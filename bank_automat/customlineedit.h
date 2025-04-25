@@ -10,8 +10,8 @@ public:
     explicit CustomLineEdit(QWidget *parent = nullptr) : QLineEdit(parent) {}
 
 protected:
-    void focusInEvent(QFocusEvent *event) override {
-        QLineEdit::focusInEvent(event);
+    void mousePressEvent(QMouseEvent *event) override {
+        QLineEdit::mousePressEvent(event);
         emit clicked();
     }
 

@@ -6,6 +6,7 @@ Keyboard::Keyboard(QWidget *parent)
     , ui(new Ui::Keyboard)
 {
     ui->setupUi(this);
+    this->setWindowTitle("Näppäimistö");
     letterButtons = {
         ui->aButton, ui->bButton, ui->cButton, ui->dButton, ui->eButton, ui->fButton,
         ui->gButton, ui->hButton, ui->iButton, ui->jButton, ui->kButton, ui->lButton,
@@ -55,8 +56,8 @@ void Keyboard::enterClicked()
 {
     emit sendWord(ui->lineEdit->text());
     qDebug()<<"lähetetty:"<<ui->lineEdit->text();
-
-    this->accept();
+    ui->lineEdit->clear();
+    this->hide();
 }
 
 void Keyboard::clearClicked()
