@@ -23,8 +23,6 @@ private:
 
 private slots:
     void returnHandler();
-
-
 };
 
 #endif // BALANCE_H

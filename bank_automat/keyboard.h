@@ -15,13 +15,13 @@ public:
     explicit Keyboard(QWidget *parent = nullptr);
     ~Keyboard();
 
+public slots:
+    void clearClicked();
+
 private:
     Ui::Keyboard *ui;
     bool capsLock;
     QList<QPushButton*> letterButtons;
-
-public slots:
-    void clearClicked();
 
 private slots:
     void letterClicked();

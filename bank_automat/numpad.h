@@ -21,9 +21,6 @@ public:
     void setLabel(QString);
     void disableTimer();
 
-signals:
-    void setPIN(QString);
-
 private:
     QString pin;
     Ui::Numpad *ui;
@@ -35,6 +32,9 @@ private slots:
     void clrClickHandler();
     void okClickHandler();
     void handleTimeout();
+
+signals:
+    void setPIN(QString);
 };
 
 #endif // NUMPAD_H

@@ -92,7 +92,7 @@ void CreateUser::okButtonClickHandler()
         else if(valinta == 1)
         {
             // Jos luodaan vain pankkitili
-
+          
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&

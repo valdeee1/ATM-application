@@ -28,6 +28,9 @@ public:
     ~Dashboard();
     bool luottoMode;
 
+public slots:
+    void handleData(QString, QString, QString, QByteArray);
+
 private:
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
@@ -42,9 +45,6 @@ private:
     void updateTilitapahtuma(double);
     void resetTimer();
     void closeEvent(QCloseEvent* event) override;
-
-public slots:
-    void handleData(QString, QString, QString, QByteArray);
 
 private slots:
     void balanceClickHandler();

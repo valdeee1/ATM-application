@@ -22,6 +22,7 @@ private:
 
 private slots:
    void SelectionHandler();
+
 signals:
     void debitSignal();
     void creditSignal();

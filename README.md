@@ -40,7 +40,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 
 ## Käyttötapauskaavio
 
-<img src="UML/Käyttötapauskaavio.png" width="600">
+<img src="UML/Käyttötapauskaavio.jpeg" width="600">
 
 ## Tilakaavio
 
