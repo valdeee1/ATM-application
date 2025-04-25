@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/seteli.jpg</file>
+    </qresource>
+
+    <qresource prefix="/">
+        <file>resources/pankkiautomaatti.png</file>
+    </qresource>
+</RCC>

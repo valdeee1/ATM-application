@@ -1,25 +1,25 @@
 #include "transactions.h"
 #include "ui_transactions.h"
 
-transactions::transactions(QWidget *parent)
+Transactions::Transactions(QWidget *parent)
     : QDialog(parent)
-    , ui(new Ui::transactions)
+    , ui(new Ui::Transactions)
 {
     ui->setupUi(this);
     this->setWindowTitle("Tilitapahtumat");
-    connect(ui->seuraavaButton,&QPushButton::clicked,this,&transactions::seuraavaClickHandler);
-    connect(ui->edellinenButton,&QPushButton::clicked,this,&transactions::previousClickHandler);
-    connect(ui->okButton,&QPushButton::clicked, this,&transactions::okClickHandler);
+    connect(ui->seuraavaButton,&QPushButton::clicked,this,&Transactions::seuraavaClickHandler);
+    connect(ui->edellinenButton,&QPushButton::clicked,this,&Transactions::previousClickHandler);
+    connect(ui->okButton,&QPushButton::clicked, this,&Transactions::okClickHandler);
     networkManager = new QNetworkAccessManager(this);
 }
 
-transactions::~transactions()
+Transactions::~Transactions()
 {
     delete ui;
     qDebug()<<"Tilitapahtumat tuhottu";
 }
 
-void transactions::getLuottoTransactions()
+void Transactions::getLuottoTransactions()
 {
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
     QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasLuotto/"+ asiakasid + "/" + offset;
@@ -29,13 +29,13 @@ void transactions::getLuottoTransactions()
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
 
-void transactions::handleData(QString asiakas, QString token)
+void Transactions::handleData(QString asiakas, QString token)
 {
     asiakasid = asiakas;
     webToken = token.toUtf8();
 }
 
-void transactions::getPankkiTransactions()
+void Transactions::getPankkiTransactions()
 {
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
     QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasPankki/"+ asiakasid + "/" + offset;
@@ -45,7 +45,7 @@ void transactions::getPankkiTransactions()
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
 
-void transactions::handleResponse(QNetworkReply *reply)
+void Transactions::handleResponse(QNetworkReply *reply)
 {
     if(reply->error() != QNetworkReply::NoError){
         QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
@@ -100,7 +100,7 @@ void transactions::handleResponse(QNetworkReply *reply)
     reply->deleteLater();
 }
 
-void transactions::seuraavaClickHandler()
+void Transactions::seuraavaClickHandler()
 {
     ui->tableWidget->clearContents();
     qint16 offsetInt = offset.toInt();
@@ -114,7 +114,7 @@ void transactions::seuraavaClickHandler()
     }
 }
 
-void transactions::previousClickHandler()
+void Transactions::previousClickHandler()
 {
     ui->tableWidget->clearContents();
     qint16 offsetInt = offset.toInt();
@@ -128,7 +128,7 @@ void transactions::previousClickHandler()
     }
 }
 
-void transactions::okClickHandler()
+void Transactions::okClickHandler()
 {
     offset = "0";
     this->close();

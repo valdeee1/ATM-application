@@ -17,12 +17,12 @@ withdraw::withdraw(QWidget *parent)
     connect(ui->eightyButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->hundredButton, &QPushButton::clicked,this,&withdraw::sumHandler);
     connect(ui->otherButton, &QPushButton::clicked, this, &withdraw::otherHandler);
+    connect(ui->takaisinButton, &QPushButton::clicked, this, [this] () {this->reject();});
 }
 
 withdraw::~withdraw()
 {
     delete ui;
-    qDebug()<<"withdraw tuhottu";
 }
 
 void withdraw::sumHandler()
@@ -31,7 +31,15 @@ void withdraw::sumHandler()
     if (!button) return;
 
     QString value = button->text();
-    emit setSum(value);
+  
+    auto confirmation = QMessageBox::question(this,"Rahan nosto","Haluatko varmasti nostaa " + value + " euroa rahaa?",
+                QMessageBox::Yes | QMessageBox::No);
+    if(confirmation == QMessageBox::Yes){
+        emit setSum(value);
+    }
+    else {
+        return;
+    }
     this->reject();
 }
 
@@ -46,7 +54,14 @@ void withdraw::otherSumHandler(QString sum)
 {
 
     if(sum.toInt() % 10 == 0 && sum.toInt() != 0){ // Tarkistetaan voiko summan nostaa
-        emit setSum(sum);
+        auto confirmation = QMessageBox::question(this,"Rahan nosto","Haluatko varmasti nostaa " + sum + " euroa rahaa?",
+                                                  QMessageBox::Yes | QMessageBox::No);
+        if(confirmation == QMessageBox::Yes){
+            emit setSum(sum);
+        }
+        else {
+            return;
+        }
         pNumpad->close();
         pNumpad->deleteLater();
         this->reject();
