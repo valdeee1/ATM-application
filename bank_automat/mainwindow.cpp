@@ -15,6 +15,8 @@ MainWindow::MainWindow(QWidget *parent)
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
     connect(ptrRfid,&Rfid::deviceConnected,this,&MainWindow::readerConnectHandler);
     connect(ui->createUserButton,&QPushButton::clicked,this,&MainWindow::openCreateUser);
+    ui->handLabel->setAttribute(Qt::WA_TranslucentBackground);
+
 }
 
 MainWindow::~MainWindow()
@@ -86,6 +88,7 @@ void MainWindow::openCreateUser()
 
     if(pCreateUser->result() == QDialog::Rejected)
     {
+        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
         Prompt->deleteLater();
         pCreateUser->deleteLater();
         return;
@@ -128,7 +131,7 @@ void MainWindow::loginSlot(QNetworkReply *reply)
     }
         else
         {
-        response_data = reply->readAll();
+        QByteArray response_data = reply->readAll();
             if (response_data == "false")
             {
                 QMessageBox::information(this,"Väärä PIN","Väärä PIN-koodi yritä uudelleen.");
