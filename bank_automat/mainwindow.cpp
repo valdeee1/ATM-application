@@ -48,29 +48,32 @@ void MainWindow::openCreateUser()
     TypeChoose *typeChoose = new TypeChoose(this);
     Prompt = new ShowCardPrompt(this);
     typeChoose->creatingUser(true);
-    connect(ptrRfid,&Rfid::tagFound, this,[this](QString n){
+    connect(ptrRfid,&Rfid::tagFound, this,[this](QString n)
+        {
         pCreateUser->setSerialNum(n);
         Prompt->accept();
-    });
-    Prompt->exec();
-    if(Prompt->result() == QDialog::Rejected){
+        });
+        Prompt->exec();
+        if(Prompt->result() == QDialog::Rejected)
+        {
+            return;
+        }
+            connect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
+            connect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
+            connect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
+            typeChoose->exec();
+        if(typeChoose->result() == QDialog::Rejected)
+        {
         return;
-    }
-    connect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
-    connect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
-    connect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
-    typeChoose->exec();
-    if(typeChoose->result() == QDialog::Rejected){
-        return;
-    }
-    pCreateUser->show();
-    disconnect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
-    disconnect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
-    disconnect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
-    disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
-    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    Prompt->deleteLater();
-    typeChoose->deleteLater();
+        }
+            pCreateUser->show();
+            disconnect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
+            disconnect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
+            disconnect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
+            disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
+            connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+            Prompt->deleteLater();
+            typeChoose->deleteLater();
 }
 
 void MainWindow::handlePIN(QString passedPIN)
@@ -93,36 +96,42 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-        if (reply->error() != QNetworkReply::NoError) {
-            qDebug() << "Virhe verkkoyhteydessä";
-            QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
-            connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-            return;
-        } else {
-            response_data = reply->readAll();
-            if (response_data == "false") {
+    if (reply->error() != QNetworkReply::NoError)
+    {
+        qDebug() << "Virhe verkkoyhteydessä";
+        QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
+        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+        return;
+    }
+        else
+        {
+        response_data = reply->readAll();
+            if (response_data == "false")
+            {
                 qDebug() << "Salasana ja sarjanumero eivät täsmää";
                 ui->status->setText("Väärä pin");
                 connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
                 return;
-            } else {
+            }
+            else
+            {
+            // Jos ei virheitä puretaan data muuttujiin
 
-                // Jos ei virheitä puretaan data muuttujiin
+            QJsonDocument data = QJsonDocument::fromJson(response_data);
+            QJsonObject responseJson = data.object();
+            QString token = responseJson["token"].toString();
+            QString etunimi = responseJson["etunimi"].toString();
+            QString sukunimi = responseJson["sukunimi"].toString();
+            QString idasiakas = QString::number(responseJson["idasiakas"].toInt());
+            qDebug()<<etunimi<<sukunimi<<idasiakas;
 
-                QJsonDocument data = QJsonDocument::fromJson(response_data);
-                QJsonObject responseJson = data.object();
-                QString token = responseJson["token"].toString();
-                QString etunimi = responseJson["etunimi"].toString();
-                QString sukunimi = responseJson["sukunimi"].toString();
-                QString idasiakas = QString::number(responseJson["idasiakas"].toInt());
-                qDebug()<<etunimi<<sukunimi<<idasiakas;
-
-                if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty()) {
-                    qDebug() << "Tietoa puuttuu";
-                    QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
-
+                if (token.isEmpty() || etunimi.isEmpty() || sukunimi.isEmpty() || idasiakas.isEmpty())
+                {
+                qDebug() << "Tietoa puuttuu";
+                QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
                 }
-                else {
+                else
+                {
                     // Jos kaikki on niinkuin pitää
                     QJsonObject tilitiedot = responseJson["tilitiedot"].toObject();
                     bool pankkitiliExist = tilitiedot["pankkitili_olemassa"].toInt() == 1;
@@ -136,30 +145,30 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                     webToken = token.toUtf8();
                     emit sendData(etunimi, sukunimi, idasiakas, webToken);
 
+                    //tarkistetaan mitä pankkitilejä on olemassa
                     if(luottotiliExist && pankkitiliExist)
-                        {
-                            qDebug()<<"Molemmat";
-                            TypeChoose *typeChoose = new TypeChoose(this);
-                            connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
-                            connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
-                            typeChoose->exec();
-                            typeChoose->deleteLater();
-                        }
+                    {
+                    qDebug()<<"Molemmat";
+                    TypeChoose *typeChoose = new TypeChoose(this);
+                    connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
+                    connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
+                    typeChoose->exec();
+                    typeChoose->deleteLater();
+                    }
                         else if(pankkitiliExist)
-                            {
+                        {
                             qDebug()<<"Pankkitili";
                             openDashboard();
-                            }
-                            else if(luottotiliExist)
-                            {
-                            qDebug()<<"Luottotili";
-                            openLuottoDashboard();
-                            }
-                            else
-                            {
-                                qDebug()<<"tilejä ei löytynyt";
-                            }
-
+                        }
+                        else if(luottotiliExist)
+                        {
+                        qDebug()<<"Luottotili";
+                        openLuottoDashboard();
+                        }
+                        else
+                        {
+                        qDebug()<<"tilejä ei löytynyt";
+                        }
                 }
             }
         }
