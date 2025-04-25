@@ -28,13 +28,10 @@ void MainWindow::spawnWindow(QString sarjanumero)
     serialnum = sarjanumero;
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     pNumpad = new Numpad(this);
-    connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
-    connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
-    connect(pNumpad,&Numpad::rejected,this,[this](){
-            connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    });
-    pNumpad->exec();
-    pNumpad->deleteLater();
+        connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
+        connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
+        pNumpad->exec();
+        pNumpad->deleteLater();
 }
 
 
@@ -46,55 +43,38 @@ void MainWindow::readerConnectHandler()
 void MainWindow::openCreateUser()
 {
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-
     pCreateUser = new CreateUser(this);
-
     TypeChoose *typeChoose = new TypeChoose(this);
-
     Prompt = new ShowCardPrompt(this);
-
     typeChoose->creatingUser(true);
     connect(ptrRfid,&Rfid::tagFound, this,[this](QString n)
+        {
+        pCreateUser->setSerialNum(n);
+        Prompt->accept();
+        });
+        Prompt->exec();
+        if(Prompt->result() == QDialog::Rejected)
+        {
+            return;
+        }
+            connect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
+            connect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
+            connect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
+            typeChoose->exec();
+
+            if(typeChoose->result() == QDialog::Rejected)
             {
-                pCreateUser->setSerialNum(n);
-                Prompt->accept();
-            });
-
-    Prompt->exec();
-    disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
-    if(Prompt->result() == QDialog::Rejected)
-    {
-        disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
-        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-        typeChoose->deleteLater();
-        Prompt->deleteLater();
-        pCreateUser->deleteLater();
-        return;
-    }
-
-    connect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
-    connect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
-    connect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
-
-    typeChoose->exec();
-
-    disconnect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
-    disconnect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
-    disconnect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
-
-    pCreateUser->exec();
-
-    if(pCreateUser->result() == QDialog::Rejected)
-    {
-        Prompt->deleteLater();
-        pCreateUser->deleteLater();
-        return;
-    }
-    disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
-    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-    Prompt->deleteLater();
+            return;
+            }
+                pCreateUser->show();
+                disconnect(typeChoose,&TypeChoose::debitSignal,pCreateUser,&CreateUser::selectDebit);
+                disconnect(typeChoose,&TypeChoose::creditSignal,pCreateUser,&CreateUser::selectCredit);
+                disconnect(typeChoose,&TypeChoose::bothSignal,pCreateUser,&CreateUser::selectBoth);
+                disconnect(ptrRfid,&Rfid::tagFound, this, nullptr);
+                connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+                Prompt->deleteLater();
+                typeChoose->deleteLater();
 }
-
 
 void MainWindow::handlePIN(QString passedPIN)
 {
@@ -103,8 +83,6 @@ void MainWindow::handlePIN(QString passedPIN)
 
 void MainWindow::onCloseNumpad()
 {
-    // Lähetetään kirjautumistiedot
-
     QJsonObject login;
     login.insert("sarjanumero", serialnum);
     login.insert("pinkoodi", pin);
@@ -118,8 +96,6 @@ void MainWindow::onCloseNumpad()
 
 void MainWindow::loginSlot(QNetworkReply *reply)
 {
-    // Tarkistetaan kirjautumisen vastaus ja otetaan tiedot talteen
-
     if (reply->error() != QNetworkReply::NoError)
     {
         QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
@@ -131,13 +107,13 @@ void MainWindow::loginSlot(QNetworkReply *reply)
         response_data = reply->readAll();
             if (response_data == "false")
             {
-                QMessageBox::information(this,"Väärä PIN","Väärä PIN-koodi yritä uudelleen.");
+                ui->status->setText("Väärä pin");
                 connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
                 return;
             }
             else
             {
-                // Jos ei virheitä puretaan data muuttujiin
+            // Jos ei virheitä puretaan data muuttujiin
 
                 QJsonDocument data = QJsonDocument::fromJson(response_data);
                 QJsonObject responseJson = data.object();
@@ -150,78 +126,61 @@ void MainWindow::loginSlot(QNetworkReply *reply)
                 {
                 QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
                 }
-                else
-                {
-                    // Tiedot korttiin kytketyistä tileistä
-
-                    QJsonObject tilitiedot = responseJson["tilitiedot"].toObject();
-                    bool pankkitiliExist = tilitiedot["pankkitili_olemassa"].toInt() == 1;
-                    bool luottotiliExist = tilitiedot["luottotili_olemassa"].toInt() == 1;
-
-                    // Lähetetään tiedot dashboardiin
-
-                    dashboard = new Dashboard(this);
-                    connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
-                    connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
-                    webToken = token.toUtf8();
-                    emit sendData(etunimi, sukunimi, idasiakas, webToken);
-
-                    //Tarkistetaan mitä pankkitilejä on olemassa
-
-                    if(luottotiliExist && pankkitiliExist)
+                    else
                     {
+                        // Jos kaikki on niinkuin pitää
+                        QJsonObject tilitiedot = responseJson["tilitiedot"].toObject();
+                        bool pankkitiliExist = tilitiedot["pankkitili_olemassa"].toInt() == 1;
+                        bool luottotiliExist = tilitiedot["luottotili_olemassa"].toInt() == 1;
+                        // lähetetään tiedot dashboardiin
+                        dashboard = new Dashboard(this);
+                        connect(dashboard, &Dashboard::logout, this, &MainWindow::logoutHandler);
+                        connect(this,&MainWindow::sendData,dashboard,&Dashboard::handleData);
+                        webToken = token.toUtf8();
+                        emit sendData(etunimi, sukunimi, idasiakas, webToken);
+
+                        //tarkistetaan mitä pankkitilejä on olemassa
+                        if(luottotiliExist && pankkitiliExist)
+                        {
                         TypeChoose *typeChoose = new TypeChoose(this);
                         connect(typeChoose, &TypeChoose::debitSignal,this, &MainWindow::openDashboard);
                         connect(typeChoose, &TypeChoose::creditSignal,this, &MainWindow::openLuottoDashboard);
                         typeChoose->exec();
                         typeChoose->deleteLater();
+                        }
+                            else if(pankkitiliExist)
+                            {
+                                openDashboard();
+                            }
+                            else if(luottotiliExist)
+                            {
+                                openLuottoDashboard();
+                            }
+                            else
+                            {
+                                QMessageBox::information(this, "Virhe", "Tilejä ei löytynyt");
+                            }
                     }
-                    else if(pankkitiliExist)
-                    {
-                        openDashboard();
-                    }
-                    else if(luottotiliExist)
-                    {
-                        openLuottoDashboard();
-                    }
-                    else
-                    {
-                        QMessageBox::information(this, "Virhe", "Tilejä ei löytynyt");
-                    }
-                }
             }
         }
-    reply->deleteLater();
-    networkManager->deleteLater();
+        reply->deleteLater();
+        networkManager->deleteLater();
 }
 
 
 void MainWindow::logoutHandler()
 {
-    // Suljetaan dashboard ja palataan aloitusnäyttöön
-
-    auto confirmation = QMessageBox::question(this,"Kirjaudu ulos","Haluatko varmasti kirjautua ulos?",
-                          QMessageBox::Yes | QMessageBox::No);
-
-    if(confirmation == QMessageBox::No){
-        return;
-    }
-    else
-    {
-        disconnect(dashboard,nullptr,this,nullptr);
-        dashboard->close();
-        connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
-        emit rfidHandleLogout();
-        ui->rfidStatus->setText("Lukija ei yhdistetty");
-        this->show();
-        dashboard->deleteLater();
-    }
+    dashboard->close();
+    connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
+    emit rfidHandleLogout();
+    ui->status->setText("Lue kortti");
+    ui->rfidStatus->setText("Lukija ei yhdistetty");
+    dashboard->deleteLater();
+    this->show();
 }
 
 void MainWindow::openDashboard()
 {
-    // Dashboard debit ominaisuuksille
-
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     //napit näkyviin:
     dashboard->ui->withdrawButton->setVisible(true);
@@ -238,8 +197,6 @@ void MainWindow::openDashboard()
 
 void MainWindow::openLuottoDashboard()
 {
-    // Dashboard credit ominaisuuksille
-
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     //napit näkyviin
     dashboard->ui->luottoWithdrawButton->setVisible(true);

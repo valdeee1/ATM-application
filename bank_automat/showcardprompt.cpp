@@ -7,8 +7,6 @@ ShowCardPrompt::ShowCardPrompt(QWidget *parent)
 {
     ui->setupUi(this);
     this->setWindowTitle("Syötä kortti");
-    qDebug() << "Prompt luotu";
-
 }
 
 ShowCardPrompt::~ShowCardPrompt()

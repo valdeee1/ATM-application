@@ -31,7 +31,6 @@ void withdraw::sumHandler()
     if (!button) return;
 
     QString value = button->text();
-  
     auto confirmation = QMessageBox::question(this,"Rahan nosto","Haluatko varmasti nostaa " + value + " euroa rahaa?",
                 QMessageBox::Yes | QMessageBox::No);
     if(confirmation == QMessageBox::Yes){

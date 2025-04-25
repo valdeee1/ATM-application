@@ -6,11 +6,13 @@ Rfid::Rfid(QObject * parent) : QObject(parent)
     pRfidDetect = new rfidDetect();
     connect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
     connect(this,&Rfid::search,pRfidDetect,&rfidDetect::setSearch);
+    //pRfidDetect->start();
 }
 
 void Rfid::initiateConnection(const QSerialPortInfo &portInfo)
 {
     pConn = new QSerialPort(this);
+    // connect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
     disconnect(pRfidDetect,&rfidDetect::signalFound,this,&Rfid::initiateConnection);
     qDebug() << "Yhdistetään porttiin " << portInfo.portName() << "\n";
     connectedPort = portInfo.portName();
@@ -26,6 +28,7 @@ void Rfid::initiateConnection(const QSerialPortInfo &portInfo)
         qDebug() << "Failed to open port:" << portInfo.portName();
         qDebug() << "Error:" << pConn->errorString();
     }
+    //pConn->open(QIODevice::ReadOnly);
     connect(pConn,&QSerialPort::readyRead,this,&Rfid::startRead);
 }
 
