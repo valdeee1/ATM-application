@@ -32,11 +32,6 @@ public:
 public slots:
     void handleData(QString, QString);
 
-private slots:
-    void handleResponse(QNetworkReply *);
-    void seuraavaClickHandler();
-    void previousClickHandler();
-
 private:
     Ui::Transactions *ui;
     QString asiakasid;
@@ -46,6 +41,11 @@ private:
     QJsonObject data;
     QString offset = "0";
     void okClickHandler();
+
+private slots:
+    void handleResponse(QNetworkReply *);
+    void seuraavaClickHandler();
+    void previousClickHandler();
 };
 
 #endif // transactions_H

@@ -35,7 +35,8 @@ void CreateUser::setSerialNum(QString n)
 
 void CreateUser::openKeyboard()
 {
-    if(pKeyboard->isActiveWindow()){
+    if(pKeyboard->isActiveWindow())
+    {
         return;
     }
     pKeyboard->clearClicked();
@@ -49,7 +50,8 @@ void CreateUser::okButtonClickHandler()
 {
     if(ui->pin1Line->text() == ui->pin2Line->text())
     {
-        if(valinta == 0){
+        if(valinta == 0)
+        {
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
@@ -83,9 +85,9 @@ void CreateUser::okButtonClickHandler()
                     QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
                     connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
                     }
-
         }
-        else if(valinta == 1){
+        else if(valinta == 1)
+        {
             bool filled =
             !ui->etunimiLine->text().isEmpty() &&
             !ui->sukunimiLine->text().isEmpty() &&
@@ -95,11 +97,12 @@ void CreateUser::okButtonClickHandler()
             !ui->pin2Line->text().isEmpty();
 
                 if(!filled)
+                {
+                QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
+                return;
+                }
+                    else
                     {
-                    QMessageBox::information(this,"Tietoa puuttuu!","Täytä kaikki kentät!");
-                    return;
-                    }
-                    else{
                         networkManager = new QNetworkAccessManager(this);
                         QJsonObject obj;
                         obj.insert("etunimi",ui->etunimiLine->text());
@@ -115,7 +118,7 @@ void CreateUser::okButtonClickHandler()
                         QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
                         connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
                     }
-            }
+        }
         else
         {
             bool filled =
@@ -160,7 +163,8 @@ void CreateUser::okButtonClickHandler()
 
 void CreateUser::handleResponse(QNetworkReply *reply)
 {
-    if(reply->error() != QNetworkReply::NoError){
+    if(reply->error() != QNetworkReply::NoError)
+    {
         QMessageBox::critical(this,"Virhe","Yhteysvirhe!");
     }
         else

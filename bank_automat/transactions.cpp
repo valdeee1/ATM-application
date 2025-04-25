@@ -24,7 +24,6 @@ void Transactions::getLuottoTransactions()
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
     QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasLuotto/"+ asiakasid + "/" + offset;
     QNetworkRequest request((QUrl(endpoint)));
-    qDebug() << endpoint;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
     QNetworkReply *reply = networkManager->get(request);
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
@@ -41,7 +40,6 @@ void Transactions::getPankkiTransactions()
     ui->tableWidget->raise(); //Siirretään taulukko dialogin päällimmäiseksi
     QString endpoint = environment::url() + "/tilitapahtumat/getByAsiakasPankki/"+ asiakasid + "/" + offset;
     QNetworkRequest request((QUrl(endpoint)));
-    qDebug() << endpoint;
     request.setRawHeader(QByteArray("Authorization"), "Bearer "+ webToken);
     QNetworkReply *reply = networkManager->get(request);
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
@@ -51,7 +49,6 @@ void Transactions::handleResponse(QNetworkReply *reply)
 {
     if(reply->error() != QNetworkReply::NoError){
         QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
-        qDebug()<<reply->readAll();
     }
     else{
         response_data = reply->readAll();

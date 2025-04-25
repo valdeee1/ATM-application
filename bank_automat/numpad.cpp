@@ -52,7 +52,6 @@ void Numpad::numberClickHandler()
 {
     QPushButton * button = qobject_cast<QPushButton *>(sender());
         QString numberName = button->objectName();
-        qDebug()<<numberName.at(1);
 
         QString showNumber = ui->lineEdit->text();
         showNumber = showNumber + numberName.at(1);

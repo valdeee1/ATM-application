@@ -28,6 +28,9 @@ public:
     ~Dashboard();
     bool luottoMode;
 
+public slots:
+    void handleData(QString, QString, QString, QByteArray);
+
 private:
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
@@ -42,9 +45,6 @@ private:
     int pankkitiliid, korttiid, luottotiliid;
     void updateTilitapahtuma(double);
     void resetTimer();
-
-public slots:
-    void handleData(QString, QString, QString, QByteArray);
 
 private slots:
     void balanceClickHandler();
