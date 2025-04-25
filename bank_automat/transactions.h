@@ -15,16 +15,16 @@
 #include <QDateTime>
 
 namespace Ui {
-class transactions;
+class Transactions;
 }
 
-class transactions : public QDialog
+class Transactions : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit transactions(QWidget *parent = nullptr);
-    ~transactions();
+    explicit Transactions(QWidget *parent = nullptr);
+    ~Transactions();
     void getPankkiTransactions();
     void getLuottoTransactions();
     bool luottoMode;
@@ -33,7 +33,7 @@ public slots:
     void handleData(QString, QString);
 
 private:
-    Ui::transactions *ui;
+    Ui::Transactions *ui;
     QString asiakasid;
     QByteArray webToken;
     QNetworkAccessManager *networkManager;
@@ -48,4 +48,4 @@ private slots:
     void previousClickHandler();
 };
 
-#endif // TRANSACTIONS_H
+#endif // transactions_H

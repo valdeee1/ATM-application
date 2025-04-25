@@ -34,7 +34,7 @@ public slots:
 private:
     Numpad *pNumpad;
     QNetworkAccessManager *networkManager;
-    transactions *siirrot;
+    Transactions *siirrot;
     QTimer *pTimer;
     QByteArray response_data;
     QByteArray webToken;
