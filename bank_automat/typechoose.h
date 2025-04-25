@@ -18,6 +18,8 @@ public:
 
 private:
     Ui::TypeChoose *ui;
+    void closeEvent(QCloseEvent* event) override;
+
 private slots:
    void SelectionHandler();
 signals:

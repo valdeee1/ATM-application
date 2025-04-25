@@ -34,12 +34,10 @@ Keyboard::~Keyboard()
 
 void Keyboard::letterClicked()
 {
+    // Kirjainten painallusten käsittely
+
     QPushButton * button = qobject_cast<QPushButton *>(sender());
     QString letterName = button->text();
-    qDebug()<<letterName;
-    // if(capsLock){
-    //     letterName = letterName.toUpper();
-    // }
     QString showLetter = ui->lineEdit->text();
         if(letterName == "_"){
         showLetter = showLetter + " ";
@@ -67,6 +65,7 @@ void Keyboard::clearClicked()
 
 void Keyboard::capsClicked()
 {
+    // Vaihdetaan kirjaimet isoiksi / pieniksi tilanteen mukaan
     capsLock = !capsLock;
     for (QPushButton* btn : letterButtons) {
         QString currentText = btn->text();
