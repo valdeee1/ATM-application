@@ -5,7 +5,6 @@ Numpad::Numpad(QWidget *parent) :
     QDialog(parent),
     ui(new Ui::Numpad)
 {
-    qDebug() << "Numpad luotu";
     ui->setupUi(this);
     this->setWindowTitle("Numpad");
     timer = new QTimer(this);

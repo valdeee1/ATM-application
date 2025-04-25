@@ -5,15 +5,14 @@ Dashboard::Dashboard(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::Dashboard)
 {
-    qDebug() << "Dashboard luotu";
     ui->setupUi(this);
     this->setWindowTitle("Pankkiautomaatti");
     networkManager = new QNetworkAccessManager(this);
     pTimer = new QTimer(this);
-    siirrot = new transactions(this);
+    siirrot = new Transactions(this);
     resetTimer();
     connect(pTimer,&QTimer::timeout,this, &Dashboard::timeOutHandler);
-    connect(this,&Dashboard::sendToTransactions, siirrot, &transactions::handleData);
+    connect(this,&Dashboard::sendToTransactions, siirrot, &Transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);
     connect(ui->withdrawButton,&QPushButton::clicked,this, &Dashboard::withdrawClickHandler);
     connect(ui->transactionsButton,&QPushButton::clicked,this, &Dashboard::transactionsClickHandler);
@@ -26,20 +25,16 @@ Dashboard::Dashboard(QWidget *parent)
 Dashboard::~Dashboard()
 {
     delete ui;
-    qDebug()<<"Dashboard tuhottu";
 }
 
 void Dashboard::handleData(QString etunimi, QString sukunimi, QString idasiakas, QByteArray token){
     webToken = token;
     asiakasid = idasiakas;
     emit sendToTransactions(idasiakas, token);
-    qDebug()<<"Saatu asiakasid: "<<asiakasid;
     QString teksti = "Tervetuloa "+etunimi + " " + sukunimi;
     ui->tervetuliaistoivotustekstinpatkalabelillatoteutettu->setText(teksti); // NONIIN
 }
 
-
-//saldo napin handler
 void Dashboard::balanceClickHandler()
 {
     resetTimer();
@@ -62,7 +57,6 @@ void Dashboard::balanceClickHandler()
 void Dashboard::withdrawClickHandler()
 {
     resetTimer();
-    // Haetaan ensimmäiseksi tilillä jo oleva saldo
     QString getSaldo;
     QPushButton *button = qobject_cast<QPushButton *>(sender());
     if(button->objectName() == "luottoWithdrawButton"){
@@ -78,8 +72,6 @@ void Dashboard::withdrawClickHandler()
     connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
 
-
-//tilitapahtumat napin handler
 void Dashboard::transactionsClickHandler()
 {
     resetTimer();
@@ -168,8 +160,6 @@ void Dashboard::withdrawHandler(QString s)
             return;
         }
     if(!luottoMode && saldoDouble - sum < 0){
-        qDebug()<<"Ei tarpeeksi rahaa";
-        qDebug()<<"Summa: "<<saldo<<"nostettava määrä: "<<sum;
         QMessageBox::warning(this, "Varoitus", "Saldo ei riitä!");
         return;
     }
