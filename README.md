@@ -16,6 +16,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
  - [x] RFID-kortinlukijan integrointi toteutettu DLL-komponenttina
  - [x] Tietokanta, josta löytyy asiakkaan tiedot ja pin-koodi hashattuna
  - [x] CRUD-operaatiot kaikille tietokannan tauluille 
+ - [x] Backend pyörii omassa linuxissa
  - [ ] Käyttöliittymä:
     - [x] Käyttäjä pääsee kirjautumaan omalla pin-koodilla
     - [x] Käyttäjä pääsee katsomaan saldoaan
@@ -27,7 +28,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
     - [x] Tilitapahtumien selaus
     - [x] Tilitapahtumien selaus PREMIUM
-    - [ ] Uuden käyttäjän lisääminen suoraan sovelluksesta
+    - [x] Uuden käyttäjän lisääminen suoraan sovelluksesta
     - [x] Näyttönäppäimistö
  - [x] Tilakaavio
  - [x] Käyttötapauskaavio
@@ -44,7 +45,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
 
 ## Tilakaavio
 
-<img src="UML/tilakaavio.drawio.png" width="600">
+<img src="UML/tilakaavio.png" width="600">
 
 
 

@@ -26,6 +26,9 @@
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="QPushButton" name="balanceButton">
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
        <property name="text">
         <string>Saldo</string>
        </property>
@@ -63,8 +66,8 @@
    <widget class="QLabel" name="tervetuliaistoivotustekstinpatkalabelillatoteutettu">
     <property name="geometry">
      <rect>
-      <x>60</x>
-      <y>310</y>
+      <x>10</x>
+      <y>270</y>
       <width>461</width>
       <height>71</height>
      </rect>
@@ -114,6 +117,25 @@
      </item>
     </layout>
    </widget>
+   <widget class="QLabel" name="kuvalabel">
+    <property name="geometry">
+     <rect>
+      <x>260</x>
+      <y>270</y>
+      <width>531</width>
+      <height>271</height>
+     </rect>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="pixmap">
+     <pixmap resource="resources.qrc">:/resources/keskuspankki.png</pixmap>
+    </property>
+    <property name="scaledContents">
+     <bool>false</bool>
+    </property>
+   </widget>
   </widget>
   <widget class="QMenuBar" name="menubar">
    <property name="geometry">
@@ -121,12 +143,14 @@
      <x>0</x>
      <y>0</y>
      <width>800</width>
-     <height>25</height>
+     <height>21</height>
     </rect>
    </property>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources.qrc"/>
+ </resources>
  <connections/>
 </ui>

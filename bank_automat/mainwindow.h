@@ -7,6 +7,7 @@
 #include <QJsonObject>
 #include <QtNetwork/QNetworkAccessManager>
 #include <QtNetwork/QtNetwork>
+#include <QPixmap>
 #include "createuser.h"
 #include "dashboard.h"
 #include "numpad.h"
@@ -49,7 +50,6 @@ private:
     ShowCardPrompt* Prompt;
     QString pin;
     QNetworkReply *reply;
-    QByteArray response_data;
     Dashboard * dashboard;
     QString serialnum;
     QByteArray webToken;
