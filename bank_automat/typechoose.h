@@ -18,8 +18,10 @@ public:
 
 private:
     Ui::TypeChoose *ui;
+
 private slots:
    void SelectionHandler();
+
 signals:
     void debitSignal();
     void creditSignal();

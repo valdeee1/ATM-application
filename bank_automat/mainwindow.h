@@ -29,6 +29,17 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+public slots:
+    void handlePIN(QString);
+    void onCloseNumpad();
+    void loginSlot(QNetworkReply *reply);
+    void logoutHandler();
+    void openDashboard();
+    void openLuottoDashboard();
+    void spawnWindow(QString);
+    void readerConnectHandler();
+    void openCreateUser();
+
 private:
     Ui::MainWindow *ui;
     QNetworkAccessManager *networkManager;
@@ -46,20 +57,6 @@ private:
 signals:
     void sendData(QString, QString, QString, QByteArray);
     void rfidHandleLogout();
-
-public slots:
-    void handlePIN(QString);
-    void onCloseNumpad();
-    void loginSlot(QNetworkReply *reply);
-    void logoutHandler();
-    void openDashboard();
-    void openLuottoDashboard();
-    void spawnWindow(QString);
-    void readerConnectHandler();
-    void openCreateUser();
-
-
-private slots:
 
 
 };
