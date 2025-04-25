@@ -5,7 +5,7 @@ rfidDetect::rfidDetect()
     qDebug() << "Threadikirjasto luotu";
     thread = new QThread(this);
     pInterval = new QTimer(this);
-    pInterval->setInterval(10000);
+    pInterval->setInterval(1000);
     // connect(this, &rfidDetect::destroyed, thread, &QThread::quit);
     connect(thread, &QThread::finished, thread, &QThread::deleteLater);
     connect(thread, &QThread::started, this, &rfidDetect::startThread);
