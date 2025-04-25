@@ -31,7 +31,6 @@ void withdraw::sumHandler()
     if (!button) return;
 
     QString value = button->text();
-    qDebug() << "Painettu nappi, arvo:" << value;
     emit setSum(value);
     this->reject();
 }

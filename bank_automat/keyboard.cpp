@@ -7,7 +7,8 @@ Keyboard::Keyboard(QWidget *parent)
 {
     ui->setupUi(this);
     this->setWindowTitle("Näppäimistö");
-    letterButtons = {
+    letterButtons =
+    {
         ui->aButton, ui->bButton, ui->cButton, ui->dButton, ui->eButton, ui->fButton,
         ui->gButton, ui->hButton, ui->iButton, ui->jButton, ui->kButton, ui->lButton,
         ui->mButton, ui->nButton, ui->oButton, ui->pButton, ui->qButton, ui->rButton,
@@ -17,7 +18,8 @@ Keyboard::Keyboard(QWidget *parent)
         ui->sixButton, ui->sevenButton, ui->eightButton, ui->nineButton, ui->zeroButton
     };
 
-    for(QPushButton* btn : letterButtons){
+    for(QPushButton* btn : letterButtons)
+    {
         connect(btn,&QPushButton::clicked,this,&Keyboard::letterClicked);
     }
     connect(ui->clearButton, &QPushButton::clicked, this, &Keyboard::clearClicked);
@@ -36,7 +38,6 @@ void Keyboard::letterClicked()
 {
     QPushButton * button = qobject_cast<QPushButton *>(sender());
     QString letterName = button->text();
-    qDebug()<<letterName;
     // if(capsLock){
     //     letterName = letterName.toUpper();
     // }
@@ -49,13 +50,11 @@ void Keyboard::letterClicked()
         showLetter = showLetter + letterName;
         }
         ui->lineEdit->setText(showLetter);
-
 }
 
 void Keyboard::enterClicked()
 {
     emit sendWord(ui->lineEdit->text());
-    qDebug()<<"lähetetty:"<<ui->lineEdit->text();
     ui->lineEdit->clear();
     this->hide();
 }
@@ -68,7 +67,8 @@ void Keyboard::clearClicked()
 void Keyboard::capsClicked()
 {
     capsLock = !capsLock;
-    for (QPushButton* btn : letterButtons) {
+    for (QPushButton* btn : letterButtons)
+    {
         QString currentText = btn->text();
         btn->setText(capsLock ? currentText.toUpper() : currentText.toLower());
     }
