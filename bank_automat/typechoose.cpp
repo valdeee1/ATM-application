@@ -1,4 +1,5 @@
 #include "typechoose.h"
+#include "qevent.h"
 #include "ui_typechoose.h"
 
 TypeChoose::TypeChoose(QWidget *parent)
@@ -49,4 +50,9 @@ void TypeChoose::SelectionHandler()
         this->accept();
     }
     this->deleteLater();
+}
+
+void TypeChoose::closeEvent(QCloseEvent *event)
+{
+    event->ignore();
 }
