@@ -7,6 +7,7 @@ Dashboard::Dashboard(QWidget *parent)
 {
     qDebug() << "Dashboard luotu";
     ui->setupUi(this);
+    this->setWindowTitle("Pankkiautomaatti");
     networkManager = new QNetworkAccessManager(this);
     pTimer = new QTimer(this);
     siirrot = new transactions(this);
@@ -19,7 +20,6 @@ Dashboard::Dashboard(QWidget *parent)
     connect(ui->logoutButton,&QPushButton::clicked,this, &Dashboard::logoutClickHandler);
     connect(ui->luottoWithdrawButton,&QPushButton::clicked,this,&Dashboard::withdrawClickHandler);
     connect(ui->luottoSaldo,&QPushButton::clicked,this,&Dashboard::balanceClickHandler);
-    connect(ui->LuottorajaButton,&QPushButton::clicked,this,&Dashboard::luottorajaClickHandler);
     connect(ui->luottoTransactionsButton,&QPushButton::clicked,this,&Dashboard::transactionsClickHandler);
 }
 
@@ -97,21 +97,9 @@ void Dashboard::transactionsClickHandler()
     siirrot->show();
 }
 
-//uloskirjautumis napin handler
 void Dashboard::logoutClickHandler()
 {
     emit logout();
-}
-
-void Dashboard::luottorajaClickHandler()
-{
-    resetTimer();
-    QString getLuottoraja = environment::url() + "/luottotili/luottoraja/" + asiakasid;
-    QNetworkRequest request((QUrl(getLuottoraja)));
-    request.setRawHeader(QByteArray("Authorization"), "Bearer "+ QByteArray(webToken));
-    QNetworkReply *reply = networkManager->get(request);
-    reply->setProperty("slotName", "luottorajaClickHandler");
-    connect(reply, &QNetworkReply::finished, this, [this, reply]() { handleResponse(reply); });
 }
 
 void Dashboard::handleResponse(QNetworkReply *reply)
@@ -182,7 +170,7 @@ void Dashboard::handleResponse(QNetworkReply *reply)
     reply->deleteLater();
 }
 
-void Dashboard::withdrawTransfer(QString s)
+void Dashboard::withdrawHandler(QString s)
 {
     // Muutetaan saldo ja summanmuutos desimaaleiksi
     sum = s.toDouble();

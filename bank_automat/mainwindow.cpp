@@ -3,13 +3,13 @@
 #include "ui_mainwindow.h"
 #include "createuser.h"
 
-#include <QDebug>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    this->setWindowTitle("Syötä kortti");
     ptrRfid = new Rfid(this);
     connect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     connect(this,&MainWindow::rfidHandleLogout,ptrRfid,&Rfid::handleLogout);
@@ -192,7 +192,6 @@ void MainWindow::openDashboard()
     //napit piiloon:
     dashboard->ui->luottoWithdrawButton->setVisible(false);
     dashboard->ui->luottoTransactionsButton->setVisible(false);
-    dashboard->ui->LuottorajaButton->setVisible(false);
     dashboard->ui->luottoSaldo->setVisible(false);
     dashboard ->luottoMode = false;
     this->hide();
@@ -205,7 +204,6 @@ void MainWindow::openLuottoDashboard()
     //napit näkyviin
     dashboard->ui->luottoWithdrawButton->setVisible(true);
     dashboard->ui->luottoTransactionsButton->setVisible(true);
-    dashboard->ui->LuottorajaButton->setVisible(true);
     dashboard->ui->luottoSaldo->setVisible(true);
     //napit piiloon:
     dashboard->ui->withdrawButton->setVisible(false);

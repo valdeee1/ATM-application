@@ -7,6 +7,7 @@ TypeChoose::TypeChoose(QWidget *parent)
 {
     qDebug() << "Typechoose luotu";
     ui->setupUi(this);
+    this->setWindowTitle("Credit vai Debit");
     ui->bothButton->setVisible(false);
     connect(ui->creditButton,&QPushButton::clicked,this,&TypeChoose::SelectionHandler);
     connect(ui->debitButton,&QPushButton::clicked,this,&TypeChoose::SelectionHandler);

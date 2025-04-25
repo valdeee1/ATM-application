@@ -6,6 +6,7 @@ CreateUser::CreateUser(QWidget *parent)
     , ui(new Ui::CreateUser)
 {
     ui->setupUi(this);
+    this->setWindowTitle("Käyttäjän luonti");
     pKeyboard = new Keyboard(this);
     connect(ui->etunimiLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
     connect(ui->sukunimiLine,&CustomLineEdit::clicked,this,&CreateUser::openKeyboard);
@@ -34,7 +35,7 @@ void CreateUser::setSerialNum(QString n)
 
 void CreateUser::openKeyboard()
 {
-    if(pKeyboard->isVisible()){
+    if(pKeyboard->isActiveWindow()){
         return;
     }
     pKeyboard->clearClicked();

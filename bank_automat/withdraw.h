@@ -19,6 +19,7 @@ public:
 private:
     Ui::withdraw *ui;
     Numpad * pNumpad;
+
 private slots:
     void sumHandler();
     void otherHandler();

@@ -6,6 +6,7 @@ withdraw::withdraw(QWidget *parent)
     , ui(new Ui::withdraw)
 {
     ui->setupUi(this);
+    this->setWindowTitle("Nosta rahaa");
     pNumpad = new Numpad(this);
     pNumpad->disableTimer();
     connect(pNumpad, &Numpad::setPIN, this,&withdraw::otherSumHandler);

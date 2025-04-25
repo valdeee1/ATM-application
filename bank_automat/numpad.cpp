@@ -7,6 +7,7 @@ Numpad::Numpad(QWidget *parent) :
 {
     qDebug() << "Numpad luotu";
     ui->setupUi(this);
+    this->setWindowTitle("Numpad");
     timer = new QTimer(this);
     timer->setSingleShot(true);
     connect(timer, &QTimer::timeout, this, &Numpad::handleTimeout);

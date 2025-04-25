@@ -51,11 +51,11 @@ private slots:
     void withdrawClickHandler();
     void transactionsClickHandler();
     void logoutClickHandler();
-    void luottorajaClickHandler();
     void handleResponse(QNetworkReply *reply);
-    void withdrawTransfer(QString);
+    void withdrawHandler(QString);
     void showResult(QNetworkReply *reply);
     void timeOutHandler();
+
 signals:
     void logout();
     void sendToTransactions(QString, QString);
