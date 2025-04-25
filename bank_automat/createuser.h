@@ -26,15 +26,15 @@ public:
     ~CreateUser();
     void setSerialNum(QString);
 
-private slots:
-    void openKeyboard();
-    void okButtonClickHandler();
-    void handleResponse(QNetworkReply*);
-
 public slots:
     void selectBoth();
     void selectDebit();
     void selectCredit();
+
+private slots:
+    void openKeyboard();
+    void okButtonClickHandler();
+    void handleResponse(QNetworkReply*);
 
 private:
     Ui::CreateUser *ui;
