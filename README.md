@@ -27,7 +27,7 @@ Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
     - [x] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
     - [x] Tilitapahtumien selaus
     - [x] Tilitapahtumien selaus PREMIUM
-    - [ ] Uuden käyttäjän lisääminen suoraan sovelluksesta
+    - [x] Uuden käyttäjän lisääminen suoraan sovelluksesta
     - [x] Näyttönäppäimistö
  - [x] Tilakaavio
  - [x] Käyttötapauskaavio

@@ -106,64 +106,66 @@ void Dashboard::handleResponse(QNetworkReply *reply)
     {
         QMessageBox::critical(this,"Yhteysvirhe","Verkko kaatunut!");
     }
+    else
+    {
+        QByteArray response_data = reply->readAll(); // Luetaan vastaus API:lta
+
+        if(reply->property("slotName").toString() == "balanceClickHandler"){
+
+            // Luodaan ikkuna saldon ja mahdollisen luottorajan näyttämiseen
+
+            Balance *dialog = new Balance(this);
+            QJsonDocument data = QJsonDocument::fromJson(response_data);
+            QJsonObject responseJson = data.object();
+            QString saldo = responseJson["saldo"].toString();
+
+            if(responseJson.contains("luottoraja")){
+                QString luottoraja = responseJson["luottoraja"].toString();
+                dialog->Luottoraja(true);
+                dialog->showLuottoraja(luottoraja);
+            }
+
+            dialog->showBalance(saldo);
+            dialog->exec();
+            dialog->deleteLater();
+            resetTimer();
+        }
+        else if(reply->property("slotName").toString() == "withdrawClickHandler")
+        {
+            // Puretaan data muuttujiin ja avataan dialogi nostamista varten
+
+            QJsonDocument data = QJsonDocument::fromJson(response_data);
+            QJsonObject responseJson = data.object();
+            if(responseJson.keys().contains("idluottotili") == true){ // Jos pyyntö tulee luottotililtä otetaan talteen myös luottoraja
+                QString temp = responseJson["luottoraja"].toString();
+                luottoraja = temp.toDouble();
+                luottotiliid = responseJson["idluottotili"].toInt();
+            }
+            else
+            {
+                pankkitiliid = responseJson["idpankkitili"].toInt();
+            }
+
+            saldo = responseJson["saldo"].toString();
+            korttiid = responseJson["idkortti"].toInt();
+            withdraw *pWithdraw = new withdraw(this);
+            connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawHandler); // Dialogista tuleva signaali kytketään
+            pWithdraw->exec();
+            resetTimer();
+            pWithdraw->deleteLater();
+        }
+        else if(reply->property("slotName").toString() == "updateTilitapahtumat")
+        {
+            if(response_data != "1")
+            {
+                QMessageBox::warning(this,"Tilitapahtumat", "Ei voitu päivittää tilitapahtumia!");
+            }
+        }
         else
         {
-            response_data = reply->readAll(); // Luetaan vastaus API:lta
-            if(reply->property("slotName").toString() == "balanceClickHandler")
-                {
-                QJsonDocument data = QJsonDocument::fromJson(response_data);
-                QJsonObject responseJson = data.object();
-                QString saldo = responseJson["saldo"].toString();
-                Balance *dialog = new Balance(this);
-                dialog->showBalance(saldo);
-                dialog->exec();
-                dialog->deleteLater();
-                pTimer->start(30000);
-                }
-                else if(reply->property("slotName").toString() == "withdrawClickHandler")
-                {
-                    // Puretaan data muuttujiin ja avataan dialogi nostamista varten
-                        QJsonDocument data = QJsonDocument::fromJson(response_data);
-                        QJsonObject responseJson = data.object();
-                        if(responseJson.keys().contains("idluottotili") == true){ // Jos pyyntö tulee luottotililtä otetaan talteen myös luottoraja
-                            QString temp = responseJson["luottoraja"].toString();
-                            luottoraja = temp.toDouble();
-                            luottotiliid = responseJson["idluottotili"].toInt();
-                        }
-                            else
-                            {
-                                pankkitiliid = responseJson["idpankkitili"].toInt();
-                            }
-
-                    saldo = responseJson["saldo"].toString();
-                    korttiid = responseJson["idkortti"].toInt();
-                    withdraw *pWithdraw = new withdraw(this);
-                    connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawHandler); // Dialogista tuleva signaali kytketään
-                    pWithdraw->exec();
-                    pTimer->start(30000);
-                    pWithdraw->deleteLater();
-                }
-                else if(reply->property("slotName").toString() == "luottorajaClickHandler")
-                {
-                        QJsonDocument data = QJsonDocument::fromJson(response_data);
-                        QJsonObject responseJson = data.object();
-                        QString luottoraja = responseJson["luottoraja"].toString();
-                        Balance *dialog = new Balance(this);
-                        dialog->showLuottoraja(luottoraja);
-                        dialog->exec();
-                        dialog->deleteLater();
-                        pTimer->start(30000);
-                }
-                else if(reply->property("slotName").toString() == "updateTilitapahtumat")
-                {
-                    //qDebug()<<"Tilitapahtumat päivitetty";
-                }
-                    else
-                    {
-                        //qDebug()<<"Virhe slottia valitessa";
-                    }
-}
-
+            qDebug()<<"Virhe slottia valitessa";
+        }
+    }
     reply->deleteLater();
 }
 
