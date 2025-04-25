@@ -104,11 +104,15 @@ void Dashboard::handleResponse(QNetworkReply *reply)
         {
             response_data = reply->readAll(); // Luetaan vastaus API:lta
             if(reply->property("slotName").toString() == "balanceClickHandler"){
+                Balance *dialog = new Balance(this);
                 QJsonDocument data = QJsonDocument::fromJson(response_data);
                 QJsonObject responseJson = data.object();
                 QString saldo = responseJson["saldo"].toString();
-                qDebug()<<saldo;
-                Balance *dialog = new Balance(this);
+                if(responseJson.contains("luottoraja")){
+                    QString luottoraja = responseJson["luottoraja"].toString();
+                    dialog->Luottoraja(true);
+                    dialog->showLuottoraja(luottoraja);
+                }
                 dialog->showBalance(saldo);
                 dialog->exec();
                 dialog->deleteLater();
@@ -131,7 +135,7 @@ void Dashboard::handleResponse(QNetworkReply *reply)
                     saldo = responseJson["saldo"].toString();
                     korttiid = responseJson["idkortti"].toInt();
                     withdraw *pWithdraw = new withdraw(this);
-                    connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawTransfer); // Dialogista tuleva signaali kytketään
+                    connect(pWithdraw,&withdraw::setSum,this,&Dashboard::withdrawHandler); // Dialogista tuleva signaali kytketään
                     pWithdraw->exec();
                     pTimer->start(30000);
                     pWithdraw->deleteLater();
