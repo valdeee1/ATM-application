@@ -30,7 +30,6 @@ CreateUser::~CreateUser()
 void CreateUser::setSerialNum(QString n)
 {
     serialnum = n;
-    qDebug() << serialnum;
 }
 
 void CreateUser::openKeyboard()
@@ -170,7 +169,6 @@ void CreateUser::handleResponse(QNetworkReply *reply)
         else
         {
             QByteArray responseData = reply->readAll();
-            qDebug() << responseData;
             if(responseData != "success")
             {
                 QMessageBox::critical(this,"Virhe", "Käyttäjä on jo olemassa!");
