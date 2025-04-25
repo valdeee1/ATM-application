@@ -36,7 +36,6 @@ private:
     QNetworkAccessManager *networkManager;
     Transactions *siirrot;
     QTimer *pTimer;
-    QByteArray response_data;
     QByteArray webToken;
     QString asiakasid;
     QString saldo;
@@ -45,6 +44,7 @@ private:
     int pankkitiliid, korttiid, luottotiliid;
     void updateTilitapahtuma(double);
     void resetTimer();
+    void closeEvent(QCloseEvent* event) override;
 
 private slots:
     void balanceClickHandler();

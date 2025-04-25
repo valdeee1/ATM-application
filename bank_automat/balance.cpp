@@ -14,7 +14,6 @@ Balance::Balance(QWidget *parent)
 Balance::~Balance()
 {
     delete ui;
-    qDebug()<<"Balance tuhottu";
 }
 
 void Balance::showBalance(QString balance)
