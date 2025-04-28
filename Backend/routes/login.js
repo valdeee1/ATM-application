@@ -12,8 +12,6 @@ if(!process.env.MY_TOKEN) {
 }
 
 router.post('/', function(request, response) {
-  console.log(request.body.pinkoodi);
-  console.log(request.body.sarjanumero);
 
   if (request.body.pinkoodi && request.body.sarjanumero) {
     const sarjanumero = request.body.sarjanumero;
@@ -27,7 +25,6 @@ router.post('/', function(request, response) {
       if (dbResult.length > 0) {
         bcrypt.compare(pin, dbResult[0].pinkoodi, function(err, compareResult) {
           if (compareResult) {
-            console.log("success");
 
             // Haetaan käyttäjän nimi ja asiakas-ID
             login.getName(sarjanumero, function(dbError, dbResult) {
@@ -39,7 +36,6 @@ router.post('/', function(request, response) {
                   console.log("Error getting name from database");
                   response.send(false);
                 } else {
-                  console.log("name: " + dbResult[0].etunimi + " " + dbResult[0].sukunimi);
 
                   // Luodaan token käyttäjälle
                   const token = generateAccessToken({ sarjanumero: sarjanumero });

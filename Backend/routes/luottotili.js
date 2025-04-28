@@ -42,7 +42,6 @@ router.put('/:id',function(request, response){
         }
         else{
             response.json(result.affectedRows);
-            console.log("Luottotili päivitetty onnistuneesti!");
         }
     })
 });
