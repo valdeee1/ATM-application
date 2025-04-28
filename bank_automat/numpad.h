@@ -20,6 +20,7 @@ public:
     ~Numpad();
     void setLabel(QString);
     void disableTimer();
+    void setEcho(bool);
 
 private:
     QString pin;

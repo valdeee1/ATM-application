@@ -7,3 +7,4 @@ bank_automat/rfid/*.pro.user
 bank_automat/rfid/rfid.pro.user.*
 bank_automat/environment.h
 bank_automat/environment.cpp
+bank_automat/release

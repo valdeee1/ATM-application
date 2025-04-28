@@ -45,6 +45,17 @@ void Numpad::disableTimer()
     timer->stop();
 }
 
+void Numpad::setEcho(bool t)
+{
+    if(t)
+    {
+        ui->lineEdit->setEchoMode(QLineEdit::Password);
+    }
+    else{
+        ui->lineEdit->setEchoMode(QLineEdit::NoEcho);
+    }
+}
+
 void Numpad::numberClickHandler()
 {
     // Nappien painallusten käsittely

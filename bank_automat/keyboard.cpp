@@ -34,6 +34,11 @@ Keyboard::~Keyboard()
     delete ui;
 }
 
+void Keyboard::pinMode(bool n)
+{
+    (n) ? ui->lineEdit->setEchoMode(QLineEdit::Password) : ui->lineEdit->setEchoMode(QLineEdit::Normal);
+}
+
 void Keyboard::letterClicked()
 {
     // Kirjainten painallusten käsittely

@@ -27,6 +27,7 @@ public:
     explicit Dashboard(QWidget *parent = nullptr);
     ~Dashboard();
     bool luottoMode;
+    void resetTimer();
 
 public slots:
     void handleData(QString, QString, QString, QByteArray);
@@ -43,7 +44,6 @@ private:
     double luottoraja;
     int pankkitiliid, korttiid, luottotiliid;
     void updateTilitapahtuma(double);
-    void resetTimer();
     void closeEvent(QCloseEvent* event) override;
 
 private slots:

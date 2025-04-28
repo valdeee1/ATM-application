@@ -14,6 +14,7 @@ class Keyboard : public QDialog
 public:
     explicit Keyboard(QWidget *parent = nullptr);
     ~Keyboard();
+    void pinMode(bool);
 
 public slots:
     void clearClicked();
