@@ -11,27 +11,36 @@ Tästä reposta löytyy L03-ryhmän versio Ohjelmistokehityksen sovellusprojekti
 
 ## Ominaisuudet / Tavoitteet
 
-Sovelluksen lopulliseen versioon kuuluvat ominaisuudet:
+Sovelluksesta löytyvät seuraavat ominaisuudet:
 
- - [x] RFID-kortinlukijan integrointi toteutettu DLL-komponenttina
- - [x] Tietokanta, josta löytyy asiakkaan tiedot ja pin-koodi hashattuna
- - [x] CRUD-operaatiot kaikille tietokannan tauluille 
- - [x] Backend pyörii omassa linuxissa
- - [ ] Käyttöliittymä:
-    - [x] Käyttäjä pääsee kirjautumaan omalla pin-koodilla
-    - [x] Käyttäjä pääsee katsomaan saldoaan
-    - [x] Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
-    - [x] Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
-    - [x] Käyttäjä voi myös nostaa valitsemansa summan
-    - [x] Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
-    - [x] Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
-    - [x] Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
-    - [x] Tilitapahtumien selaus
-    - [x] Tilitapahtumien selaus PREMIUM
-    - [x] Uuden käyttäjän lisääminen suoraan sovelluksesta
-    - [x] Näyttönäppäimistö
- - [x] Tilakaavio
- - [x] Käyttötapauskaavio
+ -  RFID-kortinlukijan integrointi toteutettu DLL-komponenttina
+ -  Tietokanta, josta löytyy asiakkaan tiedot ja pin-koodi hashattuna
+ -  CRUD-operaatiot kaikille tietokannan tauluille 
+ -  Backend pyörii omassa linuxissa
+ -  Käyttöliittymä:
+    -  Käyttäjä pääsee kirjautumaan omalla pin-koodilla
+    -  Käyttäjä pääsee katsomaan saldoaan
+    -  Jos käyttäjä ei kirjoita pin-koodia 10 sekunnin sisällä, palataan takaisin aloitusnäyttöön
+    -  Käyttäjä voi nostaa kerrallaan 20, 40, 50 tai 100 euroa
+    -  Käyttäjä voi myös nostaa valitsemansa summan
+    -  Kaksoiskortit, joilla on sekä credit- että debit ominaisuus
+    -  Kun käyttäjä kirjautuu kaksoiskortilla, häneltä kysytään "debit vai credit?”
+    -  Jos kortilla on vain debit ominaisuus tai vain credit ominaisuus, edellinen kysymys ohitetaan
+    -  Tilitapahtumien selaus
+    -  Tilitapahtumien selaus PREMIUM
+    -  Uuden käyttäjän lisääminen suoraan sovelluksesta
+    -  Näyttönäppäimistö
+ -  Tilakaavio
+ -  Käyttötapauskaavio
+
+## Lisenssi
+
+Projektin ohjelmistot ovat GPLv3-lisenssin käyttöehtojen alaisuudessa.
+
+## Projektin posteri
+
+<img src="docs/screenshot-poster.png" width="600">
+
 ## Tietokannan rakenne UML-malli
 
 <img src="UML/er_kaavio.png" width="600">
