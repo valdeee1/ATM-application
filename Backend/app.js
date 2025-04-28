@@ -21,7 +21,7 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use('/login', loginRouter);
-app.use('/addclient', addClientRouter);
+app.use('/addclient', authenticateToken, addClientRouter);
 app.use('/asiakas', authenticateToken, asiakasRouter);
 app.use('/pankkitili', authenticateToken, pankkitiliRouter);
 app.use('/luottotili', authenticateToken, luottotiliRouter);
@@ -34,8 +34,14 @@ function authenticateToken(req, res, next) {
     const authHeader = req.headers['authorization']
     const token = authHeader && authHeader.split(' ')[1]
     const ADMIN_TOKEN = process.env.ADMIN_TOKEN
+
+
+    if (token === ADMIN_TOKEN) {
+      req.user = { role: "admin" };
+      return next();
+    }
   
-    if (token == null) return res.sendStatus(401);
+    if (token == null && token != ADMIN_TOKEN) return res.sendStatus(401);
       
      if (token === ADMIN_TOKEN) {
        req.user = { role: "admin" };
