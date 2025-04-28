@@ -30,6 +30,7 @@ void MainWindow::spawnWindow(QString sarjanumero)
     serialnum = sarjanumero;
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
     pNumpad = new Numpad(this);
+    pNumpad->setEcho(true);
     connect(pNumpad,&Numpad::setPIN,this,&MainWindow::handlePIN);
     connect(pNumpad,&Numpad::accepted,this,&MainWindow::onCloseNumpad);
     connect(pNumpad,&Numpad::rejected,this,[this](){
@@ -47,6 +48,8 @@ void MainWindow::readerConnectHandler()
 
 void MainWindow::openCreateUser()
 {
+    // Käyttäjän luonti
+
     disconnect(ptrRfid,&Rfid::tagFound,this,&MainWindow::spawnWindow);
 
     pCreateUser = new CreateUser(this);
@@ -56,6 +59,7 @@ void MainWindow::openCreateUser()
     Prompt = new ShowCardPrompt(this);
 
     typeChoose->creatingUser(true);
+
     connect(ptrRfid,&Rfid::tagFound, this,[this](QString n)
             {
                 pCreateUser->setSerialNum(n);
@@ -236,6 +240,7 @@ void MainWindow::openDashboard()
     dashboard->ui->luottoSaldo->setVisible(false);
     dashboard ->luottoMode = false;
     this->hide();
+    dashboard->resetTimer();
     dashboard->show();
 }
 
@@ -254,6 +259,7 @@ void MainWindow::openLuottoDashboard()
     dashboard->ui->balanceButton->setVisible(false);
     dashboard->luottoMode = true;
     this->hide();
+    dashboard->resetTimer();
     dashboard->show();
 }
 

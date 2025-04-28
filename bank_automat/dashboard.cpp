@@ -10,7 +10,6 @@ Dashboard::Dashboard(QWidget *parent)
     networkManager = new QNetworkAccessManager(this);
     pTimer = new QTimer(this);
     siirrot = new Transactions(this);
-    resetTimer();
     connect(pTimer,&QTimer::timeout,this, &Dashboard::timeOutHandler);
     connect(this,&Dashboard::sendToTransactions, siirrot, &Transactions::handleData);
     connect(ui->balanceButton,&QPushButton::clicked,this, &Dashboard::balanceClickHandler);

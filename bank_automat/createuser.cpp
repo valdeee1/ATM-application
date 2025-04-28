@@ -40,10 +40,18 @@ void CreateUser::openKeyboard()
         return;
     }
     pKeyboard->clearClicked();
-    CustomLineEdit * button = qobject_cast<CustomLineEdit *>(sender());
-    connect(pKeyboard,&Keyboard::sendWord,button,&CustomLineEdit::setText);
+    CustomLineEdit * lineEdit = qobject_cast<CustomLineEdit *>(sender());
+    if(lineEdit->objectName() == "pin1Line" || lineEdit->objectName() == "pin2Line")
+    {
+        pKeyboard->pinMode(true);
+    }
+    else
+    {
+        pKeyboard->pinMode(false);
+    }
+    connect(pKeyboard,&Keyboard::sendWord,lineEdit,&CustomLineEdit::setText);
     pKeyboard->exec();
-    disconnect(pKeyboard,&Keyboard::sendWord,button,&CustomLineEdit::setText);
+    disconnect(pKeyboard,&Keyboard::sendWord,lineEdit,&CustomLineEdit::setText);
 }
 
 void CreateUser::okButtonClickHandler()

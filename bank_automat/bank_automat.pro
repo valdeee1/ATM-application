@@ -52,20 +52,32 @@ FORMS += \
 RESOURCES += resources.qrc
 
 # Default rules for deployment.
-qnx: target.path = /tmp/$${TARGET}/bin
-else: unix:!android: target.path = /opt/$${TARGET}/bin
-!isEmpty(target.path): INSTALLS += target
+win32 {
+    # Release-tilassa
+    release {
+        # Määritetään polku rfid.dll-tiedostolle
+        LIBS += -L$$PWD/rfid/build/release/ -lrfid
+    }
 
-win32:CONFIG(release, debug|release): LIBS += -L$$PWD/rfid/build/release/ -lrfid
-else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/rfid/build/debug/ -lrfid
-else:unix:!macx: LIBS += -L$$PWD/rfid/build/ -lrfid
+    # Debug-tilassa
+    debug {
+        # Määritetään polku rfid.dll-tiedostolle
+        LIBS += -L$$PWD/rfid/build/debug/ -lrfid
+    }
+}
 
+else:unix:!macx {
+    LIBS += -L$$PWD/rfid/build/ -lrfid
+}
+
+# Asetetaan INCLUDE- ja DEPEND-polut rfid-kirjastolle
 INCLUDEPATH += $$PWD/rfid
 DEPENDPATH += $$PWD/rfid/build
 
-win32:CONFIG(release, debug|release): LIBS += -L$$PWD/rfid/build/Desktop_Qt_6_7_2_MinGW_64_bit-Debug/release/ -lrfid
-else:win32:CONFIG(debug, debug|release): LIBS += -L$$PWD/rfid/build/Desktop_Qt_6_7_2_MinGW_64_bit-Debug/debug/ -lrfid
-else:unix:!macx: LIBS += -L$$PWD/rfid/build/Desktop_Qt_6_7_2_MinGW_64_bit-Debug/ -lrfid
-
-INCLUDEPATH += $$PWD/rfid/build
-DEPENDPATH += $$PWD/rfid/build
+# Varmistetaan, että oikeat DLL-tiedostot löytyvät suorituksessa
+# Windowsissa varmistamme, että DLL löytyy ajon aikana
+win32 {
+    # Asetetaan polku rfid.dll-tiedostolle suorituksessa
+    DESTDIR = $$PWD/release
+    DEPENDPATH += $$PWD/rfid/build/release/
+}
