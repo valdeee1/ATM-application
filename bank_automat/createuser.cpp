@@ -91,7 +91,7 @@ void CreateUser::okButtonClickHandler()
                 obj.insert("ltilisaldo",0);
                 QString endpoint = environment::url() + "/addclient/" + "addfullclient";
                 QNetworkRequest request((QUrl(endpoint)));
-                request.setRawHeader(QByteArray("Authorization"),environment::admin_token());
+                request.setRawHeader(QByteArray("Authorization"),"Bearer "+environment::admin_token());
                 request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
                 QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
                 connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
@@ -128,7 +128,7 @@ void CreateUser::okButtonClickHandler()
                 obj.insert("ptilisaldo",0);
                 QString endpoint = environment::url() + "/addclient/" + "addpankkiclient";
                 QNetworkRequest request((QUrl(endpoint)));
-                request.setRawHeader(QByteArray("Authorization"),environment::admin_token());
+                request.setRawHeader(QByteArray("Authorization"),"Bearer "+environment::admin_token());
                 request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
                 QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
                 connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
@@ -166,7 +166,7 @@ void CreateUser::okButtonClickHandler()
                 obj.insert("ltilisaldo",0);
                 QString endpoint = environment::url() + "/addclient/addluottoclient";
                 QNetworkRequest request((QUrl(endpoint)));
-                request.setRawHeader(QByteArray("Authorization"),environment::admin_token());
+                request.setRawHeader(QByteArray("Authorization"),"Bearer "+environment::admin_token());
                 request.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
                 QNetworkReply *reply = networkManager->post(request,QJsonDocument(obj).toJson());
                 connect(reply, &QNetworkReply::finished,this,[this,reply](){handleResponse(reply);});
